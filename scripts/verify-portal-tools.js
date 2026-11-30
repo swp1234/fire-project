@@ -200,6 +200,13 @@ const TOOLS = [
   '/portal/tools/year-end-loneliness-gentle-connection-plan.html',
   '/portal/tools/january-back-to-work-sunday-reset.html',
   '/portal/tools/sleep-schedule-reset-2027-new-year.html',
+  '/portal/tools/crypto-fomo-revenge-trading-breaker.html',
+  '/portal/tools/portfolio-red-day-chart-compulsion-reset.html',
+  '/portal/tools/situationship-mixed-signals-reality-check.html',
+  '/portal/tools/ex-partner-1am-texting-orbiting-shield.html',
+  '/portal/tools/retroactive-jealousy-partner-phone-calm.html',
+  '/portal/tools/shortform-2am-scroll-trance-breaker.html',
+  '/portal/tools/social-flex-ragebait-envy-detox.html',
   '/portal/tools/index.html'
 ];
 

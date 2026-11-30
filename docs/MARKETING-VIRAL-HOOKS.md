@@ -154,37 +154,39 @@ https://dopabrain.com/hsp-test/?utm_source=threads&utm_medium=social&utm_campaig
 
 ---
 
-## 4. Crown Jewel Launch Kit: 183-Tool Browser-Private Mental Wellness Lab & 2026→2027 Trend Campaign (`/portal/tools/wellness-lab.html`)
+## 4. Crown Jewel Launch Kit: 190-Tool Browser-Private Mental Wellness Lab, 2026→2027 Reset & Visceral Impulse Suite (`/portal/tools/wellness-lab.html`)
 
-> **Why Lead With Wellness Lab + 2026→2027 Reset Now?** 183 zero-signup, 100% browser-private interactive tools across 12 languages + 13 brand-new 2026 Year-End & 2027 New-Year Trend Labs (filterable via the one-tap `✨ 2026→2027 Reset` chip) + 60 deep seasonal EN/KO/JA/DE/FR guides + instant 1080×1920 Story Cards + 60s Calm Pacer. Directly targets our highest-RPM organic markets (`CA $5.05`, `FR $4.09`, `DE $2.46`, `JP $1.31`, `KR $0.90`) AND builds genuine editorial backlinks to accelerate Google indexation.
+> **Why Lead With Wellness Lab + Visceral Impulse + 2026→2027 Reset Now?** 190 zero-signup, 100% browser-private interactive tools across 12 languages — including **7 high-arousal visceral impulse-control labs** (`🔥 Money, Love & Scroll` / `impulse` chip: Crypto FOMO, Red-Day Chart Checking, Situationship Mixed Signals, 1 AM Ex-Texting, Retroactive Jealousy, 2 AM Short-Form Trance, Luxury Flex Envy) + **13 seasonal 2026→2027 labs** (`✨ 2026→2027 Reset` chip) + **95 new deep EN/KO/JA/DE/FR guides** (`1,665` total sitemap blogs) + instant 1080×1920 Story Cards + 60s Calm Pacer. Directly targets our highest-RPM organic markets (`CA $5.05`, `FR $4.09`, `DE $2.46`, `JP $1.31`, `KR $0.90`) AND builds genuine editorial backlinks to accelerate Google indexation.
 
-### A. Show HN (Hacker News) — 2026→2027 Privacy-First Wellness Lab
-- **URL:** `https://dopabrain.com/portal/tools/wellness-lab.html?utm_source=hackernews&utm_medium=community&utm_campaign=wellness_lab_183_2027`
-- **Title:** `Show HN: 183 browser-private mental wellness & 2027 habit tools (zero backend, 12 languages)`
+### A. Show HN (Hacker News) — 190 Browser-Private Behavioral & Wellness Micro-Labs
+- **URL:** `https://dopabrain.com/portal/tools/wellness-lab.html?utm_source=hackernews&utm_medium=community&utm_campaign=wellness_lab_190_2027`
+- **Title:** `Show HN: 190 browser-private behavioral psychology micro-labs (zero backend, 12 languages)`
 - **First Comment:**
   ```text
   Hi HN,
 
-  Most year-end reflection and New Year habit apps lock results behind an email wall, push a $15/mo subscription, or ship sensitive journal answers to third-party servers.
+  Most reflection, habit, and impulse-control apps lock results behind an email wall, push a $15/mo subscription, or ship sensitive personal inputs to third-party servers.
 
-  We built the DopaBrain Mental Wellness Lab as a 100% static, client-side collection of 183 interactive tools across 12 languages — including a new 2026 Year-End & 2027 New-Year Reset collection:
-  https://dopabrain.com/portal/tools/wellness-lab.html?utm_source=hackernews&utm_medium=community&utm_campaign=wellness_lab_183_2027
+  We built the DopaBrain Mental Wellness Lab as a 100% static, client-side collection of 190 interactive tools across 12 languages — including two new collections:
+  1) High-Arousal Impulse Breakers (?mood=impulse): Crypto/Stock FOMO 15-min cooling-off breaker, Portfolio Red-Day chart-compulsion reset, Situationship mixed-signals decoder, 1 AM Ex-texting local draft shield, Retroactive jealousy spiral calm, 2 AM Reels/TikTok scroll-trance 90s exit, and Social Flex/Rage-Bait detox (strictly educational behavioral psychology, zero financial advice or clinical diagnosis).
+  2) 2026→2027 Reset (?mood=year2027): Quiet Burnout 7-Day Decompression, 2027 Anti-Resolution & 2-Min Minimum Viable Habit Architect, Quitter's Day Rescue Kit, Popcorn Brain Dopamine Reset, Agentic AI Career Anxiety Audit, Holiday Money Calm, and Dry January Urge Surfer.
+
+  Live: https://dopabrain.com/portal/tools/wellness-lab.html?utm_source=hackernews&utm_medium=community&utm_campaign=wellness_lab_190_2027
 
   Technical & privacy highlights:
   • Zero backend for user inputs — every tool computes strictly in browser JS/localStorage (XSS-safe textContent-only DOM, zero PII sent to analytics).
-  • New 2026→2027 Seasonal Labs (13 tools): Quiet Burnout 7-Day Decompression, 2027 Anti-Resolution & 2-Min Minimum Viable Habit Architect, Quitter's Day (Jan 10) Rescue Kit, Popcorn Brain 2027 Dopamine Reset, Agentic AI Career Anxiety Audit, Holiday Money Calm Triage, December RSVP Filter, Winter Circadian Energy Plan, Dry January 10-Min Urge Surfer, and 2027 Future-Self Quarterly Compass.
   • Instant local 1080x1920 Canvas Story Card PNG export + built-in 60s physiological sigh pacer.
   • Full 12-locale i18n with ?lang= URL preservation and Playwright 390x844 mobile accessibility verification.
-  • Non-clinical, transparent disclaimers + peer-reviewed citations (zero fake ratings or paywalls).
+  • Transparent non-clinical / non-financial disclaimers + peer-reviewed citations (Kahneman, Thaler, Fisher, Skinner, Alter).
 
-  Would love feedback on tool UX, privacy posture, or missing 2027 focus/recovery workflows!
+  Would love feedback on tool UX, privacy posture, or high-impulse workflows worth adding!
   ```
 
 ### B. Product Hunt Launch Copy
-- **Tagline (<=60 chars):** `183 browser-private wellness & 2027 habit labs (12 langs)`
+- **Tagline (<=60 chars):** `190 browser-private impulse, focus & wellness labs`
 - **Description:**
   ```text
-  DopaBrain Mental Wellness Lab gives you 183 free, 100% browser-private interactive tools for 2026 year-end quiet burnout recovery, 2027 anti-resolution Minimum Viable Habits, Popcorn Brain dopamine detox, AI-era career calm, Dry January urge surfing, CBT reframing, ADHD focus sprints, and sleep resets — with zero login walls, zero server storage, 12 native languages, and instant 1080x1920 share cards.
+  DopaBrain Mental Wellness Lab gives you 190 free, 100% browser-private interactive tools for real-life high-arousal loops (Crypto/Stock FOMO, Portfolio Red-Day anxiety, Situationship mixed signals, 1 AM ex-texting, 2 AM short-form scroll trance) plus 2026→2027 quiet burnout recovery, anti-resolution 2-minute habits, ADHD focus sprints, and sleep resets — zero login walls, zero server storage, 12 native languages, and instant 1080x1920 share cards.
   ```
 - **Maker First Comment:** Emphasize zero email gate, zero server storage of personal notes, evidence-cited non-clinical guidance, and 12-language global accessibility.
 
@@ -244,15 +246,85 @@ https://dopabrain.com/hsp-test/?utm_source=threads&utm_medium=social&utm_campaig
 > - [x] **DopaBrain — Disquiet (`disquiet.io`) APPROVED + MAKERLOG LIVE (2026-11-30)**: [disquiet.io/products/dopabrain](https://disquiet.io/products/dopabrain) approved; 2026→2027 Makerlog LIVE at [disquiet.io/posts/xVCqBe](https://disquiet.io/posts/xVCqBe) (`utm_campaign=trends_2026_2027`).
 > - [x] **TokenLedger v9.0 — DEV.to (`#showdev`) LIVE (2026-11-28)**: [The Hidden 40% Tax in Production AI Apps](https://dev.to/woodori1234max/the-hidden-40-tax-in-production-ai-apps-guardrails-multi-agent-swarms-prompt-caching-math-3ja1) (`utm_campaign=finops_v9`).
 > - [x] **DopaBrain 2026→2027 Trend Launch — DEV.to (`#showdev`) LIVE (2026-11-30)**: [Why I Replaced "2027 New Year Resolutions" With 13 Browser-Private Vanilla JS Micro-Labs](https://dev.to/woodori1234max/why-i-replaced-2027-new-year-resolutions-with-13-browser-private-vanilla-js-micro-labs-zero-2je3) (`utm_campaign=trends_2026_2027`, 8 editorial backlinks).
-> - [ ] **DopaBrain & TokenLedger — GeekNews Show GN (`news.hada.io`)**: Unlocked **2026-12-03** (7-day new-account rule) — post TokenLedger first, wait 48h, then post DopaBrain 183-Lab + 2027 Trend Edition.
-> - [ ] **DopaBrain — Show HN / Product Hunt / FR·DE·JP·KR local channels**: 1 channel per 48h cadence per `docs/MARKETING.md`.
+> - [x] **DopaBrain Curated Reference Gist + GitHub Release LIVE (2026-11-30)**: [Public Gist (`dopabrain-2027-behavioral-toolkit.md`)](https://gist.github.com/swp1234/7461e8069062980e6c7b6bade50758b8) + [Release `v2026.12-190-labs-crypto-dating-scroll`](https://github.com/swp1234/portal/releases/tag/v2026.12-190-labs-crypto-dating-scroll).
+> - [ ] **DopaBrain — Reddit `r/SideProject` (Draft Ready)**: Pre-filled in open browser tab (`u/woodori1234`); awaiting 1-click user CAPTCHA confirmation (remember: never include `"/day"` substring in `r/SideProject` body).
+> - [ ] **DopaBrain — Hashnode (EN DA 85+) / Velog (KO DA 75+) / Medium (EN DA 95)**: Highest-ROI editorial backlink platforms (1-click GitHub/Google OAuth). Ready-to-publish full drafts in Section 6 below.
+> - [ ] **DopaBrain & TokenLedger — GeekNews Show GN (`news.hada.io`)**: Unlocked **2026-12-03** (7-day new-account rule) — post TokenLedger first, wait 48h, then post DopaBrain 190-Lab (Crypto/Dating/Short-Form + 2027 Reset).
+> - [ ] **DopaBrain — DEV.to & Disquiet Follow-Up (2026-12-02, 48h cadence)**: Publish the Visceral Impulse Suite teardown (Crypto FOMO, Situationships, 2 AM Short-Form) using Section 6 copy.
 
 1. **Format Requirements:**
-   - Always include the target URL with distinct UTM tags (`utm_source=hackernews|producthunt|geeknews|disquiet|reddit|threads|x|pinterest`, `utm_medium=community|social`, `utm_campaign=*`).
+   - Always include the target URL with distinct UTM tags (`utm_source=hashnode|velog|medium|note|hackernews|producthunt|geeknews|disquiet|reddit|threads|x|pinterest`, `utm_medium=editorial|community|social`, `utm_campaign=*`).
    - Attach or showcase the actual 1080x1920 generated Story Card image as proof of quality.
 2. **Posting Cadence:**
-   - 1 high-effort community post every 48 hours to prevent spam flagging (strict adherence to `docs/MARKETING.md`).
+   - 1 high-effort community post every 48 hours per platform to prevent spam flagging (strict adherence to `docs/MARKETING.md`).
    - Reply genuinely to every single comment within the first 3 hours to drive organic discussion.
 3. **Conversion Funnel Tracking:**
    - Track GA4 `wellness_lab_tool_click`, `tool_story_card_download`, `hsp_share_click`, `future_self_share_click`, `stress_share_click`, and `curated_resource_click` (`tag=dopabrain-20`).
    - Monitor AdSense RPM across Tier-1 countries (CA/FR/DE/JP/US) after 7+ complete days post-campaign.
+
+---
+
+## 6. High-Substance Multi-Channel Playbook: Visceral-Hook Suite (Money, Love & 2 AM Scroll)
+
+> **Strategic Shift:** Generic "mindfulness" posts earn low click-throughs and rarely attract backlinks. High-substance behavioral-economics & engineering essays anchored in **universal high-arousal loops** (Bitcoin/Stock FOMO, Portfolio Red-Day chart anxiety, Situationships & 1 AM Ex texting, 2 AM Reels/TikTok scroll trance) earn saves, bookmarks, and authoritative dofollow/editorial mentions across DA 75–95 platforms. **Strict compliance:** Every tool & essay is 100% educational behavioral psychology — zero financial advice, zero clinical diagnosis, zero user data sent to servers.
+
+### A. Hashnode (EN — DA 85+, 1-Click GitHub OAuth) — Technical + Behavioral Architecture Post
+- **Title:** `Designing 90-Second Impulse Breakers in Vanilla JS: Prospect Theory, Variable-Ratio Loops & Zero-Backend Privacy`
+- **Tags:** `javascript`, `webdev`, `privacy`, `psychology`, `showdev`
+- **Canonical / CTA Hub:** `https://dopabrain.com/portal/tools/wellness-lab.html?mood=impulse&utm_source=hashnode&utm_medium=editorial&utm_campaign=visceral_190`
+- **Ready-to-Publish Outline & Key Copy:**
+  1. **The UX Problem:** People never open a journaling app when cortisol spikes at 1:30 AM — they open a crypto exchange, an ex's Instagram story, or YouTube Shorts. If an intervention requires a signup screen or 3-second server round-trip, the impulse wins before the page renders.
+  2. **The Architecture Constraint:** 100% static HTML/CSS/JS on GitHub Pages (`<20KB` logic per lab, zero user inputs leaving `window.localStorage`, XSS-safe `textContent`-only DOM rendering, local Canvas `1080×1920` export, Playwright-enforced `0px` overflow & `>=44px` touch targets at `390×844`).
+  3. **7 Behavioral Mechanics Translated Into Micro-UIs:**
+     - *Prospect Theory & Loss Chasing* → [Crypto/Stock FOMO & Revenge-Trading 15-Min Breaker](https://dopabrain.com/portal/tools/crypto-fomo-revenge-trading-breaker.html?utm_source=hashnode&utm_medium=editorial&utm_campaign=visceral_190) (Kahneman & Tversky)
+     - *Myopic Loss Aversion* → [Portfolio Red-Day Chart-Checking Reset](https://dopabrain.com/portal/tools/portfolio-red-day-chart-compulsion-reset.html?utm_source=hashnode&utm_medium=editorial&utm_campaign=visceral_190) (Benartzi & Thaler)
+     - *Intermittent Variable-Ratio Reinforcement* → [Situationship & Mixed Signals Reality Decoder](https://dopabrain.com/portal/tools/situationship-mixed-signals-reality-check.html?utm_source=hashnode&utm_medium=editorial&utm_campaign=visceral_190) (Skinner / Levine)
+     - *Prefrontal Fatigue & Cue-Reactivity* → [Ex-Partner 1 AM Texting & Orbiting Shield](https://dopabrain.com/portal/tools/ex-partner-1am-texting-orbiting-shield.html?utm_source=hashnode&utm_medium=editorial&utm_campaign=visceral_190) ("10 AM Rule" local draft vault, Helen Fisher fMRI)
+     - *Hypervigilance & Uncertainty Loops* → [Retroactive Jealousy & Online-Status Calm Breaker](https://dopabrain.com/portal/tools/retroactive-jealousy-partner-phone-calm.html?utm_source=hashnode&utm_medium=editorial&utm_campaign=visceral_190)
+     - *Autoplay Dissociation* → [2 AM Short-Form Scroll-Trance 90s Breaker](https://dopabrain.com/portal/tools/shortform-2am-scroll-trance-breaker.html?utm_source=hashnode&utm_medium=editorial&utm_campaign=visceral_190) (Adam Alter / Anna Lembke)
+     - *Upward Social Comparison & Outrage Algorithms* → [Luxury Flex Envy & Algorithm Rage-Bait Detox](https://dopabrain.com/portal/tools/social-flex-ragebait-envy-detox.html?utm_source=hashnode&utm_medium=editorial&utm_campaign=visceral_190)
+  4. **Takeaway:** Reference open GitHub Gist (`https://gist.github.com/swp1234/7461e8069062980e6c7b6bade50758b8`) and ask readers which daily high-arousal loop deserves a browser-private micro-tool next.
+
+### B. Velog (KO — DA 75+, Fast Naver & Google KR Indexing, 1-Click GitHub OAuth)
+- **Title:** `왜 "마음 챙김 앱"은 실패하고, 비트코인·썸·새벽 2시 숏폼을 겨냥한 90초 로컬 웹 랩이 통할까? (Vanilla JS 190종 설계기)`
+- **Tags:** `사이드프로젝트`, `웹개발`, `행동심리학`, `UX`, `프론트엔드`
+- **핵심 도입부 (복사 후 바로 발행 가능):**
+  ```markdown
+  사람들은 평온할 때 웰니스 앱을 켜지 않습니다.
+  비트코인 급등·급락장에서 뇌동매매(FOMO) 버튼을 누르기 직전, 썸남·썸녀의 애매한 답장에 밤잠을 설칠 때, 새벽 1시에 전 애인에게 연락하고 싶을 때, 그리고 새벽 2시에 릴스·쇼츠를 1시간째 넘기고 있을 때 스마트폰을 붙잡습니다.
+
+  문제는 이런 민감한 순간에 "회원가입 후 월 14,900원"이나 "내 고민 텍스트가 서버에 저장되는 구조"를 만나면 100% 이탈한다는 점입니다.
+
+  그래서 **서버 저장 0바이트·회원가입 0단계·100% 브라우저 로컬(Vanilla HTML/JS)**로 동작하는 190종 멘탈·행동심리 랩에 **투자·연애·숏폼 말초신경 충동 브레이커 7종**을 새로 설계해 배포했습니다.
+
+  👉 원탭 모음 바로가기 (🔥 투자·연애·숏폼 심리): https://dopabrain.com/portal/tools/wellness-lab.html?lang=ko&mood=impulse&utm_source=velog&utm_medium=editorial&utm_campaign=visceral_190
+
+  ### 7종 핵심 설계 원리 (행동경제학·심리학 기반, 투자자문·의학적 진단 아님)
+  1. **코인·주식 FOMO & 뇌동매매 15분 브레이커** (`crypto-fomo-revenge-trading-breaker`): 카너먼의 전망이론(손실 회피) 기반, 감정 매매 전 15분 쿨다운 + 편향 체크
+  2. **하락장 차트 40회 새로고침 리셋** (`portfolio-red-day-chart-compulsion-reset`): 탈러의 근시안적 손실 회피(Myopic Loss Aversion) 완화 루틴
+  3. **썸·애매한 태도(Breadcrumbing) 현실 점검** (`situationship-mixed-signals-reality-check`): 간헐적 강화(도파민 스파이크)와 실제 호감 신호 분리
+  4. **새벽 1시 전 애인 연락·염탐 충동 차단** (`ex-partner-1am-texting-orbiting-shield`): 전송 버튼 대신 브라우저 로컬 금고에 임시 보관하는 '오전 10시 룰'
+  5. **과거 질투·접속중 확인 불안 진정** (`retroactive-jealousy-partner-phone-calm`): 과각성 루프를 90초 안에 끊는 감각 그라운딩
+  6. **새벽 2시 릴스·틱톡·쇼츠 탈출 90초 브레이커** (`shortform-2am-scroll-trance-breaker`): 자동재생 해리 상태를 깨는 마찰 타이머
+  7. **SNS 재력 과시·분노유발 알고리즘 3분 디톡스** (`social-flex-ragebait-envy-detox`): 상향 비교와 분노 클릭베이트 해독
+
+  모든 입력값은 브라우저 밖으로 나가지 않으며, 390x844 모바일 터치·오버플로 Playwright 검증을 통과했습니다. 연말·2027 신년 리셋 13종(`?mood=year2027`)도 함께 무료로 열어두었으니 피드백 편하게 남겨주세요!
+  ```
+
+### C. Medium (EN — DA 95, 1-Click Google OAuth) — Viral Behavioral Essay Angle
+- **Title:** `You Don't Have a Willpower Problem — You're Fighting 3 Billion-Dollar Dopamine Loops (Crypto, Dating Apps, and 2 AM Reels)`
+- **Subtitle:** `How behavioral economics explains why we chase green candles, text toxic exes at 1 AM, and lose 90 minutes to short-form video — plus 7 free browser-private micro-resets.`
+- **CTA Link:** `https://dopabrain.com/portal/tools/wellness-lab.html?mood=impulse&utm_source=medium&utm_medium=editorial&utm_campaign=visceral_190`
+- **Structure:** Hook with 3 relatable midnight scenes → explain Prospect Theory, Intermittent Reinforcement, and Variable-Ratio Feeds → embed 3 specific companion guides (`bitcoin-crypto-fomo-revenge-trading-psychology-guide`, `situationship-mixed-signals-breadcrumbing-psychology-guide`, `shortform-2am-reels-tiktok-scroll-trance-breaker-guide`) + interactive 90s micro-labs.
+
+### D. note.com (JA — High-RPM JP `$1.31` Market)
+- **Title:** `【無料・登録不要】仮想通貨FOMO・曖昧な恋愛・深夜2時のショート動画ループを90秒で断ち切るブラウザ完結型ツール7選`
+- **Link:** `https://dopabrain.com/portal/tools/wellness-lab.html?lang=ja&mood=impulse&utm_source=note_jp&utm_medium=editorial&utm_campaign=visceral_190`
+
+### E. Short-Form Video / Threads / X 30-Second Visceral Hooks (KO & EN)
+1. **Crypto / Stock FOMO Hook (KO):**
+   > "방금 급등 코인 보고 '지금 안 사면 나만 바보'라는 생각 들었지? 그거 수익 확신이 아니라 카너먼이 말한 FOMO 도파민 스파이크야. 매수 버튼 누르기 전에 딱 90초만 브라우저 로컬 15분 브레이커 돌려봐 (로그인·저장 0): `dopabrain.com/portal/tools/crypto-fomo-revenge-trading-breaker.html?lang=ko`"
+2. **Situationship / 1 AM Ex Hook (KO):**
+   > "새벽 1시에 전 애인한테 '잘 지내?' 보내려다 멈춘 사람 손. 뇌과학적으로 새벽 1시 전두엽은 취한 상태랑 똑같음. 카톡 대신 브라우저 로컬 '오전 10시 임시금고'에 먼저 적어봐. 내일 아침 10시 되면 90%는 안 보내게 됨: `dopabrain.com/portal/tools/ex-partner-1am-texting-orbiting-shield.html?lang=ko`"
+3. **2 AM Short-Form Scroll Hook (EN):**
+   > "POV: It's 2:14 AM and you told yourself 'one last Reel' 47 minutes ago. Your thumb is stuck in autoplay trance. Built a free 90-second browser-private friction breaker (no signup, no app install): `dopabrain.com/portal/tools/shortform-2am-scroll-trance-breaker.html`"
