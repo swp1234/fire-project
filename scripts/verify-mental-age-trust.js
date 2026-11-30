@@ -129,7 +129,7 @@ function verify(fixture) {
     const articleSource = source.match(/<article[\s\S]*?<\/article>/i)?.[0] || '';
     assert(articleSource.length > 3000, `${lang} guide is too thin`);
     assert(!oldGuideClaim.test(articleSource), `${lang} guide retains an unsupported age claim`);
-    assert(/2026-08-30/.test(source), `${lang} guide date is stale`);
+    assert(/2026-11-30/.test(source), `${lang} guide date is stale`);
     const graph = [...source.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)]
       .map(match => JSON.parse(match[1])).find(item => Array.isArray(item['@graph']))?.['@graph'];
     assert(graph, `${lang} guide graph schema is missing`);
@@ -137,7 +137,7 @@ function verify(fixture) {
     const faqSchema = graph.find(item => item['@type'] === 'FAQPage');
     const h1 = source.match(/<h1>([\s\S]*?)<\/h1>/i)?.[1];
     const metaDescription = source.match(/<meta name="description" content="([^"]*)">/i)?.[1];
-    assert(articleSchema?.headline === h1 && articleSchema?.description === metaDescription && articleSchema?.dateModified === '2026-08-30', `${lang} guide Article schema drift`);
+    assert(articleSchema?.headline === h1 && articleSchema?.description === metaDescription && articleSchema?.dateModified === '2026-11-30', `${lang} guide Article schema drift`);
     const visibleFaqs = [...articleSource.matchAll(/<div class="faq-item">\s*<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>\s*<\/div>/gi)]
       .map(match => ({ name: match[1].replace(/<[^>]+>/g, '').trim(), text: match[2].replace(/<[^>]+>/g, '').trim() }));
     const schemaFaqs = faqSchema?.mainEntity?.map(item => ({ name: item.name, text: item.acceptedAnswer?.text })) || [];

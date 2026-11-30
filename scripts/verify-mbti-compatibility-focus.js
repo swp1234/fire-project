@@ -62,7 +62,7 @@ function verifySource(fixture) {
   assert(article.includes('data-mbti-compatibility-contract="2026-08-30"'), 'Release contract marker is missing');
   assert(article.includes(`<title>${TITLE}</title>`), 'Canonical title contract drifted');
   assert(article.includes(`<meta name="description" content="${DESCRIPTION}">`), 'Canonical description contract drifted');
-  assert(article.includes('<meta name="dateModified" content="2026-08-30">'), 'dateModified metadata is stale');
+  assert(article.includes('<meta name="dateModified" content="2026-11-30">'), 'dateModified metadata is stale');
   assert(article.includes(`<link rel="canonical" href="${CANONICAL}">`), 'Canonical URL contract drifted');
   assert(count(article, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi) === 1, 'Canonical page must have exactly one Auto Ads loader');
   assert(article.includes('https://www.myersbriggs.org/type-in-my-life/personality-type-and-relationships/home.htm'), 'Official Myers-Briggs relationship source is missing');
@@ -77,7 +77,7 @@ function verifySource(fixture) {
   assert(articleSchema && breadcrumb, 'Article or Breadcrumb schema is missing');
   assert(articleSchema.headline === HEADLINE, 'Article schema headline drifted');
   assert(articleSchema.description === DESCRIPTION, 'Article schema description drifted');
-  assert(articleSchema.dateModified === '2026-08-30' && articleSchema.inLanguage === 'ko', 'Article schema date/language drifted');
+  assert(articleSchema.dateModified === '2026-11-30' && articleSchema.inLanguage === 'ko', 'Article schema date/language drifted');
 
   const text = visibleText(article);
   assert(!/\b\d{2,3}\s*점\b|천생연분|최악\s*궁합|완벽한\s*궁합/.test(text), 'Arbitrary compatibility score or deterministic claim is present');
@@ -91,7 +91,7 @@ function verifySource(fixture) {
   assert(/track\('content_mbti_compare_use'(?:,|\))/.test(article), 'Comparison-use telemetry is missing');
   assert(!/content_mbti_compare_use'\s*,\s*\{[^}]*type/i.test(article), 'Comparison telemetry leaks selected types');
 
-  const sitemapRow = `<loc>${CANONICAL}</loc><lastmod>2026-08-30</lastmod>`;
+  const sitemapRow = `<loc>${CANONICAL}</loc><lastmod>2026-11-30</lastmod>`;
   assert(sitemap.includes(sitemapRow), 'Canonical sitemap row/date is missing');
   assert(!sitemap.includes(OLD_PATH), 'Redirected duplicate remains in sitemap');
   assert(count(index, /\/portal\/blog\/mbti-compatibility\.html/g) === 1 && !index.includes(OLD_PATH), 'Blog catalog does not expose one canonical MBTI guide');

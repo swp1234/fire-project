@@ -187,6 +187,19 @@ const TOOLS = [
   '/portal/tools/unsolicited-advice-polite-deflector.html',
   '/portal/tools/late-night-heavy-meal-sleep-reset.html',
   '/portal/tools/sleep-tracker-orthosomnia-calm-reset.html',
+  '/portal/tools/year-end-quiet-burnout-decompression.html',
+  '/portal/tools/new-year-2027-anti-resolution-builder.html',
+  '/portal/tools/quitters-day-january-habit-rescue.html',
+  '/portal/tools/popcorn-brain-2027-dopamine-reset.html',
+  '/portal/tools/agentic-ai-2027-career-calm-audit.html',
+  '/portal/tools/holiday-spending-financial-calm-reset.html',
+  '/portal/tools/december-social-fatigue-rsvp-filter.html',
+  '/portal/tools/winter-solstice-circadian-energy-plan.html',
+  '/portal/tools/dry-january-urge-surf-companion.html',
+  '/portal/tools/future-self-2027-quarterly-compass.html',
+  '/portal/tools/year-end-loneliness-gentle-connection-plan.html',
+  '/portal/tools/january-back-to-work-sunday-reset.html',
+  '/portal/tools/sleep-schedule-reset-2027-new-year.html',
   '/portal/tools/index.html'
 ];
 

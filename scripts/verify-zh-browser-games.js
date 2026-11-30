@@ -49,7 +49,7 @@ function verifySource(fixture, checkProjects = true) {
   const { page, index, sitemap } = fixture;
   const text = visibleText(page);
   assert(page.includes('data-browser-games-contract="2026-08-30"'), 'Browser-games release marker is missing');
-  assert(page.includes('<meta name="dateModified" content="2026-08-30">'), 'Browser-games dateModified is stale');
+  assert(page.includes('<meta name="dateModified" content="2026-11-30">'), 'Browser-games dateModified is stale');
   assert(page.includes(`<link rel="canonical" href="${LIVE_URL}">`), 'Browser-games canonical drifted');
   assert(count(page, /rel="alternate"\s+hreflang=/g) === 2, 'Browser-games hreflang must be zh plus x-default');
   assert(count(page, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi) === 1, 'Browser-games page must have exactly one Auto Ads loader');
@@ -79,7 +79,7 @@ function verifySource(fixture, checkProjects = true) {
   assert(schemas.length === 1 && schemas[0]['@graph']?.length === 2, 'Browser-games schema must contain Article and Breadcrumb only');
   const types = schemas[0]['@graph'].map(item => item['@type']);
   assert(JSON.stringify(types) === JSON.stringify(['Article','BreadcrumbList']), 'Browser-games schema types/order drifted');
-  assert(sitemap.includes(`<loc>${LIVE_URL}</loc><lastmod>2026-08-30</lastmod>`), 'Browser-games sitemap row/date is missing');
+  assert(sitemap.includes(`<loc>${LIVE_URL}</loc><lastmod>2026-11-30</lastmod>`), 'Browser-games sitemap row/date is missing');
   const card = index.match(/<a href="\/portal\/blog\/zh\/browser-games\.html"[\s\S]*?<\/a>/)?.[0] || '';
   assert(card.includes('按 3、10、20 分钟选择') && !/最好玩|TOP/i.test(card), 'Chinese catalog retains the old popularity claim');
   return { schemas: types.length, catalogRoutes: catalog.length, verifiedDestinations: TARGETS.length, submitted: 1 };
@@ -88,7 +88,7 @@ function verifySource(fixture, checkProjects = true) {
 function runMutations(baseline) {
   const mutations = [
     ['hidden-rating','unsupported schema',value=>{value.page += '<script type="application/ld+json">{"@type":"AggregateRating"}</script>';}],
-    ['stale-date','dateModified is stale',value=>{value.page=value.page.replace('dateModified" content="2026-08-30','dateModified" content="2026-06-19');}],
+    ['stale-date','dateModified is stale',value=>{value.page=value.page.replace('dateModified" content="2026-11-30','dateModified" content="2026-06-19');}],
     ['ranking-claim','unsupported popularity',value=>{value.page=value.page.replace('这里没有','2026 TOP 10 最好玩的游戏；这里没有');}],
     ['missing-boundary','ranking or duration boundary is missing',value=>{value.page=value.page.replace('这不是人气排行榜','这些游戏排名全球第一').replace('时长只是选游戏的参考','时间保证准确');}],
     ['broken-primary','Primary 2048 bridge is broken',value=>{value.page=value.page.replace('/puzzle-2048/?lang=zh&amp;source=zh_browser_games_primary','/portal/');}],
@@ -98,7 +98,7 @@ function runMutations(baseline) {
     ['selection-leak','telemetry leaks the selected time',value=>{value.page=value.page.replace("{interaction_name:'time_game_picker'}", "{interaction_name:'time_game_picker',time:button.dataset.time}");}],
     ['missing-use-guard','Exact-once game-picker use telemetry is missing',value=>{value.page=value.page.replace('pickerUseSent=false','pickerUsed=false').replace(/pickerUseSent/g,'');}],
     ['missing-click','Game click telemetry is missing',value=>{value.page=value.page.replace("track('content_game_click'", "track('content_related_click'");}],
-    ['missing-sitemap','sitemap row/date is missing',value=>{value.sitemap=value.sitemap.replace(`  <url><loc>${LIVE_URL}</loc><lastmod>2026-08-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n`, '');}],
+    ['missing-sitemap','sitemap row/date is missing',value=>{value.sitemap=value.sitemap.replace(`  <url><loc>${LIVE_URL}</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n`, '');}],
     ['catalog-claim','catalog retains the old popularity claim',value=>{value.index=value.index.replace('免费浏览器小游戏：按 3、10、20 分钟选择','2026年最好玩的免费在线游戏 TOP 10');}],
   ];
   for (const [name, expected, mutate] of mutations) {

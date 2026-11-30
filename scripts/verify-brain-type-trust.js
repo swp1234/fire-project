@@ -78,7 +78,7 @@ function verify(fixture) {
   assert(/pas un scan cérébral/i.test(guide) && /ne mesure ni l’intelligence ni un hémisphère dominant/i.test(guide) && /10 réponses binaires/.test(guide), 'French Brain Type guide boundary or formula missing');
   assert(guide.includes('/brain-type/?lang=fr&amp;start=1&amp;surface=fr_brain_type_primary'), 'French Brain Type primary route broken');
   assert(/intersectionRatio>=\.5/.test(guide) && /},500\)/.test(guide), 'French Brain Type qualified exposure missing');
-  assert(sitemap.includes('https://dopabrain.com/portal/blog/fr/test-type-cerveau.html</loc><lastmod>2026-08-30'), 'French Brain Type sitemap row missing');
+  assert(sitemap.includes('https://dopabrain.com/portal/blog/fr/test-type-cerveau.html</loc><lastmod>2026-11-30'), 'French Brain Type sitemap row missing');
   assert(/Style cognitif : règle et limites/.test(index), 'French Brain Type catalog card stale');
   return { ok: true, locales: LANGS.length, hreflangs: hrefs.size, schemaTypes };
 }

@@ -34,7 +34,7 @@ function fixture() {
 function verifySource(value) {
   const text = visible(value.guide);
   assert(value.guide.includes('data-ja-brain-type-contract="2026-08-30"'), 'Japanese Brain Type guide marker missing');
-  assert(value.guide.includes('<meta name="dateModified" content="2026-08-30">'), 'Japanese Brain Type guide date is stale');
+  assert(value.guide.includes('<meta name="dateModified" content="2026-11-30">'), 'Japanese Brain Type guide date is stale');
   assert(value.guide.includes(`<link rel="canonical" href="${LIVE}">`), 'Japanese Brain Type canonical drifted');
   assert(count(value.guide, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi) === 1, 'Japanese Brain Type Auto Ads loader drifted');
   assert(!/FAQPage|AggregateRating|content_ad_impression|data-ad-slot=|adsbygoogle\.push/i.test(value.guide), 'Japanese Brain Type guide retains unsupported schema or ad telemetry');
@@ -45,7 +45,7 @@ function verifySource(value) {
   assert(JSON.stringify(quick) === JSON.stringify(QUICK), 'Japanese Brain Type quick-route set drifted');
   assert(/intersectionRatio>=\.5/.test(value.guide) && /},500\)/.test(value.guide) && /content_ja_brain_type_view/.test(value.guide), 'Japanese Brain Type qualified exposure missing');
   assert(/content_cta_click/.test(value.guide) && /content_related_click/.test(value.guide), 'Japanese Brain Type click telemetry missing');
-  assert(value.sitemap.includes(`<loc>${LIVE}</loc><lastmod>2026-08-30</lastmod>`), 'Japanese Brain Type sitemap row/date missing');
+  assert(value.sitemap.includes(`<loc>${LIVE}</loc><lastmod>2026-11-30</lastmod>`), 'Japanese Brain Type sitemap row/date missing');
   const card = value.index.match(/<a href="\/portal\/blog\/ja\/brain-type-test\.html"[\s\S]*?<\/a>/)?.[0] || '';
   assert(/採点ルールと限界/.test(card) && /更新 2026-08/.test(card), 'Japanese Brain Type catalog card stale');
   assert(value.appHtml.includes('data-brain-type-contract="2026-08-30"'), 'Brain Type privacy release missing');

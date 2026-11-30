@@ -94,13 +94,13 @@ function verifySource(fixture) {
   assert(writeIndex >= 0 && successIndex > writeIndex && shareIndex > successIndex, 'Clipboard share is recorded before success');
 
   const cached = [...sw.matchAll(/'\/future-self\/([^']+)'/g)].map(match => match[1]);
-  assert(sw.includes("const CACHE_NAME = 'future-self-v4'"), 'Future Self service-worker cache version is stale');
+  assert(sw.includes("const CACHE_NAME = 'future-self-v4-harmony26'"), 'Future Self service-worker cache version is stale');
   assert(!cached.includes('js/quiz-data.js'), 'Service worker caches a nonexistent quiz-data file');
   for (const lang of LANGS) assert(cached.includes(`js/locales/${lang}.json`), `Service worker omits ${lang} locale`);
   for (const relative of cached) assert(fs.existsSync(path.join(APP, ...relative.split('/'))), `Service worker asset is missing: ${relative}`);
 
   assert(guide.includes('data-future-self-guide-contract="2026-08-30"'), 'Guide release contract marker is missing');
-  assert(guide.includes('<meta name="dateModified" content="2026-08-30">'), 'Guide dateModified is stale');
+  assert(guide.includes('<meta name="dateModified" content="2026-11-30">'), 'Guide dateModified is stale');
   assert(count(guide, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi) === 1, 'Guide must have exactly one Auto Ads loader');
   assert(!/FAQPage|AggregateRating|content_ad_impression/.test(guide), 'Guide retains unsupported schema or synthetic ad telemetry');
   assert(!/AI가\s+[^.]{0,30}미래를\s+예측|AI 미래 예측 테스트|심리학 기반/.test(visibleText(guide)), 'Guide retains an unsupported AI or psychology claim');
@@ -113,7 +113,7 @@ function verifySource(fixture) {
   assert(/track\('content_cta_click',params\)/.test(guide), 'Guide CTA click telemetry is missing');
   const guideSchemas = parseJsonLd(guide);
   assert(guideSchemas.length === 1 && guideSchemas[0]['@graph']?.length === 2, 'Guide must expose Article and Breadcrumb schema only');
-  assert(sitemap.includes(`<loc>https://dopabrain.com${GUIDE_URL_PATH}</loc><lastmod>2026-08-30</lastmod>`), 'Guide sitemap row/date is missing');
+  assert(sitemap.includes(`<loc>https://dopabrain.com${GUIDE_URL_PATH}</loc><lastmod>2026-11-30</lastmod>`), 'Guide sitemap row/date is missing');
   const indexCard = koIndex.match(/<a href="\/portal\/blog\/ko\/future-self-prediction-test\.html"[\s\S]*?<\/a>/)?.[0] || '';
   assert(indexCard.includes('미래의 나: 8장면 선택 테스트') && !/AI|예측/.test(indexCard), 'Korean catalog card retains the old prediction claim');
   return { appSchemas:appSchemas.length, locales:LANGS.length, quickRoutes:quick.length, submitted:1 };
@@ -129,13 +129,13 @@ function runMutations(baseline) {
     ['auto-start-removed', 'Linked auto-start contract is missing', value => { value.appJs=value.appJs.replace("if (ENTRY_QUERY.get('start') === '1') startJourney('linked');", ''); }],
     ['result-privacy-leak', 'Result type or score leaks', value => { value.appJs=value.appJs.replace("question_count: MOMENTS.length,", "result_type: winner,\n            question_count: MOMENTS.length,"); }],
     ['premature-share', 'Clipboard share is recorded before success', value => { value.appJs=value.appJs.replace("navigator.clipboard.writeText('https://dopabrain.com/future-self/').then(() => {", "if (typeof gtag === 'function') gtag('event', 'share', { method: 'clipboard', app_name: 'future-self' });\n    navigator.clipboard.writeText('https://dopabrain.com/future-self/').then(() => {"); }],
-    ['stale-service-worker', 'Future Self service-worker cache version is stale', value => { value.sw=value.sw.replace('future-self-v4','future-self-v3'); }],
+    ['stale-service-worker', 'Future Self service-worker cache version is stale', value => { value.sw=value.sw.replace('future-self-v4-harmony26','future-self-v3'); }],
     ['missing-locale-cache', 'Service worker omits fr locale', value => { value.sw=value.sw.replace("    '/future-self/js/locales/fr.json',\n", ''); }],
     ['broken-primary-cta', 'Primary guide CTA does not auto-start', value => { value.guide=value.guide.replace('/future-self/?lang=ko&start=1&source=future_self_guide_primary','/portal/'); }],
     ['tracking-too-easy', 'Qualified CTA exposure contract is incomplete', value => { value.guide=value.guide.replace('entry.intersectionRatio>=0.5','entry.intersectionRatio>=0'); }],
     ['missing-cta-click', 'Guide CTA click telemetry is missing', value => { value.guide=value.guide.replace("track('content_cta_click',params)", "track('content_related_click',params)"); }],
     ['unsupported-guide-claim', 'Guide retains an unsupported AI', value => { value.guide=value.guide.replace('상상 속 미래 하루의 8장면을 고르면', 'AI가 미래를 예측합니다. 상상 속 미래 하루의 8장면을 고르면'); }],
-    ['missing-sitemap', 'Guide sitemap row/date is missing', value => { value.sitemap=value.sitemap.replace(`<url><loc>https://dopabrain.com${GUIDE_URL_PATH}</loc><lastmod>2026-08-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`, ''); }],
+    ['missing-sitemap', 'Guide sitemap row/date is missing', value => { value.sitemap=value.sitemap.replace(`<url><loc>https://dopabrain.com${GUIDE_URL_PATH}</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`, ''); }],
   ];
   for (const [name, expected, mutate] of mutations) {
     const fixture = clone(baseline);

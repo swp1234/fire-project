@@ -57,7 +57,7 @@ function verifySource(data) {
   const { guide, index, sitemap, appHtml, appJs, words, sw, locales } = data;
   const text = visibleText(guide);
   assert(guide.includes('data-typing-guide-contract="2026-08-30"'), 'Spanish typing guide release marker is missing');
-  assert(guide.includes('<meta name="dateModified" content="2026-08-30">'), 'Spanish typing guide dateModified is stale');
+  assert(guide.includes('<meta name="dateModified" content="2026-11-30">'), 'Spanish typing guide dateModified is stale');
   assert(guide.includes(`<link rel="canonical" href="${LIVE_GUIDE}">`), 'Spanish typing guide canonical drifted');
   assert(count(guide, /rel="alternate"\s+hreflang=/g) >= 2, 'Spanish typing guide hreflang must include alternates');
   assert(count(guide, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi) === 1, 'Spanish typing guide must have exactly one Auto Ads loader');
@@ -72,7 +72,7 @@ function verifySource(data) {
   assert(/content_cta_click/.test(guide) && !/typedText|wpm|accuracy/.test(guide.match(/const params=\{[^}]+\}/)?.[0] || ''), 'Spanish typing guide click telemetry is missing or leaks results');
   const guideTypes = schemas(guide)[0]?.['@graph']?.map(item => item['@type']) || [];
   assert(JSON.stringify(guideTypes) === JSON.stringify(['Article','BreadcrumbList']), 'Spanish typing guide schema must be Article and Breadcrumb only');
-  assert(sitemap.includes(`<loc>${LIVE_GUIDE}</loc><lastmod>2026-08-30</lastmod>`), 'Spanish typing sitemap row/date is missing');
+  assert(sitemap.includes(`<loc>${LIVE_GUIDE}</loc><lastmod>2026-11-30</lastmod>`), 'Spanish typing sitemap row/date is missing');
   const card = index.match(/<a href="\/portal\/blog\/es\/test-velocidad-escritura-guia\.html"[\s\S]*?<\/a>/)?.[0] || '';
   assert(/WPM y precisión/.test(card) && /Actualizado 2026-08/.test(card), 'Spanish typing catalog card is stale');
 
@@ -106,7 +106,7 @@ function verifySource(data) {
 function mutations(baseline) {
   const cases = [
     ['hidden-faq','unsupported schema',v=>{v.guide += '<script type="application/ld+json">{"@type":"FAQPage"}</script>'}],
-    ['stale-date','dateModified is stale',v=>{v.guide=v.guide.replace('dateModified" content="2026-08-30','dateModified" content="2026-06-19')}],
+    ['stale-date','dateModified is stale',v=>{v.guide=v.guide.replace('dateModified" content="2026-11-30','dateModified" content="2026-06-19')}],
     ['population-claim','result and health boundary is missing',v=>{v.guide=v.guide.replace('No usamos una base de datos poblacional','Usamos una base de datos poblacional').replace('no mostramos percentiles','mostramos percentiles').replace('no ofrece evaluación médica','ofrece evaluación médica')}],
     ['formula-removed','formula is missing',v=>{v.guide=v.guide.replace('WPM mostrado =','Resultado =')}],
     ['primary-broken','primary route is broken',v=>{v.guide=v.guide.replace('/typing-speed/?lang=es&amp;mode=word&amp;difficulty=normal&amp;source=es_typing_speed_primary','/portal/')}],

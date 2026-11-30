@@ -60,7 +60,7 @@ function source(value) {
     "Chinese HSP guide marker missing",
   );
   ok(
-    value.guide.includes('<meta name="dateModified" content="2026-08-30" />'),
+    value.guide.includes('<meta name="dateModified" content="2026-11-30" />'),
     "Chinese HSP guide date stale",
   );
   ok(
@@ -128,7 +128,7 @@ function source(value) {
     "Chinese HSP telemetry leaks a private choice",
   );
   ok(
-    value.sitemap.includes(`<loc>${LIVE}</loc><lastmod>2026-08-30</lastmod>`),
+    value.sitemap.includes(`<loc>${LIVE}</loc><lastmod>2026-11-30</lastmod>`),
     "Chinese HSP sitemap stale",
   );
   ok(
