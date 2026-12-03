@@ -10,7 +10,7 @@ function ok(value,message){if(!value)throw Error(message)}function read(file){re
 function fixture(){return{guide:read(path.join(PORTAL,'blog','fr','minesweeper-strategy.html')),catalog:read(path.join(PORTAL,'blog','fr','index.html')),sitemap:read(path.join(PORTAL,'blog','sitemap.xml')),html:read(path.join(APP,'index.html')),js:read(path.join(APP,'js','app.js')),locale:read(path.join(APP,'js','locales','fr.json')),manifest:read(path.join(APP,'manifest.json')),sw:read(path.join(APP,'sw.js'))}}
 function source(v){
   ok(v.guide.includes('data-fr-minesweeper-guide-contract="2026-09-01"'),'French guide contract missing');
-  ok(/dateModified[^\n]+2026-09-01/.test(v.guide)&&/<h1>Stratégie Démineur : 2 règles pour trouver une case sûre<\/h1>/.test(v.guide),'French guide identity or release date drifted');
+  ok(/dateModified[^\n]+2026-12-03/.test(v.guide)&&/<h1>Stratégie Démineur : 2 règles pour trouver une case sûre<\/h1>/.test(v.guide),'French guide identity or release date drifted');
   ok(v.guide.includes('Nombre − drapeaux = cases fermées')&&v.guide.includes('Nombre = drapeaux → les autres cases sont sûres'),'two deterministic rules missing');
   for(const text of ['propre à la version DopaBrain','Certains plateaux exigent une supposition','aucune garantie de victoire ou de résolution','La grille, les cases, la victoire ou défaite et le temps ne sont pas envoyés'])ok(v.guide.includes(text),'guide boundary missing: '+text);
   ok(count(v.guide,/href="\/minesweeper\/\?lang=fr&amp;source=fr_minesweeper_guide"/g)===2,'two identical French game routes required');
@@ -20,7 +20,7 @@ function source(v){
   ok(count(v.guide,/class="related-link quick-card"/g)===4,'four related routes required');
   ok(count(v.guide,/\/portal\/js\/ad-loader\.js/g)===1&&!/<ins[^>]+adsbygoogle|data-ad-slot|adsbygoogle\s*(?:=|\.push)|content_ad_impression|cross-promo\.js|FAQPage|AggregateRating|15 minutes? de démineur|améliore (?:la|les) (?:mémoire|compétences)|résoudre chaque plateau/i.test(v.guide),'guide claim, schema, promotion, or Auto Ads contract drifted');
   ok(v.catalog.includes(GUIDE_ROUTE)&&v.catalog.includes('Stratégie Démineur : 2 règles pour une case sûre'),'French catalog card drifted');
-  ok(count(v.sitemap,new RegExp(GUIDE_LIVE.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'))===1&&v.sitemap.includes('<loc>'+GUIDE_LIVE+'</loc><lastmod>2026-09-01</lastmod>'),'focused sitemap row missing or duplicated');
+  ok(count(v.sitemap,new RegExp(GUIDE_LIVE.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'))===1&&v.sitemap.includes('<loc>'+GUIDE_LIVE+'</loc><lastmod>2026-12-03</lastmod>'),'focused sitemap row missing or duplicated');
 
   ok(v.html.includes("allowedSources = new Set(['ja_minesweeper_guide','fr_minesweeper_guide'])"),'app source allowlist drifted');
   ok(v.html.indexOf('allowedSources')<v.html.indexOf('googletagmanager.com/gtag/js'),'app sanitizer must precede analytics');

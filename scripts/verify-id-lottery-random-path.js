@@ -22,7 +22,7 @@ function source(v){
   const schemas=[...v.guide.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match=>JSON.parse(match[1]));
   ok(schemas.length===1&&JSON.stringify(schemas[0]['@graph'].map(item=>item['@type']))===JSON.stringify(['Article','BreadcrumbList']),'guide schema types drifted');
   ok(v.catalog.includes('/portal/blog/id/lottery-number-guide.html')&&v.catalog.includes('Generator Angka Acak 6/45')&&v.catalog.includes('2026-09 diperbarui'),'Indonesian catalog stale');
-  ok(v.sitemap.includes('<loc>'+GUIDE_LIVE+'</loc><lastmod>2026-09-01</lastmod>'),'focused sitemap row missing');
+  ok(v.sitemap.includes('<loc>'+GUIDE_LIVE+'</loc><lastmod>2026-12-03</lastmod>'),'focused sitemap row missing');
   ok(count(v.html,/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/g)===1,'app must load Auto Ads once');
   ok(!/AggregateRating|FAQPage|page_engage|content_ad_impression|data-ad-slot|<ins[^>]+adsbygoogle|adsbygoogle\s*(?:=|\.push)|simulationSection|premiumSection|freqGrid|cross-promo\.js/.test(v.html+'\n'+v.js),'app fake proof, obsolete feature, or manual ad remains');
   ok(!/Math\.random/.test(v.js),'Math.random fallback remains');

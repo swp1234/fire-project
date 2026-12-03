@@ -25,7 +25,7 @@ function source(v){
   const schemas=[...v.guide.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match=>JSON.parse(match[1]));
   ok(schemas.length===1&&JSON.stringify(schemas[0]['@graph'].map(item=>item['@type']))===JSON.stringify(['Article','BreadcrumbList']),'guide schema types drifted');
   ok(v.catalog.includes(GUIDE_ROUTE)&&v.catalog.includes('从方块拼图开始的 4 个入口')&&v.catalog.includes('2026-09 更新'),'Chinese catalog stale');
-  ok(v.sitemap.includes('<loc>'+GUIDE_LIVE+'</loc><lastmod>2026-09-01</lastmod>'),'focused sitemap row missing');
+  ok(v.sitemap.includes('<loc>'+GUIDE_LIVE+'</loc><lastmod>2026-12-03</lastmod>'),'focused sitemap row missing');
 
   ok(v.html.includes('data-block-puzzle-contract="2026-09-01"'),'app release contract missing');
   const appSuspended = /data-ad-serving="suspended-invalid-traffic-/i.test(v.html);

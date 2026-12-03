@@ -241,16 +241,16 @@ https://dopabrain.com/hsp-test/?utm_source=threads&utm_medium=social&utm_campaig
 
 ## 5. Viral Growth Execution Checklist
 
-> **Direct-Posting Execution Log (Updated 2026-11-30):**
+> **Direct-Posting Execution Log (Updated 2026-12-03):**
 > - [x] **DopaBrain — DEV.to (`#showdev`) LIVE (2026-11-28)**: [150 Browser-Private Mental Wellness Tools Post](https://dev.to/woodori1234max/i-built-150-browser-private-mental-wellness-focus-tools-in-vanilla-js-zero-backend-12-languages-m47) (`utm_campaign=wellness_lab_150`).
-> - [x] **DopaBrain — Disquiet (`disquiet.io`) APPROVED + MAKERLOG LIVE (2026-11-30)**: [disquiet.io/products/dopabrain](https://disquiet.io/products/dopabrain) approved; 2026→2027 Makerlog LIVE at [disquiet.io/posts/xVCqBe](https://disquiet.io/posts/xVCqBe) (`utm_campaign=trends_2026_2027`).
+> - [x] **DopaBrain — Disquiet (`disquiet.io`) APPROVED + MAKERLOGS LIVE (2026-11-30 & 2026-12-03)**: [disquiet.io/products/dopabrain](https://disquiet.io/products/dopabrain) approved; 2026→2027 Makerlog LIVE at [disquiet.io/posts/xVCqBe](https://disquiet.io/posts/xVCqBe); **200-Lab Milestone + 17 Visceral Impulse Makerlog LIVE** at [disquiet.io/posts/6vC22a](https://disquiet.io/posts/6vC22a) (`utm_campaign=milestone_200_impulse`).
 > - [x] **TokenLedger v9.0 — DEV.to (`#showdev`) LIVE (2026-11-28)**: [The Hidden 40% Tax in Production AI Apps](https://dev.to/woodori1234max/the-hidden-40-tax-in-production-ai-apps-guardrails-multi-agent-swarms-prompt-caching-math-3ja1) (`utm_campaign=finops_v9`).
 > - [x] **DopaBrain 2026→2027 Trend Launch — DEV.to (`#showdev`) LIVE (2026-11-30)**: [Why I Replaced "2027 New Year Resolutions" With 13 Browser-Private Vanilla JS Micro-Labs](https://dev.to/woodori1234max/why-i-replaced-2027-new-year-resolutions-with-13-browser-private-vanilla-js-micro-labs-zero-2je3) (`utm_campaign=trends_2026_2027`, 8 editorial backlinks).
-> - [x] **DopaBrain Curated Reference Gist + GitHub Release LIVE (2026-11-30)**: [Public Gist (`dopabrain-2027-behavioral-toolkit.md`)](https://gist.github.com/swp1234/7461e8069062980e6c7b6bade50758b8) + [Release `v2026.12-190-labs-crypto-dating-scroll`](https://github.com/swp1234/portal/releases/tag/v2026.12-190-labs-crypto-dating-scroll).
-> - [ ] **DopaBrain — Reddit `r/SideProject` (Draft Ready)**: Pre-filled in open browser tab (`u/woodori1234`); awaiting 1-click user CAPTCHA confirmation (remember: never include `"/day"` substring in `r/SideProject` body).
+> - [x] **DopaBrain 200-Lab Milestone — DEV.to (`#showdev`) LIVE (2026-12-03)**: [Reaching 200 Zero-Backend Behavioral Psychology Micro-Labs in Vanilla JS (Crypto FOMO, Ghosting & 2 AM Scroll Breakers)](https://dev.to/woodori1234max/reaching-200-zero-backend-behavioral-psychology-micro-labs-in-vanilla-js-crypto-fomo-ghosting-2-bm7) (`utm_campaign=milestone_200_impulse`, 10+ editorial backlinks).
+> - [x] **DopaBrain Curated Reference Gist + GitHub Release LIVE (2026-12-03)**: [Updated 200-Lab Public Gist](https://gist.github.com/swp1234/7461e8069062980e6c7b6bade50758b8) + [Release `v2026.12-200-labs-milestone`](https://github.com/swp1234/portal/releases/tag/v2026.12-200-labs-milestone).
+> - [ ] **DopaBrain — GeekNews Show GN (`news.hada.io/write`)**: 7-day new-account lock **LIFTED (2026-12-03)** (`swppark` signed in); blocked only by Cloudflare Turnstile human-verification checkbox — ready for 1-click user completion.
+> - [ ] **DopaBrain — Reddit `r/SideProject` (Draft Ready)**: Pre-filled in open browser tab (`u/woodori1234`); awaiting 1-click user CAPTCHA confirmation (never include `"/day"` substring in `r/SideProject` body).
 > - [ ] **DopaBrain — Hashnode (EN DA 85+) / Velog (KO DA 75+) / Medium (EN DA 95)**: Highest-ROI editorial backlink platforms (1-click GitHub/Google OAuth). Ready-to-publish full drafts in Section 6 below.
-> - [ ] **DopaBrain & TokenLedger — GeekNews Show GN (`news.hada.io`)**: Unlocked **2026-12-03** (7-day new-account rule) — post TokenLedger first, wait 48h, then post DopaBrain 190-Lab (Crypto/Dating/Short-Form + 2027 Reset).
-> - [ ] **DopaBrain — DEV.to & Disquiet Follow-Up (2026-12-02, 48h cadence)**: Publish the Visceral Impulse Suite teardown (Crypto FOMO, Situationships, 2 AM Short-Form) using Section 6 copy.
 
 1. **Format Requirements:**
    - Always include the target URL with distinct UTM tags (`utm_source=hashnode|velog|medium|note|hackernews|producthunt|geeknews|disquiet|reddit|threads|x|pinterest`, `utm_medium=editorial|community|social`, `utm_campaign=*`).

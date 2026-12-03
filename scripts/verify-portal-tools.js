@@ -207,6 +207,16 @@ const TOOLS = [
   '/portal/tools/retroactive-jealousy-partner-phone-calm.html',
   '/portal/tools/shortform-2am-scroll-trance-breaker.html',
   '/portal/tools/social-flex-ragebait-envy-detox.html',
+  '/portal/tools/altcoin-leverage-liquidation-panic-reset.html',
+  '/portal/tools/late-night-impulse-shopping-cart-cooler.html',
+  '/portal/tools/payday-lifestyle-creep-money-envy-check.html',
+  '/portal/tools/ghosting-unread-message-spiral-breaker.html',
+  '/portal/tools/dating-app-burnout-swipe-fatigue-reset.html',
+  '/portal/tools/love-bombing-red-flag-reality-scanner.html',
+  '/portal/tools/toxic-workplace-boss-text-boundary-shield.html',
+  '/portal/tools/bedtime-revenge-procrastination-phone-drop.html',
+  '/portal/tools/comment-section-argument-rage-exit.html',
+  '/portal/tools/sunday-night-dread-monday-cortisol-reset.html',
   '/portal/tools/index.html'
 ];
 
