@@ -342,6 +342,8 @@ function verifySource(fx) {
   assert(fx.portalSitemap.includes(`<loc>${labCanon}</loc>`), 'portal/sitemap.xml missing wellness-lab');
   assert(fx.wellnessLabJs.includes("initParams.get('mood')"), 'wellness-lab.js missing ?mood= URL deep-link support');
   assert(fx.calmPacerJs.includes('mountImpulseCooldown') && fx.calmPacerJs.includes('impulse_cooldown_start'), 'tool-calm-pacer.js missing 17-lab interactive impulse cooldown timer');
+  assert(fx.tools['crypto-fomo-revenge-trading-breaker'].js.includes('function locKey()') && fx.tools['crypto-fomo-revenge-trading-breaker'].js.includes('"frT":') && fx.tools['crypto-fomo-revenge-trading-breaker'].js.includes('"zhT":'), 'visceral impulse labs missing 6-language interactive axes/tiers');
+  assert(fx.tools['year-end-quiet-burnout-decompression'].js.includes('function locKey()') && fx.tools['year-end-quiet-burnout-decompression'].js.includes('"frT":') && fx.tools['year-end-quiet-burnout-decompression'].js.includes('"deT":') && fx.tools['year-end-quiet-burnout-decompression'].js.includes('"jaT":') && fx.tools['year-end-quiet-burnout-decompression'].js.includes('"zhT":'), '2027 reset labs missing 6-language interactive axes/tiers');
 
   return { newTools: NEW_TOOLS.length, existingUpgraded: EXISTING_FLAGSHIPS.length, bridgeCount: fx.bridgeCount };
 }
@@ -403,6 +405,8 @@ function runMutations(base) {
     ['wellness-lab-missing-search', () => { const m = clone(); m.wellnessLabHtml = m.wellnessLabHtml.replace('id="labSearch"', 'id="removedSearch"'); return m; }],
     ['wellness-lab-missing-mood-deeplink', () => { const m = clone(); m.wellnessLabJs = m.wellnessLabJs.replace("initParams.get('mood')", "initParams.get('removed')"); return m; }],
     ['impulse-cooldown-removed', () => { const m = clone(); m.calmPacerJs = m.calmPacerJs.replaceAll('mountImpulseCooldown', 'removedCooldown'); return m; }],
+    ['visceral-6lang-axes-missing', () => { const m = clone(); m.tools['crypto-fomo-revenge-trading-breaker'].js = m.tools['crypto-fomo-revenge-trading-breaker'].js.replace('function locKey()', 'function removedLoc()'); return m; }],
+    ['reset-2027-6lang-axes-missing', () => { const m = clone(); m.tools['year-end-quiet-burnout-decompression'].js = m.tools['year-end-quiet-burnout-decompression'].js.replace('function locKey()', 'function removedLoc()'); return m; }],
     ['calm-pacer-synthetic-leak', () => { const m = clone(); m.calmPacerJs += '\n// page_engage'; return m; }],
   ];
   for (const [name, build] of cases) {
