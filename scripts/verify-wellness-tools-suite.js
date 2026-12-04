@@ -223,6 +223,16 @@ const NEW_TOOLS = [
   'late-night-food-delivery-dopamine-pause',
   'gacha-lootbox-one-more-pull-stopper',
   'burnout-rage-quit-email-cooldown',
+  'crypto-airdrop-scam-fomo-pause',
+  'credit-card-bnpl-installment-trap-check',
+  'housing-rent-salary-comparison-spiral',
+  'texting-anxiety-typing-dots-spiral-calm',
+  'toxic-ex-hoovering-comeback-reality-check',
+  'one-sided-friendship-energy-drain-audit',
+  'youtube-shorts-autoplay-binge-eject',
+  'news-doom-war-economy-cortisol-detox',
+  'ai-job-replacement-midnight-panic-reset',
+  'perfectionist-all-or-nothing-diet-habit-reset',
 ];
 const EXISTING_FLAGSHIPS = [
   'burnout-stress-differential',
@@ -329,18 +339,18 @@ function verifySource(fx) {
   }
 
   // 5. MBTI curated affiliate & tool bridge enhancement
-  assert(fx.mbtiEnhancer.includes('tag=dopabrain-20') && /\bsponsored\b/i.test(fx.mbtiEnhancer) && /curated_resource_click/.test(fx.mbtiEnhancer) && fx.mbtiEnhancer.includes('All 210 Mental Wellness Labs'), 'MBTI enhancer missing curated affiliate or 210-Lab bridge contract');
+  assert(fx.mbtiEnhancer.includes('tag=dopabrain-20') && /\bsponsored\b/i.test(fx.mbtiEnhancer) && /curated_resource_click/.test(fx.mbtiEnhancer) && fx.mbtiEnhancer.includes('All 220 Mental Wellness Labs'), 'MBTI enhancer missing curated affiliate or 220-Lab bridge contract');
 
   // 6. Contextual blog tool bridges
   assert(fx.bridgeCount >= 1249, `Expected >=1249 contextual blog tool bridges, got ${fx.bridgeCount}`);
 
-  // 7. Interactive Mental Wellness Lab Pillar Hub (210 tools + instant local search + 12-locale lead pack)
+  // 7. Interactive Mental Wellness Lab Pillar Hub (220 tools + instant local search + 12-locale lead pack)
   const labCanon = 'https://dopabrain.com/portal/tools/wellness-lab.html';
   assert(fx.wellnessLabHtml.includes(`<link rel="canonical" href="${labCanon}">`), 'wellness-lab: canonical missing');
-  assert(fx.wellnessLabHtml.includes('CollectionPage') && fx.wellnessLabHtml.includes('"numberOfItems": 210'), 'wellness-lab: CollectionPage/ItemList(210) schema missing');
+  assert(fx.wellnessLabHtml.includes('CollectionPage') && fx.wellnessLabHtml.includes('"numberOfItems": 220'), 'wellness-lab: CollectionPage/ItemList(220) schema missing');
   assert(fx.wellnessLabHtml.includes('id="labSearch"'), 'wellness-lab: instant local #labSearch input missing');
   const leadsObj = JSON.parse(fx.wellnessLabLeads);
-  assert(Object.keys(leadsObj).length === 210, `wellness-lab-leads.json must cover 210 tools, got ${Object.keys(leadsObj).length}`);
+  assert(Object.keys(leadsObj).length === 220, `wellness-lab-leads.json must cover 220 tools, got ${Object.keys(leadsObj).length}`);
   for (const slug of NEW_TOOLS) {
     assert(leadsObj[slug] && leadsObj[slug].de && leadsObj[slug].fr && leadsObj[slug].ja && leadsObj[slug].es, `wellness-lab-leads.json missing Tier-1 locales for ${slug}`);
   }
@@ -356,6 +366,7 @@ function verifySource(fx) {
   assert(fx.tools['crypto-fomo-revenge-trading-breaker'].js.includes('function locKey()') && fx.tools['crypto-fomo-revenge-trading-breaker'].js.includes('"frT":') && fx.tools['crypto-fomo-revenge-trading-breaker'].js.includes('"zhT":'), 'visceral impulse labs missing 6-language interactive axes/tiers');
   assert(fx.tools['year-end-quiet-burnout-decompression'].js.includes('function locKey()') && fx.tools['year-end-quiet-burnout-decompression'].js.includes('"frT":') && fx.tools['year-end-quiet-burnout-decompression'].js.includes('"deT":') && fx.tools['year-end-quiet-burnout-decompression'].js.includes('"jaT":') && fx.tools['year-end-quiet-burnout-decompression'].js.includes('"zhT":'), '2027 reset labs missing 6-language interactive axes/tiers');
   assert(fx.tools['avoidant-attachment-thaw-lab'].js.includes('function locKey()') && fx.tools['avoidant-attachment-thaw-lab'].js.includes('"zhT":') && fx.tools['guilt-vs-responsibility-filter'].js.includes('function locKey()') && fx.tools['guilt-vs-responsibility-filter'].js.includes('"zhT":'), 'top ZH funnel labs missing 6-language interactive axes/tiers');
+  assert(fx.tools['nvc-conflict-script-builder'].js.includes('function locKey()') && fx.tools['nvc-conflict-script-builder'].js.includes('"zhT":') && fx.tools['nvc-conflict-script-builder'].js.includes('"frT":') && fx.tools['sensory-overload-calm-kit'].js.includes('function locKey()') && fx.tools['sensory-overload-calm-kit'].js.includes('"zhT":'), 'Wave 99 top-linked labs missing 6-language interactive axes/tiers');
 
   return { newTools: NEW_TOOLS.length, existingUpgraded: EXISTING_FLAGSHIPS.length, bridgeCount: fx.bridgeCount };
 }
@@ -421,6 +432,7 @@ function runMutations(base) {
     ['visceral-6lang-axes-missing', () => { const m = clone(); m.tools['crypto-fomo-revenge-trading-breaker'].js = m.tools['crypto-fomo-revenge-trading-breaker'].js.replace('function locKey()', 'function removedLoc()'); return m; }],
     ['reset-2027-6lang-axes-missing', () => { const m = clone(); m.tools['year-end-quiet-burnout-decompression'].js = m.tools['year-end-quiet-burnout-decompression'].js.replace('function locKey()', 'function removedLoc()'); return m; }],
     ['zh-funnel-6lang-axes-missing', () => { const m = clone(); m.tools['avoidant-attachment-thaw-lab'].js = m.tools['avoidant-attachment-thaw-lab'].js.replace('function locKey()', 'function removedLoc()'); return m; }],
+    ['top-linked-wave99-6lang-missing', () => { const m = clone(); m.tools['nvc-conflict-script-builder'].js = m.tools['nvc-conflict-script-builder'].js.replace('function locKey()', 'function removedLoc()'); return m; }],
     ['calm-pacer-synthetic-leak', () => { const m = clone(); m.calmPacerJs += '\n// page_engage'; return m; }],
   ];
   for (const [name, build] of cases) {
@@ -757,10 +769,10 @@ async function runRuntime() {
       await page.click('.mood-chip[data-mood="panic"]');
       const labMoodCleared = await page.evaluate(() => document.querySelectorAll('#labGrid .lab-card').length);
       const expectLangQuery = vp.lang === 'en' ? !labBefore.firstHref.includes('?lang=') : labBefore.firstHref.includes(`?lang=${vp.lang}`);
-      assert(labBefore.lang === vp.lang && labBefore.count === 210 && labBefore.searchHeight >= 44 && expectLangQuery && labBefore.overflow <= 0, `Wellness Lab initial check failed: ${JSON.stringify(labBefore)}`);
-      assert(labAfter.count === 46 && labAfter.filterEvents === 1, `Wellness Lab filter check failed: ${JSON.stringify(labAfter)}`);
-      assert(labSearch.count >= 1 && labSearch.count < 12 && !labSearch.leakedQuery && labClearedCount === 210, `Wellness Lab search check failed: ${JSON.stringify({ labSearch, labClearedCount })}`);
-      assert(labMood.count === 7 && labMood.moodEvents === 1 && labMoodCleared === 210, `Wellness Lab mood chip check failed: ${JSON.stringify({ labMood, labMoodCleared })}`);
+      assert(labBefore.lang === vp.lang && labBefore.count === 220 && labBefore.searchHeight >= 44 && expectLangQuery && labBefore.overflow <= 0, `Wellness Lab initial check failed: ${JSON.stringify(labBefore)}`);
+      assert(labAfter.count === 48 && labAfter.filterEvents === 1, `Wellness Lab filter check failed: ${JSON.stringify(labAfter)}`);
+      assert(labSearch.count >= 1 && labSearch.count < 12 && !labSearch.leakedQuery && labClearedCount === 220, `Wellness Lab search check failed: ${JSON.stringify({ labSearch, labClearedCount })}`);
+      assert(labMood.count === 7 && labMood.moodEvents === 1 && labMoodCleared === 220, `Wellness Lab mood chip check failed: ${JSON.stringify({ labMood, labMoodCleared })}`);
 
       // 17. Gaslighting & Manipulation Reality-Check Log + XSS Escaping
       await page.goto(`${srv.origin}/portal/tools/gaslighting-reality-check.html?lang=${vp.lang}`, { waitUntil: 'domcontentloaded' });
@@ -986,7 +998,7 @@ async function runRuntime() {
         activePressed: document.querySelector('.mood-chip[data-mood="impulse"]')?.getAttribute('aria-pressed'),
         overflow: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth,
       }));
-      assert(impulseCheck.cards === 27 && impulseCheck.triage === 4 && impulseCheck.activePressed === 'true' && impulseCheck.overflow <= 0, `Wellness Lab ?mood=impulse deep-link failed: ${JSON.stringify(impulseCheck)}`);
+      assert(impulseCheck.cards === 37 && impulseCheck.triage === 4 && impulseCheck.activePressed === 'true' && impulseCheck.overflow <= 0, `Wellness Lab ?mood=impulse deep-link failed: ${JSON.stringify(impulseCheck)}`);
 
       // 43. 17-Lab Interactive Impulse Cooldown Lock Timer check (crypto-fomo-revenge-trading-breaker)
       await page.goto(`${srv.origin}/portal/tools/crypto-fomo-revenge-trading-breaker.html?lang=${vp.lang}`, { waitUntil: 'domcontentloaded' });

@@ -2,13 +2,14 @@
 
 This file keeps only evidence that still changes a product, traffic, or release decision. Full release narratives remain in Git history and child repositories; raw responses and console output belong in ignored reports.
 
-## Current account state — 2026-11-15 KST
+## Current account state — 2026-12-05 KST
 
 - Goal: `$1.40` / 7 complete days (`$0.20/day`) interim, scaling toward `$1.00/day`.
-- Observed baseline (`dopabrain.com`, 30d AdSense): **$1.62 / 30d** (`11,418` PV MTD **$0.53**), recent 7d **$0.22** (`~$0.031/day`).
-- Country RPM signal: DE `$3.70`, BE `$2.82`, FR `$2.62`, US `$1.82`, SG `$0.00` (`3,963 PV` Direct bot scan).
-- GA4 (28d): `7,407` page_view (`1,151` ad_impression, `115` content_sticky_cta_view, `89` content_cta_click), Organic Search `268` (`1.57` PV/session).
-- Account constraints: AdSense PIN hold is user-acknowledged/in-progress — do **not** re-warn or ask; focus only on human traffic quality and conversion telemetry.
+- Matured 7d (`2026-11-28..12-04`, Waves 61–84): AdSense **$0.45 / 7d** (`+10%` vs `$0.41` prior 7d; `1,132` PV, `649` impr, `8` clicks, `$0.40` RPM, `19.7%` coverage, `0` policy issues).
+- Country RPM signal (`11-28..12-04`): FR `$7.70`, CH `$6.75`, CA `$5.94`, DE `$2.09`, KR `$1.61`, JP `$1.20` vs CN `$0.27` (`517` PV = `45.7%` share).
+- GA4 (`11-28..12-04`): Bing `50` sess (`79` PV, `74–81%` eng), ChatGPT `6` (`83%`), Naver `6`, Ecosia `6`, DEV.to `2` (`28` PV, `100%`), Google `1` (`4` PV); Direct `1,762` sess (`7.5%` eng — 0–3s bot/scan hits to `/` & legacy ZH blogs). `test_start=21` → `test_complete=11` (`52.4%`).
+- GSC (`2026-12-05`): `2,389` sitemap URLs (`0` errors) → **`0` indexed in sitemaps, `1` total indexed (`/`)**; `/stress-check/` crawled `11-14` not indexed; `grounding-exercise` unknown.
+- Account constraints: AdSense PIN hold is user-acknowledged/in-progress — do **not** re-warn or ask; focus only on human traffic quality, Google de-quarantine, and conversion telemetry.
 
 ## Measurement rules
 
@@ -22,23 +23,22 @@ This file keeps only evidence that still changes a product, traffic, or release 
 
 | Deployed | Workstream & scope | Pre-change baseline | Primary tracking metrics | Earliest review |
 |---|---|---|---|---|
-| 2026-11-12..15 | Foundation batches (`92ac7ff`, `6190733`, `e96b663`, `cce1392`): `127.0.0.1` AdSense block, Cloudflare SG WAF, story cards/books, 419 hub links, `root-domain` i18n, 27 organic sticky CTAs | `7d $0.22`, `127.0.0.1 4,191 PV`, SG `4,053 PV` | Zero `127.0.0.1` PV (verified 0), SG drop (-76%), CTA/curated telemetry & GSC SEO | `2026-11-22` (funnel) / `2026-12-13` (SEO) |
-| 2026-11-19 | 1,080 blog curated/sticky/preconnect + 611 quick-checks + 255 PNG OGs, `ad-loader.js` spam guard, 404 recovery, 29 active apps 12-locale `#nextStepCard`, 16 GA4 fixes (`266ebf6`, `d032e9b`) | 28d Org `316` sess (`1.47` PV/sess), `aocr.org` `149` bot sess | `curated_resource_click`, `blog_quick_check_interact`, `content_sticky_cta_view`, Organic PV/sess | `2026-11-26` (funnel) / `2026-12-17` (SEO) |
-| 2026-11-21 | Waves 1–36 (`5cc3dd3`, `b96e621`, `a49d24b`): Fixed 71 `127.0.0.1` glob leaks, 40-tool Wellness Lab (`CATALOG_COUNT=82`), `1,197` blogs, 285 bridges + 290 funnels, 12-lang affiliate localizer | `11-14..20`: `$0.40`, `127.0.0.1` `720 PV`, `curated_view=4` | Zero `127.0.0.1` PV, `curated_resource_view/click`, `wellness_lab_tool_click`, Discover & Organic PV/sess | `2026-11-28` (funnel) / `2026-12-19` (SEO) |
-| 2026-11-22 | Waves 37–48 (`11e712d`, `031fb6b`, +11 apps): 50-Tool Lab (`#labSearch`, mood chips, Calm Pacer, Next-Lab Chain), `1,111` Quick-Checks, `#bmMidJump`, 100% `x-default`, GSC 328-URL + IndexNow | `11-15..21`: `$0.41/7d` (+86%, FR `$4.23`), SG `-76%`, `sticky_view=151` | `blog_mid_tool_cta_view/click`, `wellness_pacer_start/complete`, Bing/GSC clicks | `2026-11-29` (funnel) / `2026-12-20` (SEO) |
-| 2026-11-25 | Waves 49–60 (`27f528a`, `11c2384`, +40 apps): 100% blog/tool monetization, **80-Tool Wellness Lab** (`CATALOG_COUNT=122`), 33 EN/DE/FR guides, 38-app `?lang=` bridge sync, GSC `1,667` URLs | `11-22..23`: `127.0.0.1=0`; daily RPM `$0.61–$0.76`; Mobile `$1.06` | `blog_tool_bridge_click`, `curated_resource_click`, Tier-1 EN/DE/FR organic sessions | `2026-12-02` (funnel) / `2026-12-23` (SEO) |
-| 2026-11-28 | Waves 61–84 + Figma 2026 Unified UI (`150258a`, `c3711e2`, +13 apps): **170-Tool Lab** (`CATALOG_COUNT=212`), `1,570` blogs (`2,045` URLs), Midnight Slate theme on 15 repos, DEV.to+Disquiet | `11-21..27`: sticky_view `217` (+48%), curated_view `54` (+116%), `$0.06/day` | `blog_tool_bridge_click`, `wellness_lab_tool_click`, UTM referral & Bing/GSC clicks | `2026-12-05` (funnel) / `2026-12-26` (SEO) |
-| 2026-11-30 | Waves 85–88 (`bd4ebb6`, `d9bef76`, `635cfcc`): **190-Tool Lab** (+13 2026→2027 `year2027` +7 Visceral Impulse `impulse` labs, `CATALOG_COUNT=232`) + **+95 deep EN/KO/JA/DE/FR guides** (`1,665` blogs, `2,160` URLs `0` issues), 12 stale 90d dates refreshed, DEV.to + Disquiet + GH Gist + GH Release live | `11-22..29`: Bing `49` sess, ChatGPT `5`, Google `3` (GSC `1` indexed / `1,810` unindexed; 0 crawl blocks) | `utm_campaign=trends_2026_2027` & `visceral_190` referrals, `wellness_lab_mood_chip`, Bing/Naver/Google index lift | `2026-12-07` (funnel) / `2026-12-28` (SEO) |
-| 2026-12-03 | Waves 89–95 (`63534ea`, `d8b652a`): **200-Lab Milestone** (+10 visceral labs → 17 `?mood=impulse`, `CATALOG_COUNT=242`), **+79 6-lang guides** (`1,744` blogs, `2,249` URLs `0` issues, 95/95 `hreflang=zh`), `?mood=` deep-link fix, **17-lab 12-lang SVG cooldown (`90s–15m`)**, **30/30 flagship labs full native 6-lang**, DEV.to (`...-bm7`) + Disquiet (`6vC22a`) | `11-26..12-02` (matured): **`$0.52/7d`** (+136%; FR `$7.43`, CA `$5.45`, KR `$2.47`, DE `$2.32`, CN 458 PV), Bing `46` (`80%` eng), sticky `385`, curated `151` | `impulse_cooldown_start/complete`, `utm_campaign=milestone_200_impulse`, ZH/FR/KR/DE RPM | `2026-12-10` (funnel) / `2026-12-31` (SEO) |
-| 2026-12-04 | Waves 96–98 (`a6d4f96`, `cdf8e49`): **210-Lab Milestone** (+10 visceral 6-lang labs → **27 `?mood=impulse` & 27 SVG cooldowns**, `CATALOG_COUNT=252`), **+60 6-lang guides** (`1,804` blogs, `2,319` URLs `0` issues), **15s Instant Triage Strip**, Quick-Check `role="checkbox"` fix, **8 top GA4 core & ZH-funnel labs native FR/DE/JA/ZH** (`grounding-exercise` + 50px overflow fix, `dopamine-detox-protocol`, `avoidant-attachment-thaw-lab`, `guilt-vs-responsibility-filter`), GH Release `v2026.12-210-labs-impulse-suite` | `11-20..12-03` GA4: `grounding-exercise` 32 PV, `zh/avoidant-attachment` 27 PV, `dopamine-detox` 20 PV, `zh/trauma-bonding` 369s avg | `wellness_instant_triage_click`, `blog_quick_check_interact`, FR/DE/ZH engagement & RPM | `2026-12-11` (funnel) / `2027-01-01` (SEO) |
+| 2026-11-12..19 | Foundation (`92ac7ff`..`d032e9b`): `127.0.0.1` AdSense block, SG WAF, `ad-loader.js` spam guard, 1,080 blogs curated/sticky/preconnect, 29 apps `#nextStepCard` | `7d $0.22`, `127.0.0.1 4,191 PV`, SG `4,053 PV` | Zero `127.0.0.1` PV (verified 0), SG `-76%`, sticky/curated telemetry | `2026-11-26` (done) / `2026-12-17` (SEO) |
+| 2026-11-21..25 | Waves 1–60 (`5cc3dd3`..`11c2384`): 71 glob leaks fixed, 80-Tool Lab (`CATALOG=122`), `1,197+` blogs, `#labSearch`, Calm Pacer, 100% `x-default`, 38-app `?lang=` sync | `11-14..20`: `$0.40`, `curated_view=4` | `curated_resource_view` (167/7d), `content_sticky_cta_view` (403/7d), Bing clicks | `2026-12-02` (done) / `2026-12-23` (SEO) |
+| 2026-11-28 | Waves 61–84 + Figma Midnight Slate UI (`150258a`, `c3711e2`, +13 apps): 170-Tool Lab (`CATALOG=212`), `1,570` blogs, DEV.to+Disquiet | `11-21..27`: `$0.41/7d`, sticky `217`, curated `54` | **Matured `2026-12-05`**: `$0.45/7d` (`+10%`), sticky `403` (`+86%`), curated `167` (`+209%`), Bing `50` sess (`80%` eng); **GSC `1` indexed → freeze bulk blog waves!** | `2026-12-05` (reviewed) / `2026-12-26` (SEO) |
+| 2026-11-30 | Waves 85–88 (`bd4ebb6`, `d9bef76`, `635cfcc`): 190-Tool Lab (`year2027` + `impulse`), +95 5-lang guides (`1,665` blogs), DEV.to+Disquiet+Gist | `11-22..29`: Bing `49`, ChatGPT `5`, Google `3` | `utm_campaign=trends_2026_2027`, `wellness_lab_mood_chip`, Bing/Naver/Google index lift | `2026-12-07` (funnel) / `2026-12-28` (SEO) |
+| 2026-12-03 | Waves 89–95 (`63534ea`, `d8b652a`): **200-Lab Milestone** (17 `?mood=impulse`, 17 SVG cooldowns, 30/30 flagship 6-lang), +79 6-lang guides (`1,744` blogs), DEV.to (`...-bm7` → `28` PV / `2` sess!) + Disquiet (`6vC22a`) | `11-26..12-02`: `$0.52/7d`, FR `$7.43`, Bing `46` | `impulse_cooldown_start/complete`, `utm_campaign=milestone_200_impulse`, Tier-1 RPM | `2026-12-10` (funnel) / `2026-12-31` (SEO) |
+| 2026-12-04 | Waves 96–98 (`a6d4f96`, `cdf8e49`): **210-Lab Milestone** (27 impulse/SVG cooldowns, `CATALOG=252`), +60 6-lang guides (`1,804` blogs), 15s Instant Triage, Quick-Check `role="checkbox"`, 8 top GA4 & ZH-funnel labs native 6-lang + `grounding-exercise` 50px overflow fix | `11-20..12-03` GA4: `grounding-exercise` 32 PV, `zh/avoidant-attachment` 27 PV | `wellness_instant_triage_click`, `blog_quick_check_interact`, FR/DE/ZH eng & RPM | `2026-12-11` (funnel) / `2027-01-01` (SEO) |
+| 2026-12-05 | Waves 99–101 (`ccad4a8`, `d0344fc`): **220-Lab Milestone** (`CATALOG=262`, **37 impulse/SVG cooldowns**), top-10 most-linked labs (`547` bridges) native 6-lang (mut `#60`), +60 6-lang guides (`1,864` blogs, `2,389` URLs `0` issues), GH Release `v2026.12-220-labs-impulse-master` + **Opus 5.5 High Audit** | `11-28..12-04` matured: `$0.45/7d`, GSC `1` indexed, `root-domain/sw.js` missing guards, `wellness-lab.js` `527 KB` | Freeze templated blog expansion; track SW fix, sitemap pruning, backlink referrals & RPM lift | `2026-12-12` (funnel) / `2027-01-02` (SEO) |
 
 ## Portfolio decisions still in force
 
 | Area | Current decision | Evidence or condition |
 |---|---|---|
 | Home | Keep Stress Check, HSP Test and 2048 Coach primary; focused picks secondary | Portfolio reset preserved the strongest valid search/action paths |
-| Crawl | Keep the submitted inventory small, unique, canonical and reachable | Large sitemap expansion produced little non-brand search value |
-| Blog | Preserve the 175-page focused indexable cohort; leave low-signal inventory `noindex,follow` | The cohort retained about 90% of observed Organic blog sessions |
+| Crawl | **FREEZE templated sitemap expansion; prune back to focused high-uniqueness cohort (~150–250 URLs)** | `2026-12-05` Audit confirmed `2,389` submitted URLs → `0` sitemap indexed (`1` total on Google); `/stress-check/` crawled `11-14` not indexed |
+| Blog | Preserve high-signal unique guides; do NOT add bulk templated 6-lang clones until Google indexing recovers | GSC quarantine (`1,604` Discovered + `202` Crawled not indexed) vs Bing/DEV.to high engagement |
+| Infra/SW | Add `GET` + `isSameOrigin` + `response.ok` guards to `root-domain/sw.js` & `response.ok` to `portal/sw.js`; split `wellness-lab.js` (`527 KB`) per locale | `2026-12-05` Audit caught global origin SW intercepting cross-origin AdSense/GA4 and 404s |
 | Games | Keep playable routes but suspend ad rewards/manual units during restriction | Game actions can be valid; ad exchange and adjacent-click risk cannot |
 | Reflections | Keep only disclosed scoring, visible limits, private stage telemetry and focused next actions | Unsupported ratings, percentiles, diagnoses and capability claims are not performance assets |
 | Retirements | Word Scramble, MBTI Career, Seollal, Brainrot, Delulu, Hail Mary, Luck Meter, Sleep Animal, Rizz Score and Red Flag stay retired | Their qualified action/search evidence did not justify the stale experiences |
@@ -47,18 +47,15 @@ This file keeps only evidence that still changes a product, traffic, or release 
 
 | Path | Baseline and next comparison |
 |---|---|
-| HSP → Sensory Reset | Use actual 50%-visible CTA exposure → click → generate; old hidden result views are invalid. Wait for 20 qualified views; first click-user diagnostic is 8%. |
-| Palworld settings | Existing utility gained 15 Organic landings but only one copy/preset user; compare generator → copy after 20 qualified users. |
-| Routine Planner | Two credible Organic sessions in 56 days survived scan exclusion; compare source-attributed view → plan/timer/complete after 20 qualified users. |
-| Future Self | Preserve the guide and auto-start destination; compare content view → CTA view/click → start → complete after 20 qualified CTA views. |
-| Doomscrolling → Stress Check | Preserve the US-oriented guide; compare qualified reset view/use and Stress Check click after 20 views. |
-| K-pop guide → roster/test | Preserve the valid path, but exclude all pre-reset fake proof/ad-lock events. |
-| Odyssey/Spider-Man article | Existing URL had 4 page-view users, 2 Direct landings, 1 qualified choice view, 0 selections, 0 Organic landings in 2026-08-29~09-04. Improve the existing URL only after restriction; do not create a duplicate. |
+| HSP → Sensory Reset | Use actual 50%-visible CTA exposure → click → generate; wait for 20 qualified views (first click-user diagnostic 8%). |
+| Palworld / Routine / Future Self | Preserve valid guides/destinations; compare qualified view → action after 20 qualified users. |
+| Doomscrolling → Stress Check | Preserve US-oriented guide; compare qualified reset view/use and Stress Check click after 20 views. |
+| K-pop guide → roster/test | Preserve valid path, exclude pre-reset fake proof/ad-lock events. |
 
 ## Invalid-traffic containment program — 2026-09-03 onward
 
-- Root/shared surfaces and focused products keep either one Auto Ads loader or an explicit dated suspension marker with zero ad code. Manual units, direct pushes, paid-impression guesses and ad-for-result exchanges are forbidden; `0 critical / 14 high` baseline preserved across suspended apps (`2048`, `brain-type`, `color-personality`, etc.).
+- Root/shared surfaces and focused products keep either one Auto Ads loader or an explicit dated suspension marker with zero ad code. Manual units, direct pushes, paid-impression guesses and ad-for-result exchanges are forbidden; `0 critical / 14 high` baseline preserved across suspended apps. Extend `ad-loader.js` direct-scan delay beyond SG-only to curb CN/direct 0s bounce dilution (`45.7%` PV at `$0.27` RPM).
 
 ## Verification baseline
 
-- Full release harness `146` steps (`131` package `verify:*` / `session:*`, `121` disk `verify-*.js`), zero synthetic/paid-impression tolerance, GitHub Pages build verification required per child repo.
+- Full release harness `19/19` checks (`60/60` wellness + `26/26` blog-monetization + `52/52` kpop + `11/11` mbti-retirement mutations, `262/262` portal tools Playwright), zero synthetic/paid-impression tolerance, GitHub Pages build verification required per child repo.

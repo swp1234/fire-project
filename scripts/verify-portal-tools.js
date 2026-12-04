@@ -227,6 +227,16 @@ const TOOLS = [
   '/portal/tools/late-night-food-delivery-dopamine-pause.html',
   '/portal/tools/gacha-lootbox-one-more-pull-stopper.html',
   '/portal/tools/burnout-rage-quit-email-cooldown.html',
+  '/portal/tools/crypto-airdrop-scam-fomo-pause.html',
+  '/portal/tools/credit-card-bnpl-installment-trap-check.html',
+  '/portal/tools/housing-rent-salary-comparison-spiral.html',
+  '/portal/tools/texting-anxiety-typing-dots-spiral-calm.html',
+  '/portal/tools/toxic-ex-hoovering-comeback-reality-check.html',
+  '/portal/tools/one-sided-friendship-energy-drain-audit.html',
+  '/portal/tools/youtube-shorts-autoplay-binge-eject.html',
+  '/portal/tools/news-doom-war-economy-cortisol-detox.html',
+  '/portal/tools/ai-job-replacement-midnight-panic-reset.html',
+  '/portal/tools/perfectionist-all-or-nothing-diet-habit-reset.html',
   '/portal/tools/index.html'
 ];
 
