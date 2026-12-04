@@ -217,6 +217,16 @@ const TOOLS = [
   '/portal/tools/bedtime-revenge-procrastination-phone-drop.html',
   '/portal/tools/comment-section-argument-rage-exit.html',
   '/portal/tools/sunday-night-dread-monday-cortisol-reset.html',
+  '/portal/tools/meme-coin-rugpull-sunk-cost-exit.html',
+  '/portal/tools/stock-earnings-gamble-fomo-pause.html',
+  '/portal/tools/crypto-whale-alert-doomcheck-stopper.html',
+  '/portal/tools/breadcrumbing-mixed-signals-truth-check.html',
+  '/portal/tools/stalking-ex-social-media-detox-lock.html',
+  '/portal/tools/jealousy-partner-phone-check-pause.html',
+  '/portal/tools/reels-tiktok-comparison-body-money-reset.html',
+  '/portal/tools/late-night-food-delivery-dopamine-pause.html',
+  '/portal/tools/gacha-lootbox-one-more-pull-stopper.html',
+  '/portal/tools/burnout-rage-quit-email-cooldown.html',
   '/portal/tools/index.html'
 ];
 

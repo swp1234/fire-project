@@ -1,12 +1,12 @@
 # DopaBrain current status
 
-Updated: 2026-12-03 KST. Release history: `memory/data-check-log.md`; ops loop: `dopabrain-growth-ops`.
+Updated: 2026-12-04 KST. Release history: `memory/data-check-log.md`; ops loop: `dopabrain-growth-ops`.
 
-## Latest release: 2026-12-03 Waves 89–95 (200-Lab Milestone + 79 6-Lang Guides + 30/30 Native 6-Lang UX + Promo)
-- **Matured 7d Baseline (`2026-11-26..12-02`, Waves 49–60 READY)**: AdSense **$0.52 / 7d** (`$0.074/day`, **+136%** vs `$0.22`; **FR `$7.43`**, **CH `$6.75`**, **CA `$5.45`**, **KR `$2.47`**, **DE `$2.32`**, **JP `$1.19`**, **CN `$0.17` / 458 PV**). GA4: Bing `46` (`80%` eng), ChatGPT `7` (`86%`), DEV.to `28 PV`, sticky CTA `385` (+77%), curated `151` (+180%).
-- **200-Lab Milestone & 6-Lang Content (`portal` `63534ea`, `root-domain` `d8b652a`)**: **190 → 200 Labs (`CATALOG_COUNT=242`, 17 `?mood=impulse`)** + **+79 guides (`1,665 → 1,744` blogs, `2,249` raw / `2,247` unique `0` issues; 95/95 reciprocal `hreflang="zh"`)** + refreshed `6` stale `2026-09-01` URLs & verifiers.
-- **UX/Conversion**: Fixed `?mood=` deep-linking (`wellness-lab.js`, mut `#54`), shipped **12-lang SVG Impulse Cool-Off (`90s–15m`)** on 17 labs (`tool-calm-pacer.js`, mut `#55`), upgraded **30/30 flagship labs (`17` impulse + `13` 2027 reset) to full native 6-lang (`EN/KO/ZH/JA/DE/FR`) axes, verdicts, scripts, steps, Story Cards & 12-lang chrome** (mut `#56–#57`), and surfaced `/portal/` hero cards. Passed `19/19` harness, `57/57` mut, live `200 OK` E2E, IndexNow, GSC `3/3`. Review: **2026-12-10** (funnel) / **2026-12-31** (SEO).
-- **Live Promo (2026-12-03)**: Published **DEV.to `#showdev`** (`...-bm7`), **Disquiet** (`6vC22a`), **GH Release `v2026.12-200-labs-milestone`**, updated Gist; GeekNews 7d lock lifted (user Turnstile pending). TokenLedger v10.0 (`6335a63`): 48 LLMs, 160 pages.
+## Latest release: 2026-12-04 Waves 96–98 (210-Lab Milestone + 27 Impulse/Cooldown Labs + 15s Triage + Core 8 GA4 Lab 6-Lang)
+- **210-Lab & 27-Impulse Milestone (`portal` `a6d4f96`, `root-domain` `cdf8e49`)**: Expanded **200 → 210 Labs (`CATALOG_COUNT=252`, `?mood=impulse` 17 → 27 labs + 27 SVG `90s–15m` cooldown locks)** (+10 visceral 6-lang labs: Meme-Coin Sunk Cost, Earnings Gamble, 24/7 Ticker Stopper, Breadcrumbing, Ex-Stalking Lock, Partner Phone-Check Pause, Reels/TikTok Envy, Midnight Delivery Pause, Gacha Pull Stopper, Rage-Quit Lock) + **+60 deep 6-lang guides (`1,744 → 1,804` blogs, `2,319` raw / `2,317` unique URLs `0` issues)** + **15-second Instant Triage Router** on `wellness-lab.html` (mut `#58`).
+- **Data-Driven GA4 Conversion Fixes (Wave 98)**: Fixed Quick-Check `role="checkbox"` & `.bm-qc-foot` across all `1,706` blog widgets; localized **6 foundational high-traffic GA4 labs** (`grounding-exercise` #1 32 PV + fixed 50px FR mobile overflow, `dopamine-detox-protocol` #3 20 PV, `sleep-chronotype-reset`, `procrastination-root-decoder`, `boundary-script-builder`, `imposter-syndrome-audit` → **50/50 foundational labs 0 FR/DE/JA/ZH gaps**) + upgraded top 2 ZH blog-funnel destination labs (`avoidant-attachment-thaw-lab`, `guilt-vs-responsibility-filter`, mut `#59`) to native 6-lang.
+- **Verification & Distribution**: `19/19` harness, `59/59`+`26/26`+`52/52`+`11/11` mutations, `252/252` Playwright QA, live `200 OK` prod E2E, IndexNow `80/80` `200 OK`, GSC `3/3` (`2,319` URLs), GH Release `v2026.12-210-labs-impulse-suite`, DEV.to (`...-bm7`), Disquiet (`6vC22a`). Review: **2026-12-11** (funnel) / **2027-01-01** (SEO).
+- **Matured 7d Baseline (`11-26..12-02`)**: AdSense **$0.52/7d** (+136% vs `$0.22`; FR `$7.43`, CH `$6.75`, CA `$5.45`, KR `$2.47`, DE `$2.32`, CN 458 PV). TokenLedger v10.0 (`6335a63`): 48 LLMs, 160 pages.
 
 ## Target and status
 
