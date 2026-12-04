@@ -179,10 +179,12 @@ function verifySource(fx) {
   assert(curatedSvgMeta.length === 0, `Monetized blog pages using SVG og/twitter/JSON-LD image: ${curatedSvgMeta.slice(0, 5).join(', ')}`);
   assert(brokenOgImg.length === 0, `Sitemap blog pages with broken 404 og:image: ${brokenOgImg.slice(0, 5).join(', ')}`);
   assert(brokenToolBridge.length === 0, `Blog tool bridges have orphaned CTA or unstyled bm-tb-* class: ${brokenToolBridge.slice(0, 5).join(', ')}`);
-  assert(curatedCount >= 1249, `Expected >=1249 curated blog pages, got ${curatedCount}`);
-  assert(stickyCount >= 1220, `Expected >=1220 managed sticky CTA blog pages, got ${stickyCount}`);
-  assert(quickCheckCount >= 1150, `Expected >=1150 interactive quick-check blog pages across 12 locales, got ${quickCheckCount}`);
-  assert(preconnectCount >= 1249, `Expected >=1249 AdSense preconnect blog pages, got ${preconnectCount}`);
+  const totalBlogs = Object.keys(fx.blogs).length;
+  assert(totalBlogs >= 180 && totalBlogs <= 300, `Expected focused blog sitemap cohort in [180, 300], got ${totalBlogs}`);
+  assert(curatedCount === totalBlogs, `Expected curated cards on 100% of sitemap blogs (${totalBlogs}), got ${curatedCount}`);
+  assert(stickyCount >= totalBlogs - 35, `Expected >=${totalBlogs - 35} managed sticky CTA blog pages, got ${stickyCount}`);
+  assert(quickCheckCount >= 110, `Expected >=110 interactive quick-check blog pages across focused cohort, got ${quickCheckCount}`);
+  assert(preconnectCount === totalBlogs, `Expected AdSense preconnect on 100% of sitemap blogs (${totalBlogs}), got ${preconnectCount}`);
 
   // 4. Zero GA4 blackouts, 100% affiliate tag + rel=sponsored compliance & zero SVG OG across active monetized sub-apps
   const missingAppGtag = [];
@@ -279,6 +281,7 @@ function runMutations(base) {
     ['direct-blog-bounce-guard-removed', { ...base, adLoader: base.adLoader.replace('function isDirectBlogBounceRisk', 'function disabledDirectBounce') }],
     ['root-sw-cross-origin-or-ok-guard-removed', { ...base, rootSw: base.rootSw.replace('requestUrl.origin !== self.location.origin', 'false') }],
     ['portal-sw-ok-guard-removed', { ...base, portalSw: base.portalSw.replace('response && response.ok', 'true') }],
+    ['blog-sitemap-bloat-regression', { ...base, blogs: Object.assign({}, base.blogs, Object.fromEntries(Array.from({ length: 120 }, (_, i) => [`bloat-${i}.html`, base.blogs[firstCuratedKey]]))) }],
   ];
 
   for (const [name, mutated] of cases) {

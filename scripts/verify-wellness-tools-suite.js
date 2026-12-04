@@ -349,7 +349,7 @@ function verifySource(fx) {
   assert(fx.mbtiEnhancer.includes('tag=dopabrain-20') && /\bsponsored\b/i.test(fx.mbtiEnhancer) && /curated_resource_click/.test(fx.mbtiEnhancer) && fx.mbtiEnhancer.includes('All 220 Mental Wellness Labs'), 'MBTI enhancer missing curated affiliate or 220-Lab bridge contract');
 
   // 6. Contextual blog tool bridges
-  assert(fx.bridgeCount >= 1249, `Expected >=1249 contextual blog tool bridges, got ${fx.bridgeCount}`);
+  assert(fx.bridgeCount >= 180, `Expected >=180 contextual blog tool bridges across focused sitemap cohort, got ${fx.bridgeCount}`);
 
   // 7. Interactive Mental Wellness Lab Pillar Hub (220 tools + instant local search + 12-locale lead pack)
   const labCanon = 'https://dopabrain.com/portal/tools/wellness-lab.html';
