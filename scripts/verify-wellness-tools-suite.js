@@ -284,6 +284,13 @@ function loadFixture() {
     wellnessLabHtml: fs.readFileSync(path.join(PORTAL, 'tools', 'wellness-lab.html'), 'utf8'),
     wellnessLabJs: fs.readFileSync(path.join(PORTAL, 'js', 'wellness-lab.js'), 'utf8'),
     wellnessLabLeads: fs.readFileSync(path.join(PORTAL, 'js', 'wellness-lab-leads.json'), 'utf8'),
+    wellnessLabLocaleCounts: Object.fromEntries(
+      ['ko', 'zh', 'ja', 'es', 'pt', 'de', 'fr', 'id', 'tr', 'hi', 'ru'].map((loc) => {
+        const fp = path.join(PORTAL, 'js', 'wellness-lab-data', `${loc}.json`);
+        if (!fs.existsSync(fp)) return [loc, -1];
+        return [loc, Object.keys(JSON.parse(fs.readFileSync(fp, 'utf8'))).length];
+      })
+    ),
     bridgeCount,
   };
 }
@@ -362,6 +369,10 @@ function verifySource(fx) {
   assert(fx.portalSitemap.includes(`<loc>${labCanon}</loc>`), 'portal/sitemap.xml missing wellness-lab');
   assert(fx.wellnessLabJs.includes("initParams.get('mood')"), 'wellness-lab.js missing ?mood= URL deep-link support');
   assert(fx.wellnessLabJs.includes('renderInstantTriage') && fx.wellnessLabJs.includes('wellness_instant_triage_click'), 'wellness-lab.js missing 15s instant triage router');
+  assert(Buffer.byteLength(fx.wellnessLabJs, 'utf8') < 120000, `wellness-lab.js exceeds 120KB lazy-split ceiling: ${Buffer.byteLength(fx.wellnessLabJs, 'utf8')} bytes`);
+  for (const [loc, cnt] of Object.entries(fx.wellnessLabLocaleCounts || {})) {
+    assert(cnt === 220, `wellness-lab-data/${loc}.json must cover 220 tools, got ${cnt}`);
+  }
   assert(fx.calmPacerJs.includes('mountImpulseCooldown') && fx.calmPacerJs.includes('impulse_cooldown_start'), 'tool-calm-pacer.js missing 17-lab interactive impulse cooldown timer');
   assert(fx.tools['crypto-fomo-revenge-trading-breaker'].js.includes('function locKey()') && fx.tools['crypto-fomo-revenge-trading-breaker'].js.includes('"frT":') && fx.tools['crypto-fomo-revenge-trading-breaker'].js.includes('"zhT":'), 'visceral impulse labs missing 6-language interactive axes/tiers');
   assert(fx.tools['year-end-quiet-burnout-decompression'].js.includes('function locKey()') && fx.tools['year-end-quiet-burnout-decompression'].js.includes('"frT":') && fx.tools['year-end-quiet-burnout-decompression'].js.includes('"deT":') && fx.tools['year-end-quiet-burnout-decompression'].js.includes('"jaT":') && fx.tools['year-end-quiet-burnout-decompression'].js.includes('"zhT":'), '2027 reset labs missing 6-language interactive axes/tiers');
@@ -433,6 +444,7 @@ function runMutations(base) {
     ['reset-2027-6lang-axes-missing', () => { const m = clone(); m.tools['year-end-quiet-burnout-decompression'].js = m.tools['year-end-quiet-burnout-decompression'].js.replace('function locKey()', 'function removedLoc()'); return m; }],
     ['zh-funnel-6lang-axes-missing', () => { const m = clone(); m.tools['avoidant-attachment-thaw-lab'].js = m.tools['avoidant-attachment-thaw-lab'].js.replace('function locKey()', 'function removedLoc()'); return m; }],
     ['top-linked-wave99-6lang-missing', () => { const m = clone(); m.tools['nvc-conflict-script-builder'].js = m.tools['nvc-conflict-script-builder'].js.replace('function locKey()', 'function removedLoc()'); return m; }],
+    ['wellness-lab-bundle-bloat', () => { const m = clone(); m.wellnessLabJs += '\n// ' + 'x'.repeat(25000); return m; }],
     ['calm-pacer-synthetic-leak', () => { const m = clone(); m.calmPacerJs += '\n// page_engage'; return m; }],
   ];
   for (const [name, build] of cases) {

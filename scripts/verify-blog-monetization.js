@@ -58,6 +58,8 @@ function loadFixture() {
     bmCss: fs.readFileSync(path.join(PORTAL_DIR, 'css', 'blog-monetization.css'), 'utf8'),
     bmJs: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'blog-monetization.js'), 'utf8'),
     adLoader: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'ad-loader.js'), 'utf8'),
+    rootSw: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'sw.js'), 'utf8'),
+    portalSw: fs.readFileSync(path.join(PORTAL_DIR, 'sw.js'), 'utf8'),
     page404: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', '404.html'), 'utf8'),
     llmsTxt: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'llms.txt'), 'utf8'),
     llmsFullTxt: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'llms-full.txt'), 'utf8'),
@@ -102,11 +104,14 @@ function verifySource(fx) {
   assert(/data-tool-slug/.test(fx.bmJs), 'blog-monetization.js missing exact per-tool bridge slug attribution');
   assert(!/page_engage|ad_impression/i.test(fx.bmJs), 'blog-monetization.js contains forbidden synthetic telemetry');
 
-  // 2. Managed ad-loader.js RPM shield
+  // 2. Managed ad-loader.js RPM shield & Service Worker fetch guards
   assert(fx.adLoader.includes("CLIENT_ID = 'ca-pub-3600813755953882'"), 'ad-loader.js client ID drifted');
   assert(/function\s+isLocalOrPreviewHost\b/.test(fx.adLoader), 'ad-loader.js missing localhost guard');
   assert(/function\s+isSpamReferrer\b/.test(fx.adLoader) && /aocr\.org/.test(fx.adLoader), 'ad-loader.js missing spam referrer guard');
   assert(/function\s+isScanRisk\b/.test(fx.adLoader), 'ad-loader.js missing SG scan risk guard');
+  assert(/function\s+isDirectBlogBounceRisk\b/.test(fx.adLoader) && /DIRECT_BLOG_DELAY_MS/.test(fx.adLoader), 'ad-loader.js missing direct-blog bounce guard');
+  assert(/method\s*!==\s*['"]GET['"]/.test(fx.rootSw) && /origin\s*!==\s*self\.location\.origin/.test(fx.rootSw) && /\.ok\b/.test(fx.rootSw), 'root-domain/sw.js missing GET, same-origin, or response.ok cache guard');
+  assert(/method\s*!==\s*['"]GET['"]/.test(fx.portalSw) && /origin\s*===\s*self\.location\.origin/.test(fx.portalSw) && /\.ok\b/.test(fx.portalSw), 'portal/sw.js missing GET, same-origin, or response.ok cache guard');
 
   // 3. Portfolio-wide blog monetization & GA4 integrity
   let curatedCount = 0;
@@ -210,6 +215,7 @@ function verifySource(fx) {
   assert(/method:\s*'HEAD'/.test(fx.page404), '404.html missing HEAD verification to prevent redirect loops');
   assert(/URLSearchParams/.test(fx.page404), '404.html missing ?lang= query priority');
   assert(/\.chip\s*\{[^}]*min-height:\s*44px/i.test(fx.page404), '404.html .chip missing 44px touch target');
+  assert(/\/attachment-style-test/.test(fx.page404) && /\/stress-level-check/.test(fx.page404) && /\/privacy-policy/.test(fx.page404) && /\/impressum/.test(fx.page404), '404.html missing test/E-E-A-T trust alias recovery routes');
 
   // 6. Zero broken 404 URLs in AI discovery manifests (llms.txt / llms-full.txt)
   checkLlmsUrls(fx.llmsTxt, 'llms.txt');
@@ -253,6 +259,7 @@ function runMutations(base) {
     ['app-gtag-blackout', { ...base, activeApps: { ...base.activeApps, [firstAppKey]: base.activeApps[firstAppKey].replace(/function\s+gtag\s*\(/gi, 'function broken(') } }],
     ['404-head-guard-removed', { ...base, page404: base.page404.replace("method: 'HEAD'", "method: 'GET'") }],
     ['404-small-chip-target', { ...base, page404: base.page404.replace(/min-height:\s*44px;/g, 'min-height: 24px;') }],
+    ['404-trust-and-test-aliases-removed', { ...base, page404: base.page404.replace('/attachment-style-test', '/removed-alias') }],
     ['llms-broken-404-link', { ...base, llmsTxt: `${base.llmsTxt}\n- [Broken](https://dopabrain.com/nonexistent-test-404/)` }],
     ['discover-max-image-preview-missing', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: base.blogs[firstCuratedKey].replace(/max-image-preview:\s*large/gi, 'max-image-preview:none') } }],
     ['curated-svg-og-image-regression', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: base.blogs[firstCuratedKey].replace(/(property="og:image"[^>]*content=")[^"]+(")/i, '$1https://dopabrain.com/portal/icon-512.svg$2') } }],
@@ -269,6 +276,9 @@ function runMutations(base) {
     ['app-svg-og-image', { ...base, activeApps: { ...base.activeApps, [firstAppKey]: `${base.activeApps[firstAppKey]}\n<meta property="og:image" content="https://dopabrain.com/icon-512.svg">` } }],
     ['bm-bridge-lang-sync-removed', { ...base, bmJs: base.bmJs.replace(/BRIDGE_APP_I18N/g, 'REMOVED_BRIDGE_I18N') }],
     ['blog-hub-broken-wellness-cta', { ...base, blogHubs: { ...base.blogHubs, ja: base.blogHubs.ja.replace(/<a\s+href="\/portal\/tools\/wellness-lab\.html[^"]*"[^>]*>[^<]+<\/a>/i, '<a href="/portal/tools/') } }],
+    ['direct-blog-bounce-guard-removed', { ...base, adLoader: base.adLoader.replace('function isDirectBlogBounceRisk', 'function disabledDirectBounce') }],
+    ['root-sw-cross-origin-or-ok-guard-removed', { ...base, rootSw: base.rootSw.replace('requestUrl.origin !== self.location.origin', 'false') }],
+    ['portal-sw-ok-guard-removed', { ...base, portalSw: base.portalSw.replace('response && response.ok', 'true') }],
   ];
 
   for (const [name, mutated] of cases) {

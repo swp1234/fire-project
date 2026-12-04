@@ -310,9 +310,19 @@ async function assertHealthyLinks(context, origin) {
   }
 }
 
+function assertRootSwGuards(rootDir) {
+  const swPath = path.join(rootDir, 'sw.js');
+  assert(fs.existsSync(swPath), 'root-domain/sw.js missing');
+  const sw = fs.readFileSync(swPath, 'utf8');
+  assert(/method\s*!==\s*['"]GET['"]/.test(sw), 'root-domain/sw.js missing GET method guard');
+  assert(/origin\s*!==\s*self\.location\.origin/.test(sw), 'root-domain/sw.js missing same-origin guard');
+  assert(/\.ok\b/.test(sw), 'root-domain/sw.js missing response.ok cache guard');
+}
+
 async function verifyRootFocus(options = {}) {
   const rootDir = path.resolve(options.rootDir || DEFAULT_ROOT_DIR);
   const projectsDir = path.resolve(options.projectsDir || DEFAULT_PROJECTS_DIR);
+  assertRootSwGuards(rootDir);
   const locales = readLocales(rootDir);
   const languages = options.languages || LANGS;
   const viewports = options.viewports || [
