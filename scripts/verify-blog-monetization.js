@@ -60,6 +60,9 @@ function loadFixture() {
     adLoader: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'ad-loader.js'), 'utf8'),
     rootSw: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'sw.js'), 'utf8'),
     portalSw: fs.readFileSync(path.join(PORTAL_DIR, 'sw.js'), 'utf8'),
+    portalIndex: fs.readFileSync(path.join(PORTAL_DIR, 'index.html'), 'utf8'),
+    rootIndex: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'index.html'), 'utf8'),
+    robotsTxt: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'robots.txt'), 'utf8'),
     page404: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', '404.html'), 'utf8'),
     llmsTxt: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'llms.txt'), 'utf8'),
     llmsFullTxt: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'llms-full.txt'), 'utf8'),
@@ -99,6 +102,7 @@ function verifySource(fx) {
   assert(/CURATED_I18N/.test(fx.bmJs) && /localizeCuratedCard/.test(fx.bmJs), 'blog-monetization.js missing 12-locale curated affiliate localizer');
   assert(/NEXT_CHAIN_I18N/.test(fx.bmJs) && /wellness_tool_chain_click/.test(fx.bmJs), 'blog-monetization.js missing 12-locale next-lab discovery chain');
   assert(/MID_JUMP_I18N/.test(fx.bmJs) && /blog_mid_tool_cta_view/.test(fx.bmJs) && /blog_mid_tool_cta_click/.test(fx.bmJs), 'blog-monetization.js missing early-scroll mid-article tool jump strip');
+  assert(/SHARE_BAR_I18N/.test(fx.bmJs) && /function\s+initShareBar\b/.test(fx.bmJs) && /blog_share_click/.test(fx.bmJs), 'blog-monetization.js missing 12-locale viral share strip');
   assert(/BRIDGE_APP_I18N/.test(fx.bmJs) && /syncBridgeLocale/.test(fx.bmJs), 'blog-monetization.js missing 12-locale standalone app bridge lang sync');
   assert(/TOOL_CHROME_I18N/.test(fx.bmJs) && /wellness-lab-leads\.json/.test(fx.bmJs), 'blog-monetization.js missing 12-locale tool chrome & lazy heroLead localizer');
   assert(/data-tool-slug/.test(fx.bmJs), 'blog-monetization.js missing exact per-tool bridge slug attribution');
@@ -123,7 +127,11 @@ function verifySource(fx) {
   let curatedSvgMeta = [];
   let brokenOgImg = [];
   let brokenToolBridge = [];
+  let missingXDefault = [];
   for (const [rel, html] of Object.entries(fx.blogs)) {
+    if (!/hreflang=["']x-default["']/i.test(html)) {
+      missingXDefault.push(rel);
+    }
     if (!/function\s+gtag\s*\(/i.test(html) || !/G-J8GSWM40TV/.test(html)) {
       missingBlogGtag.push(rel);
     }
@@ -179,12 +187,19 @@ function verifySource(fx) {
   assert(curatedSvgMeta.length === 0, `Monetized blog pages using SVG og/twitter/JSON-LD image: ${curatedSvgMeta.slice(0, 5).join(', ')}`);
   assert(brokenOgImg.length === 0, `Sitemap blog pages with broken 404 og:image: ${brokenOgImg.slice(0, 5).join(', ')}`);
   assert(brokenToolBridge.length === 0, `Blog tool bridges have orphaned CTA or unstyled bm-tb-* class: ${brokenToolBridge.slice(0, 5).join(', ')}`);
+  assert(missingXDefault.length === 0, `Sitemap blog pages missing hreflang="x-default": ${missingXDefault.slice(0, 5).join(', ')}`);
   const totalBlogs = Object.keys(fx.blogs).length;
   assert(totalBlogs >= 180 && totalBlogs <= 300, `Expected focused blog sitemap cohort in [180, 300], got ${totalBlogs}`);
   assert(curatedCount === totalBlogs, `Expected curated cards on 100% of sitemap blogs (${totalBlogs}), got ${curatedCount}`);
   assert(stickyCount >= totalBlogs - 35, `Expected >=${totalBlogs - 35} managed sticky CTA blog pages, got ${stickyCount}`);
-  assert(quickCheckCount >= 110, `Expected >=110 interactive quick-check blog pages across focused cohort, got ${quickCheckCount}`);
+  assert(quickCheckCount === totalBlogs, `Expected interactive quick-checks on 100% of focused blog cohort (${totalBlogs}), got ${quickCheckCount}`);
   assert(preconnectCount === totalBlogs, `Expected AdSense preconnect on 100% of sitemap blogs (${totalBlogs}), got ${preconnectCount}`);
+
+  // 3b. Portal/Root entity authority, OG card & AI search crawler contracts
+  assert(!/property=["']og:image:type["'][^>]*image\/svg\+xml/i.test(fx.portalIndex) && /property=["']og:image:type["'][^>]*image\/png/i.test(fx.portalIndex), 'portal/index.html og:image:type must be image/png');
+  assert(/github\.com\/swp1234/.test(fx.portalIndex) && !/github\.com\/dopabrain/.test(fx.portalIndex), 'portal/index.html sameAs must reference swp1234 entity URLs');
+  assert(/github\.com\/swp1234/.test(fx.rootIndex) && /vanilla-calm-pacer/.test(fx.rootIndex), 'root-domain/index.html sameAs missing OSS authority URLs');
+  assert(/User-agent:\s*OAI-SearchBot/i.test(fx.robotsTxt), 'root-domain/robots.txt missing OAI-SearchBot allowance');
 
   // 4. Zero GA4 blackouts, 100% affiliate tag + rel=sponsored compliance & zero SVG OG across active monetized sub-apps
   const missingAppGtag = [];
@@ -282,6 +297,11 @@ function runMutations(base) {
     ['root-sw-cross-origin-or-ok-guard-removed', { ...base, rootSw: base.rootSw.replace('requestUrl.origin !== self.location.origin', 'false') }],
     ['portal-sw-ok-guard-removed', { ...base, portalSw: base.portalSw.replace('response && response.ok', 'true') }],
     ['blog-sitemap-bloat-regression', { ...base, blogs: Object.assign({}, base.blogs, Object.fromEntries(Array.from({ length: 120 }, (_, i) => [`bloat-${i}.html`, base.blogs[firstCuratedKey]]))) }],
+    ['bm-share-bar-removed', { ...base, bmJs: base.bmJs.replace(/SHARE_BAR_I18N/g, 'REMOVED_SHARE') }],
+    ['blog-missing-x-default', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: base.blogs[firstCuratedKey].replace(/hreflang=["']x-default["']/gi, 'hreflang="x-removed"') } }],
+    ['portal-broken-sameas', { ...base, portalIndex: base.portalIndex.replace(/https:\/\/github\.com\/swp1234/g, 'https://github.com/dopabrain') }],
+    ['portal-svg-og-type', { ...base, portalIndex: base.portalIndex.replace('content="image/png"', 'content="image/svg+xml"') }],
+    ['robots-missing-oai-searchbot', { ...base, robotsTxt: base.robotsTxt.replace(/OAI-SearchBot/gi, 'RemovedBot') }],
   ];
 
   for (const [name, mutated] of cases) {

@@ -154,28 +154,29 @@ https://dopabrain.com/hsp-test/?utm_source=threads&utm_medium=social&utm_campaig
 
 ---
 
-## 4. Crown Jewel Launch Kit: 190-Tool Browser-Private Mental Wellness Lab, 2026→2027 Reset & Visceral Impulse Suite (`/portal/tools/wellness-lab.html`)
+## 4. Crown Jewel Launch Kit: 220-Tool Browser-Private Mental Wellness Lab, 2026→2027 Reset, 37 Impulse Cooldowns & 2 MIT OSS Libraries (`/portal/tools/wellness-lab.html`)
 
-> **Why Lead With Wellness Lab + Visceral Impulse + 2026→2027 Reset Now?** 190 zero-signup, 100% browser-private interactive tools across 12 languages — including **7 high-arousal visceral impulse-control labs** (`🔥 Money, Love & Scroll` / `impulse` chip: Crypto FOMO, Red-Day Chart Checking, Situationship Mixed Signals, 1 AM Ex-Texting, Retroactive Jealousy, 2 AM Short-Form Trance, Luxury Flex Envy) + **13 seasonal 2026→2027 labs** (`✨ 2026→2027 Reset` chip) + **95 new deep EN/KO/JA/DE/FR guides** (`1,665` total sitemap blogs) + instant 1080×1920 Story Cards + 60s Calm Pacer. Directly targets our highest-RPM organic markets (`CA $5.05`, `FR $4.09`, `DE $2.46`, `JP $1.31`, `KR $0.90`) AND builds genuine editorial backlinks to accelerate Google indexation.
+> **Why Lead With Wellness Lab + Visceral Impulse + 2026→2027 Reset + MIT OSS Now?** 220 zero-signup, 100% browser-private interactive tools across 12 languages — including **37 high-arousal impulse-control cooldown locks** (`🔥 Money, Love & Scroll` / `?mood=impulse` chip: Crypto FOMO, Red-Day Chart Checking, Situationship Mixed Signals, 1 AM Ex-Texting, Retroactive Jealousy, 2 AM Short-Form Trance, Luxury Flex Envy) + **13 seasonal 2026→2027 labs** (`✨ 2026→2027 Reset` chip) + **focused 213-guide SEO/GEO cohort** (`100%` quick-checks & `12-lang` reader share bar) + **2 MIT OSS libraries** (`vanilla-story-card-canvas`, `vanilla-calm-pacer`) + instant 1080×1920 Story Cards + 60s Calm Pacer. Directly targets our highest-RPM organic markets (`FR $7.70`, `CH $6.75`, `CA $5.94`, `DE $2.09`, `KR $1.61`, `JP $1.20`) AND builds genuine editorial backlinks to accelerate Google indexation.
 
-### A. Show HN (Hacker News) — 190 Browser-Private Behavioral & Wellness Micro-Labs
-- **URL:** `https://dopabrain.com/portal/tools/wellness-lab.html?utm_source=hackernews&utm_medium=community&utm_campaign=wellness_lab_190_2027`
-- **Title:** `Show HN: 190 browser-private behavioral psychology micro-labs (zero backend, 12 languages)`
+### A. Show HN (Hacker News) — 220 Browser-Private Behavioral & Wellness Micro-Labs
+- **URL:** `https://dopabrain.com/portal/tools/wellness-lab.html?utm_source=hackernews&utm_medium=community&utm_campaign=wellness_lab_220`
+- **Title:** `Show HN: 220 browser-private behavioral psychology micro-labs (zero backend, 12 languages)`
 - **First Comment:**
   ```text
   Hi HN,
 
   Most reflection, habit, and impulse-control apps lock results behind an email wall, push a $15/mo subscription, or ship sensitive personal inputs to third-party servers.
 
-  We built the DopaBrain Mental Wellness Lab as a 100% static, client-side collection of 190 interactive tools across 12 languages — including two new collections:
-  1) High-Arousal Impulse Breakers (?mood=impulse): Crypto/Stock FOMO 15-min cooling-off breaker, Portfolio Red-Day chart-compulsion reset, Situationship mixed-signals decoder, 1 AM Ex-texting local draft shield, Retroactive jealousy spiral calm, 2 AM Reels/TikTok scroll-trance 90s exit, and Social Flex/Rage-Bait detox (strictly educational behavioral psychology, zero financial advice or clinical diagnosis).
+  We built the DopaBrain Mental Wellness Lab as a 100% static, client-side collection of 220 interactive tools across 12 languages (with two extracted MIT open-source JS utilities: vanilla-story-card-canvas and vanilla-calm-pacer) — including two flagship collections:
+  1) High-Arousal Impulse Breakers (?mood=impulse, 37 SVG cooldowns): Crypto/Stock FOMO 15-min cooling-off breaker, Portfolio Red-Day chart-compulsion reset, Situationship mixed-signals decoder, 1 AM Ex-texting local draft shield, Retroactive jealousy spiral calm, 2 AM Reels/TikTok scroll-trance 90s exit, and Social Flex/Rage-Bait detox (strictly educational behavioral psychology, zero financial advice or clinical diagnosis).
   2) 2026→2027 Reset (?mood=year2027): Quiet Burnout 7-Day Decompression, 2027 Anti-Resolution & 2-Min Minimum Viable Habit Architect, Quitter's Day Rescue Kit, Popcorn Brain Dopamine Reset, Agentic AI Career Anxiety Audit, Holiday Money Calm, and Dry January Urge Surfer.
 
-  Live: https://dopabrain.com/portal/tools/wellness-lab.html?utm_source=hackernews&utm_medium=community&utm_campaign=wellness_lab_190_2027
+  Live: https://dopabrain.com/portal/tools/wellness-lab.html?utm_source=hackernews&utm_medium=community&utm_campaign=wellness_lab_220
 
   Technical & privacy highlights:
   • Zero backend for user inputs — every tool computes strictly in browser JS/localStorage (XSS-safe textContent-only DOM, zero PII sent to analytics).
-  • Instant local 1080x1920 Canvas Story Card PNG export + built-in 60s physiological sigh pacer.
+  • Bundle discipline: split a 527 KB hub into a 102.4 KB core + 11 lazy locale JSON bundles.
+  • Instant local 1080x1920 Canvas Story Card PNG export + built-in 60s physiological sigh pacer (also open-sourced under MIT).
   • Full 12-locale i18n with ?lang= URL preservation and Playwright 390x844 mobile accessibility verification.
   • Transparent non-clinical / non-financial disclaimers + peer-reviewed citations (Kahneman, Thaler, Fisher, Skinner, Alter).
 
@@ -183,10 +184,10 @@ https://dopabrain.com/hsp-test/?utm_source=threads&utm_medium=social&utm_campaig
   ```
 
 ### B. Product Hunt Launch Copy
-- **Tagline (<=60 chars):** `190 browser-private impulse, focus & wellness labs`
+- **Tagline (<=60 chars):** `220 browser-private impulse, focus & wellness labs`
 - **Description:**
   ```text
-  DopaBrain Mental Wellness Lab gives you 190 free, 100% browser-private interactive tools for real-life high-arousal loops (Crypto/Stock FOMO, Portfolio Red-Day anxiety, Situationship mixed signals, 1 AM ex-texting, 2 AM short-form scroll trance) plus 2026→2027 quiet burnout recovery, anti-resolution 2-minute habits, ADHD focus sprints, and sleep resets — zero login walls, zero server storage, 12 native languages, and instant 1080x1920 share cards.
+  DopaBrain Mental Wellness Lab gives you 220 free, 100% browser-private interactive tools for real-life high-arousal loops (Crypto/Stock FOMO, Portfolio Red-Day anxiety, Situationship mixed signals, 1 AM ex-texting, 2 AM short-form scroll trance) plus 2026→2027 quiet burnout recovery, anti-resolution 2-minute habits, ADHD focus sprints, and sleep resets — zero login walls, zero server storage, 12 native languages, and instant 1080x1920 share cards.
   ```
 - **Maker First Comment:** Emphasize zero email gate, zero server storage of personal notes, evidence-cited non-clinical guidance, and 12-language global accessibility.
 
@@ -241,14 +242,11 @@ https://dopabrain.com/hsp-test/?utm_source=threads&utm_medium=social&utm_campaig
 
 ## 5. Viral Growth Execution Checklist
 
-> **Direct-Posting Execution Log (Updated 2026-12-03):**
-> - [x] **DopaBrain — DEV.to (`#showdev`) LIVE (2026-11-28)**: [150 Browser-Private Mental Wellness Tools Post](https://dev.to/woodori1234max/i-built-150-browser-private-mental-wellness-focus-tools-in-vanilla-js-zero-backend-12-languages-m47) (`utm_campaign=wellness_lab_150`).
-> - [x] **DopaBrain — Disquiet (`disquiet.io`) APPROVED + MAKERLOGS LIVE (2026-11-30 & 2026-12-03)**: [disquiet.io/products/dopabrain](https://disquiet.io/products/dopabrain) approved; 2026→2027 Makerlog LIVE at [disquiet.io/posts/xVCqBe](https://disquiet.io/posts/xVCqBe); **200-Lab Milestone + 17 Visceral Impulse Makerlog LIVE** at [disquiet.io/posts/6vC22a](https://disquiet.io/posts/6vC22a) (`utm_campaign=milestone_200_impulse`).
-> - [x] **TokenLedger v9.0 — DEV.to (`#showdev`) LIVE (2026-11-28)**: [The Hidden 40% Tax in Production AI Apps](https://dev.to/woodori1234max/the-hidden-40-tax-in-production-ai-apps-guardrails-multi-agent-swarms-prompt-caching-math-3ja1) (`utm_campaign=finops_v9`).
-> - [x] **DopaBrain 2026→2027 Trend Launch — DEV.to (`#showdev`) LIVE (2026-11-30)**: [Why I Replaced "2027 New Year Resolutions" With 13 Browser-Private Vanilla JS Micro-Labs](https://dev.to/woodori1234max/why-i-replaced-2027-new-year-resolutions-with-13-browser-private-vanilla-js-micro-labs-zero-2je3) (`utm_campaign=trends_2026_2027`, 8 editorial backlinks).
-> - [x] **DopaBrain 200-Lab Milestone — DEV.to (`#showdev`) LIVE (2026-12-03)**: [Reaching 200 Zero-Backend Behavioral Psychology Micro-Labs in Vanilla JS (Crypto FOMO, Ghosting & 2 AM Scroll Breakers)](https://dev.to/woodori1234max/reaching-200-zero-backend-behavioral-psychology-micro-labs-in-vanilla-js-crypto-fomo-ghosting-2-bm7) (`utm_campaign=milestone_200_impulse`, 10+ editorial backlinks).
-> - [x] **DopaBrain Curated Reference Gist + GitHub Release LIVE (2026-12-03)**: [Updated 200-Lab Public Gist](https://gist.github.com/swp1234/7461e8069062980e6c7b6bade50758b8) + [Release `v2026.12-200-labs-milestone`](https://github.com/swp1234/portal/releases/tag/v2026.12-200-labs-milestone).
-> - [ ] **DopaBrain — GeekNews Show GN (`news.hada.io/write`)**: 7-day new-account lock **LIFTED (2026-12-03)** (`swppark` signed in); blocked only by Cloudflare Turnstile human-verification checkbox — ready for 1-click user completion.
+> **Direct-Posting Execution Log (Updated 2026-12-05):**
+> - [x] **DopaBrain — DEV.to (`#showdev`) LIVE (2026-11-28..12-05)**: `m47` (150 Labs), `2je3` (2026→2027), `bm7` (200 Labs), `5bn5` (527→102 KB Perf), `cjk-f3p` (Canvas CJK Tutorial) — 48h cooldown active for next DEV.to post (`>=2026-12-07`).
+> - [x] **DopaBrain — Disquiet (`disquiet.io`) APPROVED + MAKERLOGS LIVE (2026-11-30..12-05)**: [disquiet.io/products/dopabrain](https://disquiet.io/products/dopabrain) (`dopabrain_220`); Makerlogs `xVCqBe`, `6vC22a`, `5oCxxX`.
+> - [x] **DopaBrain — MIT Open Source Backlink Assets LIVE (2026-12-05)**: [`swp1234/vanilla-story-card-canvas`](https://github.com/swp1234/vanilla-story-card-canvas) (`dopabrain.com/vanilla-story-card-canvas/`), [`swp1234/vanilla-calm-pacer`](https://github.com/swp1234/vanilla-calm-pacer) (`dopabrain.com/vanilla-calm-pacer/`), Profile README [`github.com/swp1234`](https://github.com/swp1234), Gists `7461e806...`, `78a4de2b...`, `ead1107b...`.
+> - [ ] **DopaBrain — GeekNews Show GN (`news.hada.io/write`)**: 7-day new-account lock **LIFTED** (`swppark` signed in); blocked only by Cloudflare Turnstile human-verification checkbox — ready for 1-click user completion.
 > - [ ] **DopaBrain — Reddit `r/SideProject` (Draft Ready)**: Pre-filled in open browser tab (`u/woodori1234`); awaiting 1-click user CAPTCHA confirmation (never include `"/day"` substring in `r/SideProject` body).
 > - [ ] **DopaBrain — Hashnode (EN DA 85+) / Velog (KO DA 75+) / Medium (EN DA 95)**: Highest-ROI editorial backlink platforms (1-click GitHub/Google OAuth). Ready-to-publish full drafts in Section 6 below.
 
