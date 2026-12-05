@@ -54,9 +54,19 @@ function loadFixture() {
     if (fs.existsSync(hp)) blogHubs[loc] = fs.readFileSync(hp, 'utf8');
   }
 
+  const rssFeeds = {};
+  for (const rel of ['feed.xml', 'en/feed.xml', 'ko/feed.xml', 'ja/feed.xml', 'zh/feed.xml', 'de/feed.xml', 'fr/feed.xml']) {
+    const fp = path.join(PORTAL_DIR, 'blog', rel);
+    if (fs.existsSync(fp)) rssFeeds[rel] = fs.readFileSync(fp, 'utf8');
+  }
+
   return {
     bmCss: fs.readFileSync(path.join(PORTAL_DIR, 'css', 'blog-monetization.css'), 'utf8'),
     bmJs: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'blog-monetization.js'), 'utf8'),
+    guidesIndexRaw: fs.existsSync(path.join(PORTAL_DIR, 'js', 'focused-guides-index.json'))
+      ? fs.readFileSync(path.join(PORTAL_DIR, 'js', 'focused-guides-index.json'), 'utf8')
+      : '',
+    rssFeeds,
     adLoader: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'ad-loader.js'), 'utf8'),
     rootSw: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'sw.js'), 'utf8'),
     portalSw: fs.readFileSync(path.join(PORTAL_DIR, 'sw.js'), 'utf8'),
@@ -103,6 +113,7 @@ function verifySource(fx) {
   assert(/NEXT_CHAIN_I18N/.test(fx.bmJs) && /wellness_tool_chain_click/.test(fx.bmJs), 'blog-monetization.js missing 12-locale next-lab discovery chain');
   assert(/MID_JUMP_I18N/.test(fx.bmJs) && /blog_mid_tool_cta_view/.test(fx.bmJs) && /blog_mid_tool_cta_click/.test(fx.bmJs), 'blog-monetization.js missing early-scroll mid-article tool jump strip');
   assert(/SHARE_BAR_I18N/.test(fx.bmJs) && /function\s+initShareBar\b/.test(fx.bmJs) && /blog_share_click/.test(fx.bmJs), 'blog-monetization.js missing 12-locale viral share strip');
+  assert(/NEXT_GUIDES_I18N/.test(fx.bmJs) && /function\s+initNextGuides\b/.test(fx.bmJs) && /blog_related_guide_click/.test(fx.bmJs), 'blog-monetization.js missing same-language related guides engine');
   assert(/BRIDGE_APP_I18N/.test(fx.bmJs) && /syncBridgeLocale/.test(fx.bmJs), 'blog-monetization.js missing 12-locale standalone app bridge lang sync');
   assert(/TOOL_CHROME_I18N/.test(fx.bmJs) && /wellness-lab-leads\.json/.test(fx.bmJs), 'blog-monetization.js missing 12-locale tool chrome & lazy heroLead localizer');
   assert(/data-tool-slug/.test(fx.bmJs), 'blog-monetization.js missing exact per-tool bridge slug attribution');
@@ -121,6 +132,7 @@ function verifySource(fx) {
   let curatedCount = 0;
   let stickyCount = 0;
   let quickCheckCount = 0;
+  let keyTakeawaysCount = 0;
   let preconnectCount = 0;
   let missingBlogGtag = [];
   let missingMaxImg = [];
@@ -140,6 +152,9 @@ function verifySource(fx) {
     }
     if (/rel="preconnect"[^>]*googlesyndication/i.test(html)) {
       preconnectCount++;
+    }
+    if (html.includes('bm-key-takeaways')) {
+      keyTakeawaysCount++;
     }
     if (/<\/section>\s*<a\b[^>]*class="bm-(?:tool-bridge-cta|tb-cta)"/i.test(html)) {
       brokenToolBridge.push(`${rel} (orphaned CTA)`);
@@ -194,12 +209,22 @@ function verifySource(fx) {
   assert(stickyCount >= totalBlogs - 35, `Expected >=${totalBlogs - 35} managed sticky CTA blog pages, got ${stickyCount}`);
   assert(quickCheckCount === totalBlogs, `Expected interactive quick-checks on 100% of focused blog cohort (${totalBlogs}), got ${quickCheckCount}`);
   assert(preconnectCount === totalBlogs, `Expected AdSense preconnect on 100% of sitemap blogs (${totalBlogs}), got ${preconnectCount}`);
+  assert(keyTakeawaysCount >= 95, `Expected >=95 Answer-First bm-key-takeaways blogs, got ${keyTakeawaysCount}`);
 
-  // 3b. Portal/Root entity authority, OG card & AI search crawler contracts
+  // 3b. Portal/Root entity authority, OG card, RSS 2.0 syndication & AI search crawler contracts
   assert(!/property=["']og:image:type["'][^>]*image\/svg\+xml/i.test(fx.portalIndex) && /property=["']og:image:type["'][^>]*image\/png/i.test(fx.portalIndex), 'portal/index.html og:image:type must be image/png');
   assert(/github\.com\/swp1234/.test(fx.portalIndex) && !/github\.com\/dopabrain/.test(fx.portalIndex), 'portal/index.html sameAs must reference swp1234 entity URLs');
-  assert(/github\.com\/swp1234/.test(fx.rootIndex) && /vanilla-calm-pacer/.test(fx.rootIndex), 'root-domain/index.html sameAs missing OSS authority URLs');
+  assert(/github\.com\/swp1234/.test(fx.rootIndex) && /vanilla-calm-pacer/.test(fx.rootIndex) && /svg-impulse-cooldown/.test(fx.rootIndex), 'root-domain/index.html sameAs missing OSS authority URLs');
   assert(/User-agent:\s*OAI-SearchBot/i.test(fx.robotsTxt), 'root-domain/robots.txt missing OAI-SearchBot allowance');
+  assert(/application\/rss\+xml/.test(fx.rootIndex) && /application\/rss\+xml/.test(fx.portalIndex), 'root-domain or portal index.html missing RSS auto-discovery link');
+  const expectedFeeds = ['feed.xml', 'en/feed.xml', 'ko/feed.xml', 'ja/feed.xml', 'zh/feed.xml', 'de/feed.xml', 'fr/feed.xml'];
+  for (const rf of expectedFeeds) {
+    assert(fx.rssFeeds && fx.rssFeeds[rf] && /<rss\s+version="2\.0"/i.test(fx.rssFeeds[rf]), `Missing or invalid RSS 2.0 feed: ${rf}`);
+  }
+  const guidesIdx = JSON.parse(fx.guidesIndexRaw || '[]');
+  assert(Array.isArray(guidesIdx) && guidesIdx.length === totalBlogs, `focused-guides-index.json must cover ${totalBlogs} blogs, got ${guidesIdx.length}`);
+  const brokenIdx = guidesIdx.filter((item) => !item || !item.u || !fs.existsSync(path.join(PORTAL_DIR, 'blog', item.u)));
+  assert(brokenIdx.length === 0, `focused-guides-index.json has broken path(s): ${brokenIdx.slice(0, 3).map((x) => x && x.u).join(', ')}`);
 
   // 4. Zero GA4 blackouts, 100% affiliate tag + rel=sponsored compliance & zero SVG OG across active monetized sub-apps
   const missingAppGtag = [];
@@ -302,6 +327,11 @@ function runMutations(base) {
     ['portal-broken-sameas', { ...base, portalIndex: base.portalIndex.replace(/https:\/\/github\.com\/swp1234/g, 'https://github.com/dopabrain') }],
     ['portal-svg-og-type', { ...base, portalIndex: base.portalIndex.replace('content="image/png"', 'content="image/svg+xml"') }],
     ['robots-missing-oai-searchbot', { ...base, robotsTxt: base.robotsTxt.replace(/OAI-SearchBot/gi, 'RemovedBot') }],
+    ['bm-next-guides-removed', { ...base, bmJs: base.bmJs.replace(/NEXT_GUIDES_I18N/g, 'REMOVED_NEXT_GUIDES') }],
+    ['focused-guides-index-broken', { ...base, guidesIndexRaw: '[{"l":"en","u":"en/nonexistent-404.html","t":"Broken","g":"stress"}]' }],
+    ['rss-feed-missing', { ...base, rssFeeds: { ...base.rssFeeds, 'feed.xml': '' } }],
+    ['rss-discovery-link-missing', { ...base, rootIndex: base.rootIndex.replace(/application\/rss\+xml/g, 'text/plain') }],
+    ['key-takeaways-coverage-drop', { ...base, blogs: Object.fromEntries(Object.entries(base.blogs).map(([k, v]) => [k, v.replace(/bm-key-takeaways/g, 'removed-takeaways')])) }],
   ];
 
   for (const [name, mutated] of cases) {

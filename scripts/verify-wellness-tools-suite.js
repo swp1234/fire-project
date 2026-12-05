@@ -378,6 +378,15 @@ function verifySource(fx) {
   assert(fx.tools['year-end-quiet-burnout-decompression'].js.includes('function locKey()') && fx.tools['year-end-quiet-burnout-decompression'].js.includes('"frT":') && fx.tools['year-end-quiet-burnout-decompression'].js.includes('"deT":') && fx.tools['year-end-quiet-burnout-decompression'].js.includes('"jaT":') && fx.tools['year-end-quiet-burnout-decompression'].js.includes('"zhT":'), '2027 reset labs missing 6-language interactive axes/tiers');
   assert(fx.tools['avoidant-attachment-thaw-lab'].js.includes('function locKey()') && fx.tools['avoidant-attachment-thaw-lab'].js.includes('"zhT":') && fx.tools['guilt-vs-responsibility-filter'].js.includes('function locKey()') && fx.tools['guilt-vs-responsibility-filter'].js.includes('"zhT":'), 'top ZH funnel labs missing 6-language interactive axes/tiers');
   assert(fx.tools['nvc-conflict-script-builder'].js.includes('function locKey()') && fx.tools['nvc-conflict-script-builder'].js.includes('"zhT":') && fx.tools['nvc-conflict-script-builder'].js.includes('"frT":') && fx.tools['sensory-overload-calm-kit'].js.includes('function locKey()') && fx.tools['sensory-overload-calm-kit'].js.includes('"zhT":'), 'Wave 99 top-linked labs missing 6-language interactive axes/tiers');
+  for (const slug of ['health-anxiety-reassurance-breaker', 'sleep-debt-recovery-planner', 'bedtime-revenge-procrastination-reset', 'nervous-system-state-mapper', 'new-city-adult-friendship-plan', 'adhd-body-doubling-session-prep', 'chronic-lateness-time-buffer', 'emotional-validation-reframer']) {
+    const js = fx.tools[slug].js;
+    assert(js.includes('function pickTier(') && js.includes('"frT":') && js.includes('"deT":') && js.includes('"jaT":') && js.includes('"zhT":'), `${slug}: top GA4 lab missing 6-language interactive axes/tiers`);
+  }
+  for (const slug of ['brain-fog-clarity-checklist', 'dual-n-back-focus-warmup', 'grief-loss-wave-companion', 'hyperfocus-exit-transition-cue', 'burnout-boundary-recovery-calc', 'burnout-return-to-work-planner', 'allostatic-stress-budgeter', 'anger-cooldown-deescalator', 'caffeine-cutoff-sleep-calculator', 'comparison-spiral-detox', 'conflict-repair-apology-builder', 'breakup-no-contact-anchor']) {
+    const js = fx.tools[slug].js;
+    assert(js.includes('function loc(o)') && js.includes('function pickTier(') && js.includes('"frT":') && js.includes('"deT":') && js.includes('"jaT":') && js.includes('"zhT":'), `${slug}: Wave B lab missing 6-language interactive axes/tiers`);
+  }
+  assert(fx.wellnessLabHtml.includes('id="labShareBtn"') && fx.wellnessLabJs.includes('wellness_lab_share_click'), 'wellness-lab missing #labShareBtn collection share contract');
 
   return { newTools: NEW_TOOLS.length, existingUpgraded: EXISTING_FLAGSHIPS.length, bridgeCount: fx.bridgeCount };
 }
@@ -444,6 +453,9 @@ function runMutations(base) {
     ['reset-2027-6lang-axes-missing', () => { const m = clone(); m.tools['year-end-quiet-burnout-decompression'].js = m.tools['year-end-quiet-burnout-decompression'].js.replace('function locKey()', 'function removedLoc()'); return m; }],
     ['zh-funnel-6lang-axes-missing', () => { const m = clone(); m.tools['avoidant-attachment-thaw-lab'].js = m.tools['avoidant-attachment-thaw-lab'].js.replace('function locKey()', 'function removedLoc()'); return m; }],
     ['top-linked-wave99-6lang-missing', () => { const m = clone(); m.tools['nvc-conflict-script-builder'].js = m.tools['nvc-conflict-script-builder'].js.replace('function locKey()', 'function removedLoc()'); return m; }],
+    ['top-ga4-8labs-6lang-missing', () => { const m = clone(); m.tools['health-anxiety-reassurance-breaker'].js = m.tools['health-anxiety-reassurance-breaker'].js.replace('function pickTier(', 'function removedPick('); return m; }],
+    ['wave-b-12labs-6lang-missing', () => { const m = clone(); m.tools['brain-fog-clarity-checklist'].js = m.tools['brain-fog-clarity-checklist'].js.replace('function loc(o)', 'function removedLoc(o)'); return m; }],
+    ['wellness-lab-missing-share-btn', () => { const m = clone(); m.wellnessLabHtml = m.wellnessLabHtml.replace('id="labShareBtn"', 'id="removedShareBtn"'); return m; }],
     ['wellness-lab-bundle-bloat', () => { const m = clone(); m.wellnessLabJs += '\n// ' + 'x'.repeat(25000); return m; }],
     ['calm-pacer-synthetic-leak', () => { const m = clone(); m.calmPacerJs += '\n// page_engage'; return m; }],
   ];

@@ -2,11 +2,11 @@
 
 Updated: 2026-12-05 KST. Release history: `memory/data-check-log.md`; ops loop: `dopabrain-growth-ops`.
 
-## Latest release: 2026-12-05 Content Depth, 12-Lang Share Bar, GEO & MIT OSS #2 Live
-- **Content Depth & UX (`portal` `19f32dd`, Pages `built`)**: Upgraded focused `213`-blog cohort to **100% `hreflang="x-default"` (`213/213`)** and **100% interactive Quick-Checks (`213/213`)**; added **visible-matched `FAQPage` JSON-LD** on `12` existing-FAQ guides + `7` newly enriched organic/Tier-1 thin winners + **Answer-First `.bm-key-takeaways`** across `15` priority guides; shipped **12-language `#bmShareBar`** (`Copy`/`Native Share`/`X` + `blog_share_click`) in `blog-monetization.js/.css` (`390x844` `0px` overflow, `>=44px`); fixed `portal/index.html` OG (`1200x630` `image/png`) & `sameAs`; bumped SW `v20`.
-- **Technical GEO & OSS Authority #2 (`root-domain` `536e00f`, Pages `built`)**: Updated `root-domain/index.html` `sameAs`, `robots.txt` (`OAI-SearchBot`, `Applebot-Extended`, `Bingbot`, `Yeti`), curated `llms*.txt` collections, SW `v8`; launched MIT OSS [`swp1234/vanilla-calm-pacer`](https://github.com/swp1234/vanilla-calm-pacer) → live [`dopabrain.com/vanilla-calm-pacer/`](https://dopabrain.com/vanilla-calm-pacer/) (`200 OK`) + updated GitHub profile README.
-- **Verification & Crawl**: `verify:blog-monetization` `36/36` mut, `verify:wellness-tools` `61/61`, `verify:root` `24/24`+`14/14`, `verify:indexing-inventory` `518` rows (`0` issues), `19/19` release harness, `trust-audit` clean, `6/6` `390x844` E2E, IndexNow `21/21` `200 OK`, GSC `3/3`.
-- **Earlier Today (`83db42f`, `a552ab9`, `f30a0a1`)**: Sitemap pruning `2,389→518` URLs (`blog` `1,864→213`), DEV.to (`5bn5` + `cjk-f3p`), Disquiet (`5oCxxX`), `vanilla-story-card-canvas`, SW `v7`/`v19`, `wellness-lab.js` `-81%` split (`102.4 KB`). Review: **2026-12-12** (funnel) / **2026-12-19..01-02** (SEO).
+## Latest release: 2026-12-05 GEO RSS Syndication, 20x 6-Lang Labs, 101 Takeaways & 4 MIT OSS Live
+- **Content & UX (`portal` `8c0a93c`→`6b6c241`, Pages `built`)**: Shipped **7 RSS 2.0 feeds** (`blog/feed.xml` + `en,ko,ja,zh,de,fr`) & `focused-guides-index.json` (`213`); launched `#bmNextGuides` same-locale internal recommender; upgraded **20 high-intent Wellness Labs** (`8` GA4 + `12` blog/funnel) to native 6-language interactive UX; expanded Answer-First `.bm-key-takeaways` to **101/213** guides (`+89` today); added `#labShareBtn` on `wellness-lab.html`, 12-lang `#bmShareBar`, `213/213` quick-checks & `x-default`, and `15` hub pills; bumped SW `v22`.
+- **Technical GEO & OSS Backlinks (`root-domain` `cfeba3f`, Pages `built`)**: Published MIT OSS **#3 `swp1234/svg-impulse-cooldown`** & **#4 `swp1234/vanilla-i18n-zero`** (`dopabrain.com/...` `200 OK`), 2 Gists, `llms*.txt` RSS links, `sameAs`, SW `v9`, and GitHub Release `v2026.12-geo-rss-6lang-oss`.
+- **Verification**: `verify:blog-monetization` `41/41` mut, `verify:wellness-tools` `64/64` mut + Playwright, `verify:root` `24/24`+`14/14`, `19/19` release harness, `trust-audit` clean, Wave B `390x844` E2E pass, live HTTP `200 OK`.
+- **Baseline & Review (`19f32dd`..`6b6c241`)**: Sitemaps stay slim at `518` URLs (`blog 213`). Review: **2026-12-12** (funnel) / **2026-12-19..01-02** (SEO).
 
 ## Target and status
 
