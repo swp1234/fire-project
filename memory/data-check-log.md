@@ -58,4 +58,4 @@ This file keeps only evidence that still changes a product, traffic, or release 
 
 ## Verification baseline
 
-- **2026-12-06 Wave 2 baseline (`portal` `0e913ed`, `root-domain` `a9099de`, 18 core apps pushed)**: Release harness `19/19` (`68/68` wellness-tools + `46/46` blog-monetization + `14/14` root mutations, `220+` portal tools `0 [WARN]`, `24x` Wave 2 6-lang `96/96` E2E, `518` sitemap rows, `trust-audit`, `funnel-bridge` clean); MIT OSS #7 (`vanilla-reading-toc`) & #8 (`vanilla-local-bookmarks`) + Gists live (`200`). AdSense CLI OAuth refreshed (`keepalive`/`doctor` ok).
+- **2026-12-06 Wave 3 baseline (`portal` `019afae`, `root-domain` `be63540`, `29` active apps pushed -> `49/49` 100% active GEO)**: Release harness `19/19` (`69/69` wellness-tools + `47/47` blog-monetization + `14/14` root mutations, `220+` portal tools `0 [WARN]`, `24x` Wave 3 6-lang `96/96` E2E (`163/220` total), `verify:indexing-inventory`, `trust-audit`, `funnel-bridge` clean); MIT OSS #9 (`vanilla-share-copy-toast`) + Gist `8432bd96` live (`200`). AdSense CLI OAuth verified (`keepalive` ok).

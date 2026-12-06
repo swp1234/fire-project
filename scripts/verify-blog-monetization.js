@@ -255,6 +255,7 @@ function verifySource(fx) {
   const missingAppSponsored = [];
   const untaggedAppAmazon = [];
   const svgOgApps = [];
+  const missingAppGeo = [];
   for (const [app, html] of Object.entries(fx.activeApps)) {
     if (!/function\s+gtag\s*\(/i.test(html) || !/G-J8GSWM40TV/.test(html)) {
       missingAppGtag.push(app);
@@ -269,11 +270,17 @@ function verifySource(fx) {
     if (/property=["']og:image["'][^>]*\.svg/i.test(html) || /name=["']twitter:image["'][^>]*\.svg/i.test(html)) {
       svgOgApps.push(app);
     }
+    if (app !== 'portal' && app !== 'root-domain') {
+      const hasRss = /rel=["']alternate["'][^>]*type=["']application\/rss\+xml["']/i.test(html);
+      const hasSameAs = /"sameAs"\s*:\s*\[[^\]]*https:\/\/github\.com\/swp1234/i.test(html);
+      if (!hasRss || !hasSameAs) missingAppGeo.push(app);
+    }
   }
   assert(missingAppGtag.length === 0, `Active monetized apps missing gtag() init: ${missingAppGtag.join(', ')}`);
   assert(untaggedAppAmazon.length === 0, `Active monetized apps with Amazon links missing dopabrain-20 tag: ${untaggedAppAmazon.join(', ')}`);
   assert(missingAppSponsored.length === 0, `Active monetized apps with Amazon links missing rel=sponsored: ${missingAppSponsored.join(', ')}`);
   assert(svgOgApps.length === 0, `Active monetized apps using SVG og:image/twitter:image: ${svgOgApps.join(', ')}`);
+  assert(missingAppGeo.length === 0, `Active monetized apps missing RSS auto-discovery or Organization.sameAs: ${missingAppGeo.join(', ')}`);
 
   const unsafeActiveSw = [];
   for (const [app, sw] of Object.entries(fx.activeSws || {})) {
@@ -387,6 +394,7 @@ function runMutations(base) {
     ['blog-hub-rss-discovery-missing', { ...base, blogHubs: { ...base.blogHubs, es: base.blogHubs.es.replace(/application\/rss\+xml/g, 'text/plain') } }],
     ['core-apps-rss-sameas-missing', { ...base, coreGeoApps: { ...base.coreGeoApps, 'emotional-age': base.coreGeoApps['emotional-age'].replace(/https:\/\/github\.com\/swp1234/g, 'https://example.com') } }],
     ['portal-tools-hub-rss-missing', { ...base, portalToolsIndex: base.portalToolsIndex.replace(/application\/rss\+xml/g, 'text/plain') }],
+    ['active-app-rss-sameas-missing', { ...base, activeApps: { ...base.activeApps, 'pomodoro-timer': base.activeApps['pomodoro-timer'].replace(/application\/rss\+xml/g, 'text/plain') } }],
   ];
 
   for (const [name, mutated] of cases) {
