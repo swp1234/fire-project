@@ -233,7 +233,7 @@ function verifySource(fx) {
   assert(stickyCount >= totalBlogs - 35, `Expected >=${totalBlogs - 35} managed sticky CTA blog pages, got ${stickyCount}`);
   assert(quickCheckCount === totalBlogs, `Expected interactive quick-checks on 100% of focused blog cohort (${totalBlogs}), got ${quickCheckCount}`);
   assert(preconnectCount === totalBlogs, `Expected AdSense preconnect on 100% of sitemap blogs (${totalBlogs}), got ${preconnectCount}`);
-  assert(keyTakeawaysCount >= 95, `Expected >=95 Answer-First bm-key-takeaways blogs, got ${keyTakeawaysCount}`);
+  assert(keyTakeawaysCount === totalBlogs, `Expected Answer-First bm-key-takeaways on 100% of sitemap blogs (${totalBlogs}), got ${keyTakeawaysCount}`);
 
   // 3b. Portal/Root entity authority, OG card, RSS 2.0 syndication & AI search crawler contracts
   assert(!/property=["']og:image:type["'][^>]*image\/svg\+xml/i.test(fx.portalIndex) && /property=["']og:image:type["'][^>]*image\/png/i.test(fx.portalIndex), 'portal/index.html og:image:type must be image/png');

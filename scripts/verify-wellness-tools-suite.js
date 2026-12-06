@@ -430,6 +430,26 @@ function verifySource(fx) {
     }
     assert(!/(?:isKo\(\)|state\.lang === 'ko'|currentLang === 'ko')\s*\?/.test(js), `${slug}: Wave 3 lab regressed to binary EN/KO fallback`);
   }
+  const WAVE4_30_LABS = [
+    'salary-negotiation-nerves-prep', 'performance-review-nerves-prep', 'new-job-onboarding-overwhelm-plan',
+    'quiet-quitting-energy-boundary-audit', 'toxic-coworker-grey-rock-script', 'toxic-workplace-exit-readiness',
+    'workplace-micromanager-calm-buffer', 'work-from-home-shutdown-ritual', 'sunday-work-email-boundary-plan',
+    'sunday-money-admin-sprint-plan', 'sunday-meal-decision-fatigue', 'sunday-night-insomnia-clock-reset',
+    'weekend-sleep-debt-recovery', 'racing-mind-bedtime-worry-shelf', 'sleep-tracker-orthosomnia-calm-reset',
+    'night-shift-circadian-anchor', 'travel-jetlag-sleep-shifter', 'tab-overload-browser-focus-reset',
+    'phone-scroll-friction-builder', 'social-media-envy-detox', 'scrolling-envy-comparison-reset',
+    'reading-attention-span-rebuilder', 'study-pomodoro-customizer', 'writer-blank-page-momentum-kit',
+    'flying-turbulence-calm-protocol', 'driving-highway-anxiety-calm-kit', 'dental-medical-visit-calm-kit',
+    'waiting-for-medical-test-results-calm', 'difficult-phone-call-starter', 'saying-no-to-family-guilt-script',
+  ];
+  for (const slug of WAVE4_30_LABS) {
+    const js = fx.tools[slug].js;
+    for (const locCode of ['zh', 'ja', 'de', 'fr']) {
+      const cnt = (js.match(new RegExp('(?:"' + locCode + '"|\\b' + locCode + ')\\s*:', 'g')) || []).length;
+      assert(cnt >= 5, `${slug}: Wave 4 6-lang interactive UX missing >=5 native ${locCode}: blocks (found ${cnt})`);
+    }
+    assert(!/(?:isKo\(\)|state\.lang === 'ko'|currentLang === 'ko')\s*\?/.test(js), `${slug}: Wave 4 lab regressed to binary EN/KO fallback`);
+  }
   assert(
     fx.sharedCss.includes('.need-card') && /\.need-card\s*\{[^}]*min-height:\s*(?:4[4-9]|[5-9]\d)px/i.test(fx.sharedCss),
     'wellness-lab-tool.css missing >=44px .need-card touch target styling'
@@ -511,6 +531,7 @@ function runMutations(base) {
     ['sprint2-6lang-interactive-regression', () => { const m = clone(); m.tools['morning-energy-architect'].js = m.tools['morning-energy-architect'].js.replace(/\bfr\s*:/g, 'xx:'); return m; }],
     ['wave2-24labs-6lang-regression', () => { const m = clone(); m.tools['loneliness-micro-connection-plan'].js = m.tools['loneliness-micro-connection-plan'].js.replace(/"fr"\s*:/g, '"xx":'); return m; }],
     ['wave3-24labs-6lang-regression', () => { const m = clone(); m.tools['afternoon-slump-recovery-protocol'].js = m.tools['afternoon-slump-recovery-protocol'].js.replace(/"fr"\s*:/g, '"xx":'); return m; }],
+    ['wave4-30labs-6lang-regression', () => { const m = clone(); m.tools['salary-negotiation-nerves-prep'].js = m.tools['salary-negotiation-nerves-prep'].js.replace(/"fr"\s*:/g, '"xx":'); return m; }],
     ['need-card-touch-css-removed', () => { const m = clone(); m.sharedCss = m.sharedCss.replace(/\.need-card/g, '.removed-card'); return m; }],
     ['wellness-lab-saved-bookmarks-removed', () => { const m = clone(); m.wellnessLabJs = m.wellnessLabJs.replaceAll('db_wl_saved_v1', 'removed_saved'); return m; }],
   ];

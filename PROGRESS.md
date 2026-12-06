@@ -1,12 +1,12 @@
 # DopaBrain current status
 
-Updated: 2026-12-06 KST. Release history: `memory/data-check-log.md`; ops loop: `dopabrain-growth-ops`.
+Updated: 2026-12-07 KST. Release history: `memory/data-check-log.md`; ops loop: `dopabrain-growth-ops`.
 
-## Latest release: 2026-12-06 Wave 3 — 100% Active App GEO (49/49), 24x 6-Lang Labs (163/220) & MIT OSS #9
-- **100% Active Standalone App Technical GEO (`29` remaining active submodules pushed -> `49/49` active)**: Added RSS auto-discovery (`portal/blog/feed.xml`) & Schema.org `Organization.sameAs` (`github.com/swp1234`, `dev.to/woodori1234max`, `disquiet.io/products/dopabrain`) across all 29 remaining active apps (`affirmation..zodiac-match`); promoted all-active enforcement & `active-app-rss-sameas-missing` mutation (`verify:blog-monetization` `47/47`, `verify:i18n-contracts` `14/14`, 4 app suites PASS).
-- **Portal Wave 3 24x 6-Lang Labs (`portal` `019afae`, Pages `built`)**: Upgraded next 24 high-intent EN/KO Wellness Labs (`139 -> 163/220` = 74%, sleep/energy/focus/career/social batches) to native 6-language interactive UX (`96/96` Playwright `390x844` `fr/de/ja/zh` PASS), bumped `sw.js` `v25`, promoted `WAVE3_24_LABS` + `wave3-24labs-6lang-regression` (`verify:wellness-tools` `69/69` mut + Playwright PASS; `verify:portal-tools` `0 [WARN]`).
-- **MIT OSS #9, Gist & Root (`root-domain` `be63540`, Pages `built`)**: Published MIT **`swp1234/vanilla-share-copy-toast`** (`5/5` `node --test`, Pages `200`), 1 public Gist (`8432bd96`), updated `swp1234/swp1234` profile README, `root-domain` `sameAs`/`llms*.txt`/`sw.js` `v12`.
-- **Verification**: `verify:blog-monetization` `47/47`, `verify:wellness-tools` `69/69` + Playwright, `verify:portal-tools` `0 [WARN]`, `verify:root` `24/24`+`14/14`, `19/19` release harness, `verify:indexing-inventory`, `trust-audit`, `funnel-bridge` clean, live HTTP `200`. Review: **2026-12-13** (UX/funnel) / **2026-12-20..01-03** (SEO).
+## Latest release: 2026-12-07 Wave 4 — 100% Curated Blog GEO (213/213), 30x 6-Lang Labs & MIT OSS #10
+- **100% Curated Sitemap Answer-First GEO (`101 -> 213/213` blogs)**: Injected localized 12-language `<aside class="bm-key-takeaways">` blocks into all `112` missing sitemap blogs (`8/8` Playwright `390x844` PASS, zero TOC overlap); promoted `100%` (`keyTakeawaysCount === totalBlogs`) into `verify:blog-monetization` (`47/47` PASS).
+- **Portal Wave 4 30x 6-Lang Wellness Labs (`portal` `2b4dbf7`, Pages `built`)**: Upgraded 30 high-intent EN/KO Wellness Labs across 5 batches (career/boundaries, weekend/sleep reset, circadian/focus, scroll/study, travel/medical/family) to full native `en/ko/zh/ja/de/fr` interactive UX (`120/120` Playwright `390x844` `fr/de/ja/zh` PASS); bumped `sw.js` `v26` (`dopabrain-portal-v26-wave4-100pct-blog-geo-30labs`), promoted `WAVE4_30_LABS` + `wave4-30labs-6lang-regression` (`verify:wellness-tools` `70/70` mut + Playwright PASS; `verify:portal-tools` clean).
+- **MIT OSS #10, Gist & Root (`root-domain` `a04b32b`, Pages `built`)**: Published MIT **`swp1234/vanilla-kbd-search-filter`** (`394ee62`, `4/4` `node --test`, Pages `built`), 1 public Gist (`a11e1ea3`), updated `swp1234/swp1234` profile `README.md` (`faefab6`), `root-domain` `sameAs`/`llms*.txt`/`sw.js` `v13` (`root-domain-v13-wave4-oss10`).
+- **Verification**: `verify:blog-monetization` `47/47`, `verify:wellness-tools` `70/70` + Playwright, `verify:root` `24/24` + `verify:root:mutations` `14/14`, `19/19` release harness (`verify:indexing-inventory`, `trust-audit`, `funnel-bridge` clean). Review: **2026-12-14** (UX/funnel) / **2026-12-21..01-04** (SEO).
 
 ## Target and status
 
