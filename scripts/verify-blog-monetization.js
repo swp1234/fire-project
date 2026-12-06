@@ -39,6 +39,8 @@ function loadFixture() {
   }
 
   const activeApps = {};
+  const activeSws = {};
+  const swExempt = new Set([...SUSPENDED_SLUGS, 'root-domain', 'portal', 'fortune-cookie', 'sebatdon-calc', 'seollal-greetings', 'valentine']);
   for (const d of fs.readdirSync(PROJECTS_DIR).sort()) {
     const idx = path.join(PROJECTS_DIR, d, 'index.html');
     if (!fs.existsSync(idx)) continue;
@@ -46,6 +48,10 @@ function loadFixture() {
     if (/suspended-invalid-traffic|data-product-status="retired-/i.test(html)) continue;
     if (/noindex,\s*follow/i.test(html) && html.length < 3000) continue;
     activeApps[d] = html;
+    if (!swExempt.has(d)) {
+      const swp = path.join(PROJECTS_DIR, d, 'sw.js');
+      if (fs.existsSync(swp)) activeSws[d] = fs.readFileSync(swp, 'utf8');
+    }
   }
 
   const blogHubs = {};
@@ -79,6 +85,7 @@ function loadFixture() {
     blogs,
     blogHubs,
     activeApps,
+    activeSws,
   };
 }
 
@@ -117,6 +124,8 @@ function verifySource(fx) {
   assert(/BRIDGE_APP_I18N/.test(fx.bmJs) && /syncBridgeLocale/.test(fx.bmJs), 'blog-monetization.js missing 12-locale standalone app bridge lang sync');
   assert(/TOOL_CHROME_I18N/.test(fx.bmJs) && /wellness-lab-leads\.json/.test(fx.bmJs), 'blog-monetization.js missing 12-locale tool chrome & lazy heroLead localizer');
   assert(/data-tool-slug/.test(fx.bmJs), 'blog-monetization.js missing exact per-tool bridge slug attribution');
+  assert(/#bmReadProgress/.test(fx.bmCss) && /\.bm-toc\b/.test(fx.bmCss), 'blog-monetization.css missing #bmReadProgress or .bm-toc styles');
+  assert(/TOC_I18N/.test(fx.bmJs) && /bmReadProgress/.test(fx.bmJs) && /bmToc/.test(fx.bmJs) && /blog_toc_jump/.test(fx.bmJs), 'blog-monetization.js missing reading progress bar or 12-locale TOC');
   assert(!/page_engage|ad_impression/i.test(fx.bmJs), 'blog-monetization.js contains forbidden synthetic telemetry');
 
   // 2. Managed ad-loader.js RPM shield & Service Worker fetch guards
@@ -251,6 +260,15 @@ function verifySource(fx) {
   assert(missingAppSponsored.length === 0, `Active monetized apps with Amazon links missing rel=sponsored: ${missingAppSponsored.join(', ')}`);
   assert(svgOgApps.length === 0, `Active monetized apps using SVG og:image/twitter:image: ${svgOgApps.join(', ')}`);
 
+  const unsafeActiveSw = [];
+  for (const [app, sw] of Object.entries(fx.activeSws || {})) {
+    const hasGet = /method\s*!==\s*['"]GET['"]/.test(sw);
+    const hasOrigin = /self\.location\.origin/.test(sw);
+    const hasOk = /\.ok\b/.test(sw) || /status\s*===?\s*200/.test(sw);
+    if (!hasGet || !hasOrigin || !hasOk) unsafeActiveSw.push(app);
+  }
+  assert(unsafeActiveSw.length === 0, `Active app sw.js missing GET, same-origin, or ok guard: ${unsafeActiveSw.join(', ')}`);
+
   // 5. Smart 404 recovery & touch targets
   assert(/__dopabrainResolve404Candidate/.test(fx.page404), '404.html missing smart recovery resolver');
   assert(/page_not_found_recovered/.test(fx.page404), '404.html missing recovery telemetry event');
@@ -263,14 +281,17 @@ function verifySource(fx) {
   checkLlmsUrls(fx.llmsTxt, 'llms.txt');
   checkLlmsUrls(fx.llmsFullTxt, 'llms-full.txt');
 
-  // 7. All 12 locale blog hubs must have valid closed Wellness Lab hero CTA links
+  // 7. All 12 locale blog hubs must have valid closed Wellness Lab hero CTA links and RSS discovery
   const brokenHubs = [];
+  const rssMissingHubs = [];
   for (const [loc, html] of Object.entries(fx.blogHubs || {})) {
     const hasValidCta = /<a\s+href="\/portal\/tools\/wellness-lab\.html(?:\?lang=[a-z]{2})?"[^>]*>[^<]+<\/a>/i.test(html);
     const hasCorruptAnchor = /<a\s+href="\/portal\/tools\/<\/div>/i.test(html);
     if (!hasValidCta || hasCorruptAnchor) brokenHubs.push(loc);
+    if (!/rel="alternate"[^>]*type="application\/rss\+xml"/i.test(html)) rssMissingHubs.push(loc);
   }
   assert(brokenHubs.length === 0, `Locale blog hub(s) missing valid closed Wellness Lab hero CTA: ${brokenHubs.join(', ')}`);
+  assert(rssMissingHubs.length === 0, `Locale blog hub(s) missing application/rss+xml discovery link: ${rssMissingHubs.join(', ')}`);
 
   return {
     blogsChecked: Object.keys(fx.blogs).length,
@@ -332,6 +353,9 @@ function runMutations(base) {
     ['rss-feed-missing', { ...base, rssFeeds: { ...base.rssFeeds, 'feed.xml': '' } }],
     ['rss-discovery-link-missing', { ...base, rootIndex: base.rootIndex.replace(/application\/rss\+xml/g, 'text/plain') }],
     ['key-takeaways-coverage-drop', { ...base, blogs: Object.fromEntries(Object.entries(base.blogs).map(([k, v]) => [k, v.replace(/bm-key-takeaways/g, 'removed-takeaways')])) }],
+    ['active-app-sw-guard-removed', { ...base, activeSws: { ...base.activeSws, 'white-noise': base.activeSws['white-noise'].replace(/self\.location\.origin/g, 'location.href') } }],
+    ['bm-toc-removed', { ...base, bmJs: base.bmJs.replace(/TOC_I18N/g, 'REMOVED_TOC') }],
+    ['blog-hub-rss-discovery-missing', { ...base, blogHubs: { ...base.blogHubs, es: base.blogHubs.es.replace(/application\/rss\+xml/g, 'text/plain') } }],
   ];
 
   for (const [name, mutated] of cases) {

@@ -58,4 +58,4 @@ This file keeps only evidence that still changes a product, traffic, or release 
 
 ## Verification baseline
 
-- Full release harness `19/19` checks (`61/61` wellness + `31/31` blog-monetization + `52/52` kpop + `11/11` mbti-retirement + `20/20` zh-2048 mutations, `262/262` portal tools Playwright, `24/24` root focus, `518` sitemap rows `0` issues), zero synthetic/paid-impression tolerance, GitHub Pages build verification required per child repo.
+- **2026-12-06 baseline (`portal` `cd09aae`, `root-domain` `c81b94c`)**: Full release harness `19/19` (`66/66` wellness-tools + `44/44` blog-monetization + `14/14` root-focus mutations, `220+` portal tools Playwright `390x844`, `20x` Sprint 2 6-lang `80/80` E2E, `518` sitemap rows `0` issues, `trust-audit` `0` issues, `funnel-bridge` `4,864` files clean); 29 standalone `sw.js` hardened + MIT OSS #5 (`vanilla-web-audio-noise`) & #6 (`vanilla-sw-guard`) + Gist `6cc8ff5e` live HTTP `200`. AdSense OAuth hit `invalid_grant` pre-session (refresh via `npm run adsense:auth-url` on next revenue check).

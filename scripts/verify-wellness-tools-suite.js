@@ -386,7 +386,17 @@ function verifySource(fx) {
     const js = fx.tools[slug].js;
     assert(js.includes('function loc(o)') && js.includes('function pickTier(') && js.includes('"frT":') && js.includes('"deT":') && js.includes('"jaT":') && js.includes('"zhT":'), `${slug}: Wave B lab missing 6-language interactive axes/tiers`);
   }
+  for (const slug of ['vagal-nervous-system-reset', 'gaslighting-reality-check', 'inner-critic-compassion-lab', 'emotional-flashback-grounding', 'window-of-tolerance-check', 'perfectionism-loop-decoder', 'anxiety-vs-panic-reset', 'codependency-reset-audit', 'decision-fatigue-declutter', 'doomscrolling-circuit-breaker', 'inner-child-need-decoder', 'overthinking-rumination-breaker', 'social-anxiety-exposure-ladder', 'somatic-tension-body-map', 'adhd-focus-friction-audit', 'daily-mind-checkin', 'social-battery-recharge-planner', 'emotional-energy-audit', 'morning-energy-architect', 'relationship-green-flag-audit']) {
+    const js = fx.tools[slug].js;
+    for (const locCode of ['zh', 'ja', 'de', 'fr']) {
+      const cnt = (js.match(new RegExp('(?:"' + locCode + '"|\\b' + locCode + ')\\s*:', 'g')) || []).length;
+      assert(cnt >= 5, `${slug}: Sprint 2 6-lang interactive UX missing >=5 native ${locCode}: blocks (found ${cnt})`);
+    }
+    assert(!/(?:isKo\(\)|state\.lang === 'ko'|currentLang === 'ko')\s*\?/.test(js), `${slug}: Sprint 2 lab regressed to binary EN/KO fallback`);
+  }
   assert(fx.wellnessLabHtml.includes('id="labShareBtn"') && fx.wellnessLabJs.includes('wellness_lab_share_click'), 'wellness-lab missing #labShareBtn collection share contract');
+  assert(fx.wellnessLabJs.includes('db_wl_saved_v1') && fx.wellnessLabJs.includes('labSavedChip') && fx.wellnessLabJs.includes('wellness_lab_bookmark_toggle'), 'wellness-lab.js missing ★ Saved bookmark contract');
+  assert(fx.wellnessLabHtml.includes('id="labSavedChip"') && fx.wellnessLabHtml.includes('aria-live="polite"') && fx.wellnessLabHtml.includes('application/rss+xml'), 'wellness-lab.html missing #labSavedChip, aria-live, or RSS discovery link');
 
   return { newTools: NEW_TOOLS.length, existingUpgraded: EXISTING_FLAGSHIPS.length, bridgeCount: fx.bridgeCount };
 }
@@ -458,6 +468,8 @@ function runMutations(base) {
     ['wellness-lab-missing-share-btn', () => { const m = clone(); m.wellnessLabHtml = m.wellnessLabHtml.replace('id="labShareBtn"', 'id="removedShareBtn"'); return m; }],
     ['wellness-lab-bundle-bloat', () => { const m = clone(); m.wellnessLabJs += '\n// ' + 'x'.repeat(25000); return m; }],
     ['calm-pacer-synthetic-leak', () => { const m = clone(); m.calmPacerJs += '\n// page_engage'; return m; }],
+    ['sprint2-6lang-interactive-regression', () => { const m = clone(); m.tools['morning-energy-architect'].js = m.tools['morning-energy-architect'].js.replace(/\bfr\s*:/g, 'xx:'); return m; }],
+    ['wellness-lab-saved-bookmarks-removed', () => { const m = clone(); m.wellnessLabJs = m.wellnessLabJs.replaceAll('db_wl_saved_v1', 'removed_saved'); return m; }],
   ];
   for (const [name, build] of cases) {
     let caught = false;

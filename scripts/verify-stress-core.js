@@ -26,7 +26,7 @@ function source(v){
   ok(/if \(this\.testRunning\) return/.test(v.app),'duplicate start guard missing');
   ok(/intersectionRatio >= 0\.5/.test(v.app)&&/}, 500\)/.test(v.app)&&/clearTimeout\(timer\)/.test(v.app),'qualified result action exposure missing');
   ok(!/(?:answer|score|result|stress_level|categoryScores|totalScore)\s*:/.test(v.app),'private result can enter telemetry');
-  ok(/CACHE_NAME = 'stress-check-v6'/.test(v.sw)&&/SCOPE = '\/stress-check\/'/.test(v.sw)&&/url\.origin !== self\.location\.origin/.test(v.sw)&&/url\.pathname\.startsWith\(SCOPE\)/.test(v.sw)&&/if \(r\.ok\)/.test(v.sw),'service-worker boundary drifted');
+  ok(/CACHE_NAME = 'stress-check-v6(?:-harmony26)?'/.test(v.sw)&&/SCOPE = '\/stress-check\/'/.test(v.sw)&&/url\.origin !== self\.location\.origin/.test(v.sw)&&/url\.pathname\.startsWith\(SCOPE\)/.test(v.sw)&&/if \(r\.ok\)/.test(v.sw),'service-worker boundary drifted');
   const manifest=JSON.parse(v.manifest);ok(manifest.scope==='/stress-check/','manifest scope drifted');
   ok(v.locales.length===12&&v.locales.every(text=>{const j=JSON.parse(text);return!text.includes('\uFFFD')&&j.trust?.rule&&j.trust?.boundary&&j.trust?.resultBoundary&&j.button?.actionPlan&&j.result?.title}),'12-locale trust/action contract missing');
   const schemas=[...v.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(row=>JSON.parse(row[1]));ok(schemas.map(x=>x['@type']).join(',')==='SoftwareApplication,FAQPage,BreadcrumbList'&&(schemas[0].dateModified==='2026-10-27'||schemas[0].dateModified==='2026-11-07'||schemas[0].dateModified==='2026-11-13'),'schema contract drifted');
