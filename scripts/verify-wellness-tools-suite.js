@@ -450,6 +450,26 @@ function verifySource(fx) {
     }
     assert(!/(?:isKo\(\)|state\.lang === 'ko'|currentLang === 'ko')\s*\?/.test(js), `${slug}: Wave 4 lab regressed to binary EN/KO fallback`);
   }
+  const WAVE5_27_LABS = [
+    'borrowed-money-friend-awkward-script', 'group-chat-drama-mute-boundary', 'in-law-holiday-boundary-prep',
+    'parent-adult-child-boundary-plan', 'partner-chore-fairness-reset', 'roommate-shared-space-peace-plan',
+    'social-event-cancel-guilt-script', 'social-hangover-recovery-timer', 'texting-anxiety-reply-pace-guide',
+    'unsolicited-advice-polite-deflector', 'phone-call-voicemail-dread-reset', 'perfectionist-parenting-guilt-reset',
+    'claustrophobia-elevator-mri-calm-kit', 'crowded-commute-transit-calm-kit', 'crowded-grocery-store-sensory-kit',
+    'health-checkup-appointment-calm', 'needle-blood-draw-faint-calm-kit', 'overstimulation-quiet-corner-plan',
+    'new-parent-sleep-sanity-plan', 'pre-travel-early-flight-sleep-plan', 'shift-end-evening-winddown-timer',
+    'snoring-partner-sleep-peace-plan', 'seasonal-winter-mood-light-plan',
+    'podcast-background-noise-focus-audit', 'retirement-transition-purpose-map', 'return-from-vacation-reentry-plan',
+    'year-end-burnout-closure-audit',
+  ];
+  for (const slug of WAVE5_27_LABS) {
+    const js = fx.tools[slug].js;
+    for (const locCode of ['zh', 'ja', 'de', 'fr']) {
+      const cnt = (js.match(new RegExp('(?:"' + locCode + '"|\\b' + locCode + ')\\s*:', 'g')) || []).length;
+      assert(cnt >= 5, `${slug}: Wave 5 6-lang interactive UX missing >=5 native ${locCode}: blocks (found ${cnt})`);
+    }
+    assert(!/(?:isKo\(\)|state\.lang === 'ko'|currentLang === 'ko')\s*\?/.test(js), `${slug}: Wave 5 lab regressed to binary EN/KO fallback`);
+  }
   assert(
     fx.sharedCss.includes('.need-card') && /\.need-card\s*\{[^}]*min-height:\s*(?:4[4-9]|[5-9]\d)px/i.test(fx.sharedCss),
     'wellness-lab-tool.css missing >=44px .need-card touch target styling'
@@ -532,6 +552,7 @@ function runMutations(base) {
     ['wave2-24labs-6lang-regression', () => { const m = clone(); m.tools['loneliness-micro-connection-plan'].js = m.tools['loneliness-micro-connection-plan'].js.replace(/"fr"\s*:/g, '"xx":'); return m; }],
     ['wave3-24labs-6lang-regression', () => { const m = clone(); m.tools['afternoon-slump-recovery-protocol'].js = m.tools['afternoon-slump-recovery-protocol'].js.replace(/"fr"\s*:/g, '"xx":'); return m; }],
     ['wave4-30labs-6lang-regression', () => { const m = clone(); m.tools['salary-negotiation-nerves-prep'].js = m.tools['salary-negotiation-nerves-prep'].js.replace(/"fr"\s*:/g, '"xx":'); return m; }],
+    ['wave5-27labs-6lang-regression', () => { const m = clone(); m.tools['borrowed-money-friend-awkward-script'].js = m.tools['borrowed-money-friend-awkward-script'].js.replace(/"fr"\s*:/g, '"xx":'); return m; }],
     ['need-card-touch-css-removed', () => { const m = clone(); m.sharedCss = m.sharedCss.replace(/\.need-card/g, '.removed-card'); return m; }],
     ['wellness-lab-saved-bookmarks-removed', () => { const m = clone(); m.wellnessLabJs = m.wellnessLabJs.replaceAll('db_wl_saved_v1', 'removed_saved'); return m; }],
   ];
