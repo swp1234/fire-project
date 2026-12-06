@@ -66,6 +66,19 @@ function loadFixture() {
     if (fs.existsSync(fp)) rssFeeds[rel] = fs.readFileSync(fp, 'utf8');
   }
 
+  const coreGeoSlugs = [
+    'stress-check', 'hsp-test', 'future-self', 'iq-test', 'color-blindness', 'white-noise', 'kpop-position',
+    'animal-personality', 'attachment-style', 'blood-type', 'brain-type', 'burnout-test',
+    'dream-fortune', 'emotion-iceberg', 'mbti-love', 'mental-age', 'emotional-age',
+    'dark-core', 'red-green-flag', 'soul-age', 'toxic-trait', 'love-language',
+    'detox-timer', 'daily-tarot', 'puzzle-2048',
+  ];
+  const coreGeoApps = {};
+  for (const slug of coreGeoSlugs) {
+    const idx = path.join(PROJECTS_DIR, slug, 'index.html');
+    if (fs.existsSync(idx)) coreGeoApps[slug] = fs.readFileSync(idx, 'utf8');
+  }
+
   return {
     bmCss: fs.readFileSync(path.join(PORTAL_DIR, 'css', 'blog-monetization.css'), 'utf8'),
     bmJs: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'blog-monetization.js'), 'utf8'),
@@ -77,6 +90,7 @@ function loadFixture() {
     rootSw: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'sw.js'), 'utf8'),
     portalSw: fs.readFileSync(path.join(PORTAL_DIR, 'sw.js'), 'utf8'),
     portalIndex: fs.readFileSync(path.join(PORTAL_DIR, 'index.html'), 'utf8'),
+    portalToolsIndex: fs.readFileSync(path.join(PORTAL_DIR, 'tools', 'index.html'), 'utf8'),
     rootIndex: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'index.html'), 'utf8'),
     robotsTxt: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'robots.txt'), 'utf8'),
     page404: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', '404.html'), 'utf8'),
@@ -86,6 +100,7 @@ function loadFixture() {
     blogHubs,
     activeApps,
     activeSws,
+    coreGeoApps,
   };
 }
 
@@ -293,6 +308,20 @@ function verifySource(fx) {
   assert(brokenHubs.length === 0, `Locale blog hub(s) missing valid closed Wellness Lab hero CTA: ${brokenHubs.join(', ')}`);
   assert(rssMissingHubs.length === 0, `Locale blog hub(s) missing application/rss+xml discovery link: ${rssMissingHubs.join(', ')}`);
 
+  // 8. Core 25 standalone apps must carry RSS auto-discovery + Organization sameAs GitHub entity anchor
+  const coreEntries = Object.entries(fx.coreGeoApps || {});
+  assert(coreEntries.length >= 25, `Expected >=25 core GEO apps, found ${coreEntries.length}`);
+  const badCoreGeo = [];
+  for (const [slug, html] of coreEntries) {
+    const hasRss = /rel="alternate"[^>]*type="application\/rss\+xml"/i.test(html);
+    const hasSameAs = /"sameAs"\s*:\s*\[[^\]]*https:\/\/github\.com\/swp1234/i.test(html);
+    if (!hasRss || !hasSameAs) badCoreGeo.push(slug);
+  }
+  assert(badCoreGeo.length === 0, `Core standalone app(s) missing RSS or Organization.sameAs: ${badCoreGeo.join(', ')}`);
+
+  // 9. Portal tools hub must also expose RSS auto-discovery
+  assert(/rel="alternate"[^>]*type="application\/rss\+xml"/i.test(fx.portalToolsIndex || ''), 'portal/tools/index.html missing RSS auto-discovery link');
+
   return {
     blogsChecked: Object.keys(fx.blogs).length,
     curatedCount,
@@ -356,6 +385,8 @@ function runMutations(base) {
     ['active-app-sw-guard-removed', { ...base, activeSws: { ...base.activeSws, 'white-noise': base.activeSws['white-noise'].replace(/self\.location\.origin/g, 'location.href') } }],
     ['bm-toc-removed', { ...base, bmJs: base.bmJs.replace(/TOC_I18N/g, 'REMOVED_TOC') }],
     ['blog-hub-rss-discovery-missing', { ...base, blogHubs: { ...base.blogHubs, es: base.blogHubs.es.replace(/application\/rss\+xml/g, 'text/plain') } }],
+    ['core-apps-rss-sameas-missing', { ...base, coreGeoApps: { ...base.coreGeoApps, 'emotional-age': base.coreGeoApps['emotional-age'].replace(/https:\/\/github\.com\/swp1234/g, 'https://example.com') } }],
+    ['portal-tools-hub-rss-missing', { ...base, portalToolsIndex: base.portalToolsIndex.replace(/application\/rss\+xml/g, 'text/plain') }],
   ];
 
   for (const [name, mutated] of cases) {

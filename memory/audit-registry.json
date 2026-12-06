@@ -32,9 +32,9 @@
       "trustCompliant": true
     },
     "mental-age": {
-      "headCommit": "1f01a154a6495bbb6c61a0e337ec67300dc88f90",
+      "headCommit": "b00d9dd16039564eeac76388352f5b0d8be1a7cd",
       "branch": "main",
-      "auditedAt": "2026-11-09",
+      "auditedAt": "2026-12-06",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -78,7 +78,7 @@
       "trustCompliant": true
     },
     "portal": {
-      "headCommit": "cd09aaedf34c7473d420d4a9ff17e57ddadf1584",
+      "headCommit": "0e913edf4df924c6cd5f3ab6a66aefcde6b6f717",
       "branch": "main",
       "auditedAt": "2026-12-06",
       "overflowPx": 0,
@@ -100,7 +100,7 @@
       "trust_issues": 0
     },
     "animal-personality": {
-      "headCommit": "322ba7c45a9c180f3f4d25bd08e2ba8125ea3225",
+      "headCommit": "c5cde862f14788f6445781f34a1250405eae7a8b",
       "branch": "master",
       "auditedAt": "2026-12-06",
       "overflowPx": 0,
@@ -109,7 +109,7 @@
       "trustCompliant": true
     },
     "blood-type": {
-      "headCommit": "635cfcc7b088a10d8d1f2f1715a106a4000c2092",
+      "headCommit": "90463ab2b011f799fb53a577fd9f7371b8185ffd",
       "branch": "master",
       "auditedAt": "2026-12-06",
       "overflowPx": 0,
@@ -154,7 +154,7 @@
       "trustCompliant": true
     },
     "detox-timer": {
-      "headCommit": "0067c8960e577771ab247c07effc3d345b9e7bb3",
+      "headCommit": "0e748b8f0af1706697c8b44acaa964309f0acfff",
       "branch": "main",
       "auditedAt": "2026-12-06",
       "overflowPx": 0,
@@ -175,7 +175,7 @@
       "trustCompliant": true
     },
     "dream-fortune": {
-      "headCommit": "90e5cad64e823dcad318e60b49a833880b940d52",
+      "headCommit": "f2fb32b4fc79d754c6ac870a26b3d402e00e2c09",
       "branch": "main",
       "auditedAt": "2026-12-06",
       "overflowPx": 0,
@@ -279,7 +279,7 @@
       "trustCompliant": true
     },
     "mbti-love": {
-      "headCommit": "e9ecb5fcbaad43d60e60f5633beaf35ec93bf8ef",
+      "headCommit": "231a4408dde2606a7f4244e176416f74d15835f5",
       "branch": "main",
       "auditedAt": "2026-12-06",
       "overflowPx": 0,
@@ -354,7 +354,7 @@
       "trustCompliant": true
     },
     "puzzle-2048": {
-      "headCommit": "e447620aecb1993ba1e10260b4fcccf799cca315",
+      "headCommit": "74e47afaa8210efd4772af8366896a1bc4dcfbd4",
       "branch": "master",
       "auditedAt": "2026-12-06",
       "overflowPx": 0,
@@ -381,7 +381,7 @@
       "trustCompliant": true
     },
     "root-domain": {
-      "headCommit": "c81b94cf8e2290a4a2002b452d6ac54234042ea6",
+      "headCommit": "a9099de4c6cb9d9437e041276ac4908413439d2a",
       "branch": "main",
       "auditedAt": "2026-12-06",
       "overflowPx": 0,
@@ -524,7 +524,7 @@
       "trust_issues": 0
     },
     "love-language": {
-      "headCommit": "da0c54c9dc449d96fe195677d0c6e132d12706bc",
+      "headCommit": "b6b9f4af17af5a37159951d25b58e315300783b4",
       "branch": "master",
       "auditedAt": "2026-12-06",
       "overflowPx": 0,
@@ -609,7 +609,7 @@
       "trustCompliant": true
     },
     "red-green-flag": {
-      "headCommit": "294c23749da668fced3c0c2ea6593a78a85ebffc",
+      "headCommit": "92ccc295195bb5784e434c439c191c1b675afb99",
       "branch": "master",
       "auditedAt": "2026-12-06",
       "overflowPx": 0,
@@ -619,7 +619,7 @@
       "lastAudited": "2026-11-07T11:15:00.000Z"
     },
     "toxic-trait": {
-      "headCommit": "3dc454f4a38a3939b2613fdfcdd6a802225e95a5",
+      "headCommit": "45bffeb7f800c4a85150f47f7a94e975b1209f63",
       "branch": "master",
       "auditedAt": "2026-12-06",
       "overflowPx": 0,
@@ -629,7 +629,7 @@
       "lastAudited": "2026-11-07T11:10:00.000Z"
     },
     "attachment-style": {
-      "headCommit": "24b236c82cab1fa65065661a526af698808e52f4",
+      "headCommit": "e9bf75569f0421a402912b728863bdcbefb5f5fe",
       "branch": "master",
       "auditedAt": "2026-12-06",
       "overflowPx": 0,
@@ -674,7 +674,7 @@
       "status": "VERIFIED_PASSED"
     },
     "brain-type": {
-      "headCommit": "b58385e62bd2db20b5740fa47f9fadb286f56693",
+      "headCommit": "dde37bd0d26658b29cceb586e69237dff907d345",
       "branch": "main",
       "auditedAt": "2026-12-06",
       "overflowPx": 0,
@@ -694,9 +694,9 @@
       "lastAudited": "2026-11-07T10:52:00.000Z"
     },
     "daily-tarot": {
-      "headCommit": "34397f1a9dff58da6a173bd564dbc086ec14eb09",
+      "headCommit": "1bc9b288d96956f0a5b6896c6c195976721a03bf",
       "branch": "master",
-      "auditedAt": "2026-11-16",
+      "auditedAt": "2026-12-06",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -823,7 +823,7 @@
       "trustCompliant": true
     },
     "dark-core": {
-      "headCommit": "616b4d7ddd1bc9fad4552c720e4dd9c04fabb7b3",
+      "headCommit": "13936ee0c376b7261973394484b36c37af286f78",
       "branch": "master",
       "auditedAt": "2026-12-06",
       "overflowPx": 0,
@@ -833,7 +833,7 @@
       "lastAudited": "2026-11-07T10:56:00.000Z"
     },
     "soul-age": {
-      "headCommit": "e88b633919b7cbd77700ff757d21a4dd3b3459db",
+      "headCommit": "eaece566f88f3bbe3c7cd1bad36a8fcac808ded0",
       "branch": "master",
       "auditedAt": "2026-12-06",
       "overflowPx": 0,
@@ -851,7 +851,7 @@
       "trustCompliant": true
     },
     "emotional-age": {
-      "headCommit": "76710bc95aef8a6b005158a04b2bad8936b43252",
+      "headCommit": "c246d2ad73af700f621122a553bd7aaab0b7fd67",
       "branch": "master",
       "auditedAt": "2026-12-06",
       "overflowPx": 0,
@@ -893,7 +893,7 @@
       "trustCompliant": true
     },
     "emotion-iceberg": {
-      "headCommit": "14ce2bfdd08081b9aa5393465fdb629aa3fda14f",
+      "headCommit": "7c1962677eea59b7883e27ebbce9aa8a8a4a69c8",
       "branch": "master",
       "auditedAt": "2026-12-06",
       "overflowPx": 0,
@@ -956,7 +956,7 @@
       "trustCompliant": true
     },
     "burnout-test": {
-      "headCommit": "c9a72549903c0a5a5165236c588d4c4bd9621458",
+      "headCommit": "1a99fe57cc576da947548d6b9839613abf1f7670",
       "branch": "master",
       "auditedAt": "2026-12-06",
       "overflowPx": 0,
