@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-06",
+  "lastUpdated": "2026-12-08",
   "description": "Persistent audit registry recording completed mobile UX (390x844 overflow 0px & touch target >=44px) and submodule verification. Autonomous sessions must skip re-auditing submodules matching their recorded commit hash.",
   "totalSubmodules": 119,
   "submodules": {
@@ -60,9 +60,9 @@
       "trustCompliant": true
     },
     "seollal-greetings": {
-      "headCommit": "eac8cf23848ee9250414024a056d002c8076f1c8",
+      "headCommit": "735cab3e6e28b0b0c272d3603b9266cbbe661352",
       "branch": "master",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-08",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -78,9 +78,9 @@
       "trustCompliant": true
     },
     "portal": {
-      "headCommit": "c7bea4f829453acf6aad178f60653214d2aed1fb",
+      "headCommit": "e58729b32da33d93cb925aeb74d8a0e67463398d",
       "branch": "main",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-08",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -100,9 +100,9 @@
       "trust_issues": 0
     },
     "animal-personality": {
-      "headCommit": "c5cde862f14788f6445781f34a1250405eae7a8b",
+      "headCommit": "b0817f19e8669c27ffc0ff267d41b85f60ea8c04",
       "branch": "master",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-08",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -214,9 +214,9 @@
       "trustCompliant": true
     },
     "future-self": {
-      "headCommit": "063f92fbb63d007f6141262a052996a90b6515d0",
+      "headCommit": "790bb9de596c33eb5feca92cd36195fa24d2e492",
       "branch": "master",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-08",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -224,9 +224,9 @@
       "lastAudited": "2026-11-12T10:21:17.460Z"
     },
     "hsp-test": {
-      "headCommit": "74a6243cc65dff9e2166997d3aace5426a9ceab9",
+      "headCommit": "06e3588fcaff4bfc0645147ef4761dfb539e94a0",
       "branch": "main",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-08",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -242,9 +242,9 @@
       "trustCompliant": true
     },
     "iq-test": {
-      "headCommit": "ce9fafd84954a044112de65e48be38bfd85136f9",
+      "headCommit": "292b6686818caa05eea021e8db50b397e5ac4add",
       "branch": "master",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-08",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -252,9 +252,9 @@
       "lastAudited": "2026-11-12T10:37:04.089Z"
     },
     "kpop-position": {
-      "headCommit": "22e1998768a8f57b22276fdc797ea7a2b7f939ed",
+      "headCommit": "1677515217998c36f33947bd10ea77f239a055de",
       "branch": "main",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-08",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -381,9 +381,9 @@
       "trustCompliant": true
     },
     "root-domain": {
-      "headCommit": "1fc25ff7a2eecf9179bedb149fa02066fc497392",
+      "headCommit": "835e73f2f0201815e13b15fdc141bc7c74b6b2e9",
       "branch": "main",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-08",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -427,9 +427,9 @@
       "trustCompliant": true
     },
     "stress-check": {
-      "headCommit": "eb00b28faf1eff443300b8c6a508a3564fe1248f",
+      "headCommit": "10758781e27f4e7ffc0384dfa20c42ac2f1d5b04",
       "branch": "master",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-08",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -475,9 +475,9 @@
       "trustCompliant": true
     },
     "white-noise": {
-      "headCommit": "8ff0f66bd39fff0bcb90cdf7c1c212424ed4f47b",
+      "headCommit": "3f54d39bda7d3ee9ec56e7c0f995566d4c919ba1",
       "branch": "main",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-08",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "trustCompliant": true,
@@ -591,9 +591,9 @@
       "trustCompliant": true
     },
     "color-blindness": {
-      "headCommit": "62cb717397fd9f92acc3039b2e3a7cd28f62312e",
+      "headCommit": "0292a76910714a5f9c52dfbe19ece5d59754dabc",
       "branch": "main",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-08",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -629,9 +629,9 @@
       "lastAudited": "2026-11-07T11:10:00.000Z"
     },
     "attachment-style": {
-      "headCommit": "e9bf75569f0421a402912b728863bdcbefb5f5fe",
+      "headCommit": "295118ebc6a997aacf080fa8d534294df4091f67",
       "branch": "master",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-08",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",

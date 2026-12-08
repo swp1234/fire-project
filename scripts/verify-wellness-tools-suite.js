@@ -273,6 +273,7 @@ function loadFixture() {
     custom13Js[slug] = fs.readFileSync(path.join(PORTAL, 'js', `${slug}.js`), 'utf8');
   }
   const burnoutCss = fs.readFileSync(path.join(PORTAL, 'css', 'burnout-stress-differential.css'), 'utf8');
+  const emotionRegHtml = fs.readFileSync(path.join(PORTAL, 'tools', 'emotion-regulation-planner.html'), 'utf8');
   const blogSitemap = fs.readFileSync(path.join(PORTAL, 'blog', 'sitemap.xml'), 'utf8');
   const blogUrls = [...blogSitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
   let bridgeCount = 0;
@@ -288,6 +289,7 @@ function loadFixture() {
     existing,
     custom13Js,
     burnoutCss,
+    emotionRegHtml,
     storyJs: fs.readFileSync(path.join(PORTAL, 'js', 'tool-story-card.js'), 'utf8'),
     calmPacerJs: fs.readFileSync(path.join(PORTAL, 'js', 'tool-calm-pacer.js'), 'utf8'),
     sharedCss: fs.readFileSync(path.join(PORTAL, 'css', 'wellness-lab-tool.css'), 'utf8'),
@@ -502,6 +504,46 @@ function verifySource(fx) {
   assert(fx.custom13Js['emotion-regulation-planner'].includes('faqTitle:') && /ja:\{orient:/.test(fx.custom13Js['emotion-regulation-planner']) && /fr:\{orient:/.test(fx.custom13Js['emotion-regulation-planner']), 'emotion-regulation-planner.js missing native ja/fr ACTIONS or faqTitle');
   assert(fx.custom13Js['attachment-trigger-decoder'].includes('Verzögerte Antwort') && fx.custom13Js['attachment-trigger-decoder'].includes('Réponse Tardive'), 'attachment-trigger-decoder.js missing native de/fr triggers');
   assert(/\.main-wrap\s*\{[^}]*width:\s*100%/i.test(fx.burnoutCss) && /\.q-header\s*\{[^}]*flex-wrap:\s*wrap/i.test(fx.burnoutCss), 'burnout-stress-differential.css missing mobile overflow guard');
+  assert(
+    fx.emotionRegHtml.includes('id="storyCardBtn"') &&
+    fx.emotionRegHtml.includes('tool-story-card.js') &&
+    fx.custom13Js['emotion-regulation-planner'].includes('downloadStoryCard'),
+    'emotion-regulation-planner missing 1080x1920 Story Card contract'
+  );
+  assert(
+    /es:\{orient:/.test(fx.custom13Js['emotion-regulation-planner']) &&
+    /pt:\{orient:/.test(fx.custom13Js['emotion-regulation-planner']),
+    'emotion-regulation-planner.js missing native es/pt ACTIONS'
+  );
+  assert(/pt:\s*\{[^}]*heroTitle:\s*"Ferramenta de Grounding/.test(fx.custom13Js['grounding-exercise']), 'grounding-exercise.js missing native pt localization');
+  assert(
+    /es:\s*\{[\s\S]*scripts:\s*\{[\s\S]*overtime:/.test(fx.custom13Js['boundary-script-builder']) &&
+    /pt:\s*\{[\s\S]*scripts:\s*\{[\s\S]*overtime:/.test(fx.custom13Js['boundary-script-builder']),
+    'boundary-script-builder.js missing native es/pt scripts'
+  );
+  assert(
+    fx.custom13Js['attachment-trigger-decoder'].includes('Respuesta tardía') &&
+    fx.custom13Js['attachment-trigger-decoder'].includes('Resposta demorada'),
+    'attachment-trigger-decoder.js missing native es/pt triggers'
+  );
+  const WAVE6_STD_20_SLUGS = [
+    'overthinking-rumination-breaker', 'somatic-tension-body-map', 'social-battery-recharge-planner',
+    'window-of-tolerance-check', 'adhd-focus-friction-audit', 'inner-critic-compassion-lab',
+    'doomscrolling-circuit-breaker', 'emotional-trigger-decoder', 'avoidant-attachment-thaw-lab',
+    'functional-freeze-thaw-planner', 'sensory-overload-calm-kit', 'emotional-exhaustion-recovery',
+    'crypto-fomo-revenge-trading-breaker', 'situationship-mixed-signals-reality-check',
+    'shortform-2am-scroll-trance-breaker', 'nervous-system-state-mapper',
+    'burnout-boundary-recovery-calc', 'sleep-debt-recovery-planner',
+    'maladaptive-daydreaming-grounding', 'health-anxiety-reassurance-breaker'
+  ];
+  for (const slug of WAVE6_STD_20_SLUGS) {
+    const js = fx.tools[slug].js;
+    for (const locCode of ['es', 'pt']) {
+      const cnt = (js.match(new RegExp('(?:"' + locCode + '"|\\b' + locCode + ')\\s*:', 'g')) || []).length;
+      assert(cnt >= 5, `${slug}: Wave 6 8-lang interactive UX missing >=5 native ${locCode}: blocks (found ${cnt})`);
+    }
+    assert(!js.includes("['ko', 'zh', 'ja', 'de', 'fr'].indexOf(state.lang)"), `${slug}: Wave 6 locKey() omitted es/pt`);
+  }
 
   return { newTools: NEW_TOOLS.length, existingUpgraded: EXISTING_FLAGSHIPS.length, bridgeCount: fx.bridgeCount };
 }
@@ -583,6 +625,8 @@ function runMutations(base) {
     ['custom13-6lang-regression', () => { const m = clone(); m.custom13Js['emotion-regulation-planner'] = m.custom13Js['emotion-regulation-planner'].replace('fr:{orient:', 'fr_removed:{orient:'); return m; }],
     ['dopamine-verdict-ref-error', () => { const m = clone(); m.custom13Js['dopamine-detox-protocol'] = m.custom13Js['dopamine-detox-protocol'].replace('verdict: verdictKey', 'verdict: verdict.key'); return m; }],
     ['burnout-mobile-overflow-guard', () => { const m = clone(); m.burnoutCss = m.burnoutCss.replace(/flex-wrap:\s*wrap/gi, 'flex-wrap: nowrap'); return m; }],
+    ['emotion-reg-story-card-removed', () => { const m = clone(); m.emotionRegHtml = m.emotionRegHtml.replace('id="storyCardBtn"', 'id="removed"'); return m; }],
+    ['wave6-es-pt-24labs-regression', () => { const m = clone(); m.tools['emotional-trigger-decoder'].js = m.tools['emotional-trigger-decoder'].js.replace("['ko', 'zh', 'ja', 'es', 'pt', 'de', 'fr']", "['ko', 'zh', 'ja', 'de', 'fr']"); return m; }],
   ];
   for (const [name, build] of cases) {
     let caught = false;
