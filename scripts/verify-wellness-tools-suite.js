@@ -261,6 +261,18 @@ function loadFixture() {
   for (const slug of EXISTING_FLAGSHIPS) {
     existing[slug] = fs.readFileSync(path.join(PORTAL, 'tools', `${slug}.html`), 'utf8');
   }
+  const CUSTOM_13_SLUGS = [
+    'cognitive-distortion-reframer', 'grounding-exercise', 'emotion-regulation-planner',
+    'burnout-stress-differential', 'cognitive-load-calculator', 'boundary-script-builder',
+    'attachment-trigger-decoder', 'rsd-coping-audit', 'procrastination-root-decoder',
+    'dopamine-detox-protocol', 'decision-matrix', 'sleep-chronotype-reset',
+    'imposter-syndrome-audit',
+  ];
+  const custom13Js = {};
+  for (const slug of CUSTOM_13_SLUGS) {
+    custom13Js[slug] = fs.readFileSync(path.join(PORTAL, 'js', `${slug}.js`), 'utf8');
+  }
+  const burnoutCss = fs.readFileSync(path.join(PORTAL, 'css', 'burnout-stress-differential.css'), 'utf8');
   const blogSitemap = fs.readFileSync(path.join(PORTAL, 'blog', 'sitemap.xml'), 'utf8');
   const blogUrls = [...blogSitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
   let bridgeCount = 0;
@@ -274,6 +286,8 @@ function loadFixture() {
   return {
     tools,
     existing,
+    custom13Js,
+    burnoutCss,
     storyJs: fs.readFileSync(path.join(PORTAL, 'js', 'tool-story-card.js'), 'utf8'),
     calmPacerJs: fs.readFileSync(path.join(PORTAL, 'js', 'tool-calm-pacer.js'), 'utf8'),
     sharedCss: fs.readFileSync(path.join(PORTAL, 'css', 'wellness-lab-tool.css'), 'utf8'),
@@ -478,6 +492,17 @@ function verifySource(fx) {
   assert(fx.wellnessLabJs.includes('db_wl_saved_v1') && fx.wellnessLabJs.includes('labSavedChip') && fx.wellnessLabJs.includes('wellness_lab_bookmark_toggle'), 'wellness-lab.js missing ★ Saved bookmark contract');
   assert(fx.wellnessLabHtml.includes('id="labSavedChip"') && fx.wellnessLabHtml.includes('aria-live="polite"') && fx.wellnessLabHtml.includes('application/rss+xml'), 'wellness-lab.html missing #labSavedChip, aria-live, or RSS discovery link');
 
+  for (const [slug, js] of Object.entries(fx.custom13Js || {})) {
+    for (const locCode of ['en', 'ko', 'zh', 'ja', 'de', 'fr']) {
+      const hasLoc = new RegExp(`(?:"${locCode}"|\\b${locCode})\\s*:`).test(js);
+      assert(hasLoc, `${slug}: Custom 13 lab missing ${locCode}: localization block`);
+    }
+  }
+  assert(!/verdict\.key\b/.test(fx.custom13Js['dopamine-detox-protocol']), 'dopamine-detox-protocol.js regressed to undefined verdict.key ReferenceError');
+  assert(fx.custom13Js['emotion-regulation-planner'].includes('faqTitle:') && /ja:\{orient:/.test(fx.custom13Js['emotion-regulation-planner']) && /fr:\{orient:/.test(fx.custom13Js['emotion-regulation-planner']), 'emotion-regulation-planner.js missing native ja/fr ACTIONS or faqTitle');
+  assert(fx.custom13Js['attachment-trigger-decoder'].includes('Verzögerte Antwort') && fx.custom13Js['attachment-trigger-decoder'].includes('Réponse Tardive'), 'attachment-trigger-decoder.js missing native de/fr triggers');
+  assert(/\.main-wrap\s*\{[^}]*width:\s*100%/i.test(fx.burnoutCss) && /\.q-header\s*\{[^}]*flex-wrap:\s*wrap/i.test(fx.burnoutCss), 'burnout-stress-differential.css missing mobile overflow guard');
+
   return { newTools: NEW_TOOLS.length, existingUpgraded: EXISTING_FLAGSHIPS.length, bridgeCount: fx.bridgeCount };
 }
 
@@ -555,6 +580,9 @@ function runMutations(base) {
     ['wave5-27labs-6lang-regression', () => { const m = clone(); m.tools['borrowed-money-friend-awkward-script'].js = m.tools['borrowed-money-friend-awkward-script'].js.replace(/"fr"\s*:/g, '"xx":'); return m; }],
     ['need-card-touch-css-removed', () => { const m = clone(); m.sharedCss = m.sharedCss.replace(/\.need-card/g, '.removed-card'); return m; }],
     ['wellness-lab-saved-bookmarks-removed', () => { const m = clone(); m.wellnessLabJs = m.wellnessLabJs.replaceAll('db_wl_saved_v1', 'removed_saved'); return m; }],
+    ['custom13-6lang-regression', () => { const m = clone(); m.custom13Js['emotion-regulation-planner'] = m.custom13Js['emotion-regulation-planner'].replace('fr:{orient:', 'fr_removed:{orient:'); return m; }],
+    ['dopamine-verdict-ref-error', () => { const m = clone(); m.custom13Js['dopamine-detox-protocol'] = m.custom13Js['dopamine-detox-protocol'].replace('verdict: verdictKey', 'verdict: verdict.key'); return m; }],
+    ['burnout-mobile-overflow-guard', () => { const m = clone(); m.burnoutCss = m.burnoutCss.replace(/flex-wrap:\s*wrap/gi, 'flex-wrap: nowrap'); return m; }],
   ];
   for (const [name, build] of cases) {
     let caught = false;

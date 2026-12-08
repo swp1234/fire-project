@@ -60,6 +60,27 @@ function loadFixture() {
     if (fs.existsSync(hp)) blogHubs[loc] = fs.readFileSync(hp, 'utf8');
   }
 
+  const noindexBlogSet = new Set();
+  const blogRootDir = path.join(PORTAL_DIR, 'blog');
+  const collectNoindex = (dirPath, prefix) => {
+    for (const fn of fs.readdirSync(dirPath)) {
+      if (!fn.endsWith('.html') || fn === 'index.html' || fn === '_template.html') continue;
+      const fp = path.join(dirPath, fn);
+      if (!fs.statSync(fp).isFile()) continue;
+      const raw = fs.readFileSync(fp, 'utf8');
+      if (/<meta[^>]*\bname\s*=\s*["']robots["'][^>]*noindex/i.test(raw) ||
+          /<meta[^>]*noindex[^>]*\bname\s*=\s*["']robots["']/i.test(raw) ||
+          /http-equiv\s*=\s*["']refresh["']/i.test(raw)) {
+        noindexBlogSet.add(`/portal/blog/${prefix}${fn}`);
+      }
+    }
+  };
+  collectNoindex(blogRootDir, '');
+  for (const loc of ['ko', 'en', 'zh', 'hi', 'ru', 'ja', 'es', 'pt', 'id', 'tr', 'de', 'fr']) {
+    const locDir = path.join(blogRootDir, loc);
+    if (fs.existsSync(locDir)) collectNoindex(locDir, `${loc}/`);
+  }
+
   const rssFeeds = {};
   for (const rel of ['feed.xml', 'en/feed.xml', 'ko/feed.xml', 'ja/feed.xml', 'zh/feed.xml', 'de/feed.xml', 'fr/feed.xml']) {
     const fp = path.join(PORTAL_DIR, 'blog', rel);
@@ -98,6 +119,10 @@ function loadFixture() {
     llmsFullTxt: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'llms-full.txt'), 'utf8'),
     blogs,
     blogHubs,
+    noindexBlogSet,
+    hasStrayLangDir: fs.existsSync(path.join(PORTAL_DIR, 'blog', '{lang}')),
+    rootBlogHub: fs.readFileSync(path.join(PORTAL_DIR, 'blog', 'index.html'), 'utf8'),
+    blogCatalogJs: fs.readFileSync(path.join(PORTAL_DIR, 'blog', 'blog-catalog-data.js'), 'utf8'),
     activeApps,
     activeSws,
     coreGeoApps,
@@ -146,9 +171,11 @@ function verifySource(fx) {
   // 2. Managed ad-loader.js RPM shield & Service Worker fetch guards
   assert(fx.adLoader.includes("CLIENT_ID = 'ca-pub-3600813755953882'"), 'ad-loader.js client ID drifted');
   assert(/function\s+isLocalOrPreviewHost\b/.test(fx.adLoader), 'ad-loader.js missing localhost guard');
-  assert(/function\s+isSpamReferrer\b/.test(fx.adLoader) && /aocr\.org/.test(fx.adLoader), 'ad-loader.js missing spam referrer guard');
+  assert(/function\s+isSpamReferrer\b/.test(fx.adLoader) && /aocr\.org/.test(fx.adLoader) && /serpcraft\.online/.test(fx.adLoader) && /scriblihelp\.com/.test(fx.adLoader), 'ad-loader.js missing spam referrer guard');
   assert(/function\s+isScanRisk\b/.test(fx.adLoader), 'ad-loader.js missing SG scan risk guard');
   assert(/function\s+isDirectBlogBounceRisk\b/.test(fx.adLoader) && /DIRECT_BLOG_DELAY_MS/.test(fx.adLoader), 'ad-loader.js missing direct-blog bounce guard');
+  assert(/function\s+isDirectToolsBounceRisk\b/.test(fx.adLoader) && /DIRECT_TOOLS_DELAY_MS/.test(fx.adLoader), 'ad-loader.js missing direct-tools bounce guard');
+  assert(!fx.hasStrayLangDir, 'Stray projects/portal/blog/{lang} directory exists');
   assert(/method\s*!==\s*['"]GET['"]/.test(fx.rootSw) && /origin\s*!==\s*self\.location\.origin/.test(fx.rootSw) && /\.ok\b/.test(fx.rootSw), 'root-domain/sw.js missing GET, same-origin, or response.ok cache guard');
   assert(/method\s*!==\s*['"]GET['"]/.test(fx.portalSw) && /origin\s*===\s*self\.location\.origin/.test(fx.portalSw) && /\.ok\b/.test(fx.portalSw), 'portal/sw.js missing GET, same-origin, or response.ok cache guard');
 
@@ -164,9 +191,24 @@ function verifySource(fx) {
   let brokenOgImg = [];
   let brokenToolBridge = [];
   let missingXDefault = [];
+  let hreflangToNoindex = [];
+  let anchorToNoindex = [];
+  const noindexSet = fx.noindexBlogSet || new Set();
   for (const [rel, html] of Object.entries(fx.blogs)) {
     if (!/hreflang=["']x-default["']/i.test(html)) {
       missingXDefault.push(rel);
+    }
+    for (const hm of html.matchAll(/<link\b[^>]*rel=["']alternate["'][^>]*href=["']https:\/\/dopabrain\.com(\/portal\/blog\/[^"'#?]+\.html)["'][^>]*>/gi)) {
+      const target = hm[1];
+      if (!target.endsWith('/index.html') && noindexSet.has(target)) {
+        hreflangToNoindex.push(`${rel} -> ${target}`);
+      }
+    }
+    for (const am of html.matchAll(/<a\b[^>]*href=["'](?:https:\/\/dopabrain\.com)?(\/portal\/blog\/[^"'#?]+\.html)["'][^>]*>/gi)) {
+      const target = am[1];
+      if (!target.endsWith('/index.html') && noindexSet.has(target)) {
+        anchorToNoindex.push(`${rel} -> ${target}`);
+      }
     }
     if (!/function\s+gtag\s*\(/i.test(html) || !/G-J8GSWM40TV/.test(html)) {
       missingBlogGtag.push(rel);
@@ -227,6 +269,8 @@ function verifySource(fx) {
   assert(brokenOgImg.length === 0, `Sitemap blog pages with broken 404 og:image: ${brokenOgImg.slice(0, 5).join(', ')}`);
   assert(brokenToolBridge.length === 0, `Blog tool bridges have orphaned CTA or unstyled bm-tb-* class: ${brokenToolBridge.slice(0, 5).join(', ')}`);
   assert(missingXDefault.length === 0, `Sitemap blog pages missing hreflang="x-default": ${missingXDefault.slice(0, 5).join(', ')}`);
+  assert(hreflangToNoindex.length === 0, `Sitemap blog hreflang targets noindex page(s): ${hreflangToNoindex.slice(0, 5).join(', ')}`);
+  assert(anchorToNoindex.length === 0, `Sitemap blog internal <a> targets noindex page(s): ${anchorToNoindex.slice(0, 5).join(', ')}`);
   const totalBlogs = Object.keys(fx.blogs).length;
   assert(totalBlogs >= 180 && totalBlogs <= 300, `Expected focused blog sitemap cohort in [180, 300], got ${totalBlogs}`);
   assert(curatedCount === totalBlogs, `Expected curated cards on 100% of sitemap blogs (${totalBlogs}), got ${curatedCount}`);
@@ -303,17 +347,49 @@ function verifySource(fx) {
   checkLlmsUrls(fx.llmsTxt, 'llms.txt');
   checkLlmsUrls(fx.llmsFullTxt, 'llms-full.txt');
 
-  // 7. All 12 locale blog hubs must have valid closed Wellness Lab hero CTA links and RSS discovery
+  // 7. All 12 locale blog hubs must have valid closed Wellness Lab hero CTA links, RSS discovery, and zero noindex article links
   const brokenHubs = [];
   const rssMissingHubs = [];
+  const hubNoindexLinks = [];
   for (const [loc, html] of Object.entries(fx.blogHubs || {})) {
     const hasValidCta = /<a\s+href="\/portal\/tools\/wellness-lab\.html(?:\?lang=[a-z]{2})?"[^>]*>[^<]+<\/a>/i.test(html);
     const hasCorruptAnchor = /<a\s+href="\/portal\/tools\/<\/div>/i.test(html);
     if (!hasValidCta || hasCorruptAnchor) brokenHubs.push(loc);
     if (!/rel="alternate"[^>]*type="application\/rss\+xml"/i.test(html)) rssMissingHubs.push(loc);
+    for (const am of html.matchAll(/href=["'](?:https:\/\/dopabrain\.com)?((?:\/portal\/blog\/)?(?:[a-z]{2}\/)?[a-z0-9_-]+\.html)["']/gi)) {
+      const href = am[1];
+      if (href.startsWith('/portal/') && !href.startsWith('/portal/blog/')) continue;
+      const wp = href.startsWith('/portal/blog/') ? href : (/^[a-z]{2}\//.test(href) ? `/portal/blog/${href}` : `/portal/blog/${loc}/${href}`);
+      if (!wp.endsWith('/index.html') && noindexSet.has(wp)) hubNoindexLinks.push(`${loc}:${wp}`);
+    }
+    if (loc === 'en') {
+      for (const dm of html.matchAll(/^\s*\['([a-z0-9_-]+\.html)',/gim)) {
+        const wp = `/portal/blog/en/${dm[1]}`;
+        if (noindexSet.has(wp)) hubNoindexLinks.push(`en(D):${wp}`);
+      }
+    }
+  }
+  for (const am of (fx.rootBlogHub || '').matchAll(/href\s*:\s*['"](\/portal\/blog\/[^'"]+\.html)['"]|href=["'](\/portal\/blog\/[^"'#?]+\.html)["']/gi)) {
+    const wp = am[1] || am[2];
+    if (wp && !wp.endsWith('/index.html') && noindexSet.has(wp)) hubNoindexLinks.push(`root:${wp}`);
+  }
+  for (const cm of (fx.blogCatalogJs || '').matchAll(/"href"\s*:\s*"(\/portal\/blog\/[^"]+\.html)"/g)) {
+    if (!cm[1].endsWith('/index.html') && noindexSet.has(cm[1])) hubNoindexLinks.push(`catalog:${cm[1]}`);
   }
   assert(brokenHubs.length === 0, `Locale blog hub(s) missing valid closed Wellness Lab hero CTA: ${brokenHubs.join(', ')}`);
   assert(rssMissingHubs.length === 0, `Locale blog hub(s) missing application/rss+xml discovery link: ${rssMissingHubs.join(', ')}`);
+  assert(hubNoindexLinks.length === 0, `Blog hub(s) or catalog reference noindex page(s): ${hubNoindexLinks.slice(0, 5).join(', ')}`);
+
+  // 7b. Zero dead 404 sameAs URLs (dev.to/swp1234 or disquiet.io/product/dopabrain)
+  const deadSameAs = [];
+  const checkDeadSameAs = (label, txt) => {
+    if (/dev\.to\/swp1234|disquiet\.io\/product\/dopabrain/i.test(txt || '')) deadSameAs.push(label);
+  };
+  checkDeadSameAs('portal', fx.portalIndex);
+  checkDeadSameAs('root-domain', fx.rootIndex);
+  for (const [slug, html] of Object.entries(fx.coreGeoApps || {})) checkDeadSameAs(slug, html);
+  for (const [slug, html] of Object.entries(fx.activeApps || {})) checkDeadSameAs(slug, html);
+  assert(deadSameAs.length === 0, `Dead 404 sameAs URL remains in: ${[...new Set(deadSameAs)].join(', ')}`);
 
   // 8. Core 25 standalone apps must carry RSS auto-discovery + Organization sameAs GitHub entity anchor
   const coreEntries = Object.entries(fx.coreGeoApps || {});
@@ -395,6 +471,13 @@ function runMutations(base) {
     ['core-apps-rss-sameas-missing', { ...base, coreGeoApps: { ...base.coreGeoApps, 'emotional-age': base.coreGeoApps['emotional-age'].replace(/https:\/\/github\.com\/swp1234/g, 'https://example.com') } }],
     ['portal-tools-hub-rss-missing', { ...base, portalToolsIndex: base.portalToolsIndex.replace(/application\/rss\+xml/g, 'text/plain') }],
     ['active-app-rss-sameas-missing', { ...base, activeApps: { ...base.activeApps, 'pomodoro-timer': base.activeApps['pomodoro-timer'].replace(/application\/rss\+xml/g, 'text/plain') } }],
+    ['stray-template-lang-dir', { ...base, hasStrayLangDir: true }],
+    ['direct-tools-bounce-guard-removed', { ...base, adLoader: base.adLoader.replace('function isDirectToolsBounceRisk', 'function disabledToolsBounce') }],
+    ['spam-serpcraft-removed', { ...base, adLoader: base.adLoader.replace('serpcraft.online', 'example.invalid') }],
+    ['hreflang-to-noindex-regression', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: `${base.blogs[firstCuratedKey]}\n<link rel="alternate" hreflang="en" href="https://dopabrain.com${[...base.noindexBlogSet][0]}">` } }],
+    ['anchor-to-noindex-regression', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: `${base.blogs[firstCuratedKey]}\n<a href="${[...base.noindexBlogSet][0]}">Dead Link</a>` } }],
+    ['hub-to-noindex-regression', { ...base, blogHubs: { ...base.blogHubs, fr: `${base.blogHubs.fr}\n<a href="${[...base.noindexBlogSet][0]}">Dead Hub Card</a>` } }],
+    ['dead-404-sameas-regression', { ...base, coreGeoApps: { ...base.coreGeoApps, 'stress-check': `${base.coreGeoApps['stress-check']}\n"sameAs":["https://dev.to/swp1234"]` } }],
   ];
 
   for (const [name, mutated] of cases) {
