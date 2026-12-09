@@ -545,6 +545,34 @@ function verifySource(fx) {
     assert(!js.includes("['ko', 'zh', 'ja', 'de', 'fr'].indexOf(state.lang)"), `${slug}: Wave 6 locKey() omitted es/pt`);
   }
 
+  const WAVE7_ES_PT_20_SLUGS = [
+    'portfolio-red-day-chart-compulsion-reset', 'ex-partner-1am-texting-orbiting-shield',
+    'retroactive-jealousy-partner-phone-calm', 'social-flex-ragebait-envy-detox',
+    'altcoin-leverage-liquidation-panic-reset', 'late-night-impulse-shopping-cart-cooler',
+    'ghosting-unread-message-spiral-breaker', 'dating-app-burnout-swipe-fatigue-reset',
+    'love-bombing-red-flag-reality-scanner', 'toxic-workplace-boss-text-boundary-shield',
+    'bedtime-revenge-procrastination-phone-drop', 'sunday-night-dread-monday-cortisol-reset',
+    'youtube-shorts-autoplay-binge-eject', 'ai-job-replacement-midnight-panic-reset',
+    'texting-anxiety-typing-dots-spiral-calm', 'people-pleasing-fawn-decoder',
+    'hypervigilance-safety-reset', 'abandonment-anxiety-soother',
+    'year-end-quiet-burnout-decompression', 'future-self-2027-quarterly-compass'
+  ];
+  for (const slug of WAVE7_ES_PT_20_SLUGS) {
+    const js = fx.tools[slug].js;
+    for (const locCode of ['es', 'pt']) {
+      const cnt = (js.match(new RegExp('(?:"' + locCode + '"|\\b' + locCode + ')\\s*:', 'g')) || []).length;
+      assert(cnt >= 5, `${slug}: Wave 7 8-lang interactive UX missing >=5 native ${locCode}: blocks (found ${cnt})`);
+    }
+    assert(!js.includes("['ko', 'zh', 'ja', 'de', 'fr'].indexOf(state.lang)"), `${slug}: Wave 7 locKey() omitted es/pt`);
+  }
+  for (const slug of ['people-pleasing-fawn-decoder', 'hypervigilance-safety-reset', 'abandonment-anxiety-soother']) {
+    const js = fx.tools[slug].js;
+    for (const locCode of ['es', 'pt']) {
+      assert(new RegExp(`"${locCode}":\\s*\\{[^}]*"resultBadge"`).test(js), `${slug}: UI.${locCode} missing localized resultBadge`);
+      assert(new RegExp(`"${locCode}":\\s*\\{[^}]*"stepsTitle"`).test(js), `${slug}: UI.${locCode} missing localized stepsTitle`);
+    }
+  }
+
   return { newTools: NEW_TOOLS.length, existingUpgraded: EXISTING_FLAGSHIPS.length, bridgeCount: fx.bridgeCount };
 }
 
@@ -627,6 +655,7 @@ function runMutations(base) {
     ['burnout-mobile-overflow-guard', () => { const m = clone(); m.burnoutCss = m.burnoutCss.replace(/flex-wrap:\s*wrap/gi, 'flex-wrap: nowrap'); return m; }],
     ['emotion-reg-story-card-removed', () => { const m = clone(); m.emotionRegHtml = m.emotionRegHtml.replace('id="storyCardBtn"', 'id="removed"'); return m; }],
     ['wave6-es-pt-24labs-regression', () => { const m = clone(); m.tools['emotional-trigger-decoder'].js = m.tools['emotional-trigger-decoder'].js.replace("['ko', 'zh', 'ja', 'es', 'pt', 'de', 'fr']", "['ko', 'zh', 'ja', 'de', 'fr']"); return m; }],
+    ['wave7-es-pt-20labs-regression', () => { const m = clone(); m.tools['portfolio-red-day-chart-compulsion-reset'].js = m.tools['portfolio-red-day-chart-compulsion-reset'].js.replace("['ko', 'zh', 'ja', 'es', 'pt', 'de', 'fr']", "['ko', 'zh', 'ja', 'de', 'fr']"); return m; }],
   ];
   for (const [name, build] of cases) {
     let caught = false;

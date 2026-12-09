@@ -375,7 +375,7 @@ async function runtime(url, local) {
     await prep(p, local);
     await p.goto(url, { waitUntil: "domcontentloaded" });
     await p
-      .locator(".thought-check")
+      .locator(".thought-check h2")
       .evaluate((n) => n.scrollIntoView({ block: "center" }));
     await p.waitForTimeout(250);
     let rows = events(

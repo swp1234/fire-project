@@ -23,6 +23,7 @@ const SUSPENDED_SLUGS = [
   'rizz-score', 'delulu-test', 'brainrot-quiz', 'shadow-work',
   'past-life',
 ];
+const AD_SUSPENDED_CTA_SLUGS = ['burnout-test', 'anxiety-type', 'overthinker-test', 'dopamine-type', 'eq-test'];
 
 function assert(cond, msg) {
   if (!cond) throw new Error(msg);
@@ -254,12 +255,14 @@ function verifySource(fx) {
       const m = html.match(/<a\s+class="revenue-sticky-cta"\s+href="\/([a-z0-9-]+)\//i);
       assert(m && m[1], `${rel}: sticky CTA missing internal app target`);
       assert(!SUSPENDED_SLUGS.includes(m[1]), `${rel}: sticky CTA points to suspended app /${m[1]}/`);
+      assert(!AD_SUSPENDED_CTA_SLUGS.includes(m[1]), `${rel}: sticky CTA points to ad-suspended app /${m[1]}/`);
     }
     if (html.includes('data-bm-check="1"')) {
       quickCheckCount++;
       const mc = html.match(/<a\s+class="bm-qc-cta"\s+href="\/([a-z0-9-]+)\//i);
       assert(mc && mc[1], `${rel}: quick-check CTA missing internal app target`);
       assert(!SUSPENDED_SLUGS.includes(mc[1]), `${rel}: quick-check CTA points to suspended app /${mc[1]}/`);
+      assert(!AD_SUSPENDED_CTA_SLUGS.includes(mc[1]), `${rel}: quick-check CTA points to ad-suspended app /${mc[1]}/`);
       assert(html.includes('role="checkbox"'), `${rel}: quick-check missing accessible checkbox role`);
     }
   }
@@ -478,6 +481,7 @@ function runMutations(base) {
     ['anchor-to-noindex-regression', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: `${base.blogs[firstCuratedKey]}\n<a href="${[...base.noindexBlogSet][0]}">Dead Link</a>` } }],
     ['hub-to-noindex-regression', { ...base, blogHubs: { ...base.blogHubs, fr: `${base.blogHubs.fr}\n<a href="${[...base.noindexBlogSet][0]}">Dead Hub Card</a>` } }],
     ['dead-404-sameas-regression', { ...base, coreGeoApps: { ...base.coreGeoApps, 'stress-check': `${base.coreGeoApps['stress-check']}\n"sameAs":["https://dev.to/swp1234"]` } }],
+    ['ad-suspended-blog-cta-leak', { ...base, blogs: { ...base.blogs, [firstQuickKey]: base.blogs[firstQuickKey].replace(/<a class="bm-qc-cta" href="\/[a-z0-9-]+\//i, '<a class="bm-qc-cta" href="/burnout-test/') } }],
   ];
 
   for (const [name, mutated] of cases) {

@@ -48,7 +48,8 @@ function verifySource(bundle) {
   const actionStart = bundle.js.lastIndexOf("\nid:{orient:");
   if (localeStart < 0 || localeEnd < 0 || actionStart < 0) fail('Indonesian locale or action library is missing');
   const locale = bundle.js.slice(localeStart, localeEnd);
-  const actions = bundle.js.slice(actionStart);
+  const actionEndMatch = bundle.js.slice(actionStart + 1).match(/\n(?:[a-z]{2}:\{|\};)/);
+  const actions = actionEndMatch ? bundle.js.slice(actionStart, actionStart + 1 + actionEndMatch.index) : bundle.js.slice(actionStart);
   for (const key of ['safetyBody','emotion_angry','context_relationship','goal_communicate','privacy','methodTitle','stepLater','highNote']) if (!locale.includes(`${key}:`)) fail(`Indonesian locale key missing: ${key}`);
   for (const key of ['orient','emotion','goal','later','phrase']) if (!actions.includes(`${key}:{`)) fail(`Indonesian action group missing: ${key}`);
   if (/emotion_action_ad_impression|content_ad_impression|result_ad_impression/.test(`${bundle.tool}\n${bundle.js}`)) fail('tool contains synthetic paid-impression telemetry');
