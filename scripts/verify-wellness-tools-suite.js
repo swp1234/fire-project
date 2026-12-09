@@ -573,6 +573,27 @@ function verifySource(fx) {
     }
   }
 
+  const WAVE8_ES_PT_20_SLUGS = [
+    'payday-lifestyle-creep-money-envy-check', 'comment-section-argument-rage-exit',
+    'meme-coin-rugpull-sunk-cost-exit', 'stock-earnings-gamble-fomo-pause',
+    'crypto-whale-alert-doomcheck-stopper', 'breadcrumbing-mixed-signals-truth-check',
+    'stalking-ex-social-media-detox-lock', 'jealousy-partner-phone-check-pause',
+    'reels-tiktok-comparison-body-money-reset', 'late-night-food-delivery-dopamine-pause',
+    'gacha-lootbox-one-more-pull-stopper', 'burnout-rage-quit-email-cooldown',
+    'crypto-airdrop-scam-fomo-pause', 'credit-card-bnpl-installment-trap-check',
+    'housing-rent-salary-comparison-spiral', 'toxic-ex-hoovering-comeback-reality-check',
+    'one-sided-friendship-energy-drain-audit', 'news-doom-war-economy-cortisol-detox',
+    'perfectionist-all-or-nothing-diet-habit-reset', 'new-year-2027-anti-resolution-builder'
+  ];
+  for (const slug of WAVE8_ES_PT_20_SLUGS) {
+    const js = fx.tools[slug].js;
+    for (const locCode of ['es', 'pt']) {
+      const cnt = (js.match(new RegExp('(?:"' + locCode + '"|\\b' + locCode + ')\\s*:', 'g')) || []).length;
+      assert(cnt >= 5, `${slug}: Wave 8 8-lang interactive UX missing >=5 native ${locCode}: blocks (found ${cnt})`);
+    }
+    assert(!js.includes("['ko', 'zh', 'ja', 'de', 'fr'].indexOf(state.lang)"), `${slug}: Wave 8 locKey() omitted es/pt`);
+  }
+
   return { newTools: NEW_TOOLS.length, existingUpgraded: EXISTING_FLAGSHIPS.length, bridgeCount: fx.bridgeCount };
 }
 
@@ -656,6 +677,7 @@ function runMutations(base) {
     ['emotion-reg-story-card-removed', () => { const m = clone(); m.emotionRegHtml = m.emotionRegHtml.replace('id="storyCardBtn"', 'id="removed"'); return m; }],
     ['wave6-es-pt-24labs-regression', () => { const m = clone(); m.tools['emotional-trigger-decoder'].js = m.tools['emotional-trigger-decoder'].js.replace("['ko', 'zh', 'ja', 'es', 'pt', 'de', 'fr']", "['ko', 'zh', 'ja', 'de', 'fr']"); return m; }],
     ['wave7-es-pt-20labs-regression', () => { const m = clone(); m.tools['portfolio-red-day-chart-compulsion-reset'].js = m.tools['portfolio-red-day-chart-compulsion-reset'].js.replace("['ko', 'zh', 'ja', 'es', 'pt', 'de', 'fr']", "['ko', 'zh', 'ja', 'de', 'fr']"); return m; }],
+    ['wave8-es-pt-20labs-regression', () => { const m = clone(); m.tools['payday-lifestyle-creep-money-envy-check'].js = m.tools['payday-lifestyle-creep-money-envy-check'].js.replace("['ko', 'zh', 'ja', 'es', 'pt', 'de', 'fr']", "['ko', 'zh', 'ja', 'de', 'fr']"); return m; }],
   ];
   for (const [name, build] of cases) {
     let caught = false;
