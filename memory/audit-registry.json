@@ -78,7 +78,7 @@
       "trustCompliant": true
     },
     "portal": {
-      "headCommit": "fb410c6c5e3fcdded5d6ed6c1f24c2ade3cae777",
+      "headCommit": "65d95a2ecb0a7fc5a18a8d11ac170fa1c23f8121",
       "branch": "main",
       "auditedAt": "2026-12-10",
       "overflowPx": 0,

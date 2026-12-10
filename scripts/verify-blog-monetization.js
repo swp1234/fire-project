@@ -134,6 +134,7 @@ function loadFixture() {
     adLoader: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'ad-loader.js'), 'utf8'),
     crossPromoJs: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'cross-promo.js'), 'utf8'),
     appDataJs: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'app-data.js'), 'utf8'),
+    personalizeJs: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'personalize.js'), 'utf8'),
     rootSw: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'sw.js'), 'utf8'),
     portalSw: fs.readFileSync(path.join(PORTAL_DIR, 'sw.js'), 'utf8'),
     portalIndex: fs.readFileSync(path.join(PORTAL_DIR, 'index.html'), 'utf8'),
@@ -482,6 +483,14 @@ function verifySource(fx) {
     }
   }
 
+  // 12. personalize.js boostIds must never promote suspended or ad-suspended slugs
+  const blockedBoostSet = new Set([...SUSPENDED_SLUGS, ...AD_SUSPENDED_CTA_SLUGS]);
+  for (const pm of String(fx.personalizeJs || '').matchAll(/boostIds\.push\(([^)]+)\)/g)) {
+    for (const sm of pm[1].matchAll(/['"]([a-z0-9-]+)['"]/g)) {
+      assert(!blockedBoostSet.has(sm[1]), `portal/js/personalize.js boostIds promotes suspended/ad-suspended slug: ${sm[1]}`);
+    }
+  }
+
   return {
     blogsChecked: Object.keys(fx.blogs).length,
     curatedCount,
@@ -562,6 +571,7 @@ function runMutations(base) {
     ['cross-promo-ad-suspended-leak', { ...base, crossPromoJs: base.crossPromoJs.replace("'burnout-test'", "'removed-burnout'") }],
     ['curated-blog-body-suspended-leak', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: `${base.blogs[firstCuratedKey]}\n<a href="/emotional-age/?lang=en">EQ Test</a>` } }],
     ['app-data-suspended-popular-leak', { ...base, appDataJs: base.appDataJs.replace(/(id:\s*'dream-fortune'[\s\S]{0,600}?isPopular:\s*)false/, '$1true') }],
+    ['personalize-suspended-boost-leak', { ...base, personalizeJs: base.personalizeJs.replace("'fortune-cookie'", "'daily-tarot'") }],
   ];
 
   for (const [name, mutated] of cases) {
