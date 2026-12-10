@@ -73,7 +73,7 @@ function verify(fixture) {
   assert(/if \(opened\) this\.trackEvent\('share'/.test(app), 'Brain Type external share is not success-gated');
 
   assert(guide.includes('data-fr-brain-type-contract="2026-08-30"'), 'French Brain Type guide marker missing');
-  assert(count(guide, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi) === 1, 'French Brain Type guide Auto Ads loader drifted');
+  assert(count(guide, /\/portal\/js\/ad-loader\.js/gi) === 1, 'French Brain Type guide Auto Ads loader drifted');
   assert(!/FAQPage|AggregateRating|content_ad_impression/.test(guide), 'French Brain Type guide retains unsupported schema or ad telemetry');
   assert(/pas un scan cérébral/i.test(guide) && /ne mesure ni l’intelligence ni un hémisphère dominant/i.test(guide) && /10 réponses binaires/.test(guide), 'French Brain Type guide boundary or formula missing');
   assert(guide.includes('/brain-type/?lang=fr&amp;start=1&amp;surface=fr_brain_type_primary'), 'French Brain Type primary route broken');

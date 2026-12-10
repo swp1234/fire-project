@@ -60,7 +60,7 @@ function verifySource(fixture) {
   const { appHtml, appJs, i18nJs, sw, locales, guide, sitemap, koIndex } = fixture;
   assert(appHtml.includes('data-future-self-contract="2026-08-30"'), 'App release contract marker is missing');
   assert(/<meta name="dateModified" content="2026-(?:08-30|10-24|10-31|11-07|11-12|11-13|11-15)">/.test(appHtml), 'App dateModified is stale');
-  assert(count(appHtml, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi) === 1, 'App must have exactly one Auto Ads loader');
+  assert(count(appHtml, /\/portal\/js\/ad-loader\.js/gi) === 1, 'App must have exactly one Auto Ads loader');
   assert(!/AggregateRating|FAQPage|2,340|2340|social-proof-badge|HealthApplication/.test(appHtml), 'App retains fabricated proof or unsupported schema');
   assert(appHtml.includes('data-i18n="app.method"') && appHtml.includes('data-i18n="result.boundary"'), 'Visible app method or result boundary is missing');
 
@@ -101,7 +101,7 @@ function verifySource(fixture) {
 
   assert(guide.includes('data-future-self-guide-contract="2026-08-30"'), 'Guide release contract marker is missing');
   assert(guide.includes('<meta name="dateModified" content="2026-11-30">'), 'Guide dateModified is stale');
-  assert(count(guide, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi) === 1, 'Guide must have exactly one Auto Ads loader');
+  assert(count(guide, /\/portal\/js\/ad-loader\.js/gi) === 1, 'Guide must have exactly one Auto Ads loader');
   assert(!/FAQPage|AggregateRating|content_ad_impression/.test(guide), 'Guide retains unsupported schema or synthetic ad telemetry');
   assert(!/AI가\s+[^.]{0,30}미래를\s+예측|AI 미래 예측 테스트|심리학 기반/.test(visibleText(guide)), 'Guide retains an unsupported AI or psychology claim');
   assert(guide.includes('href="/future-self/?lang=ko&start=1&source=future_self_guide_primary"'), 'Primary guide CTA does not auto-start the Korean app');

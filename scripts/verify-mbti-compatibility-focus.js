@@ -64,7 +64,7 @@ function verifySource(fixture) {
   assert(article.includes(`<meta name="description" content="${DESCRIPTION}">`), 'Canonical description contract drifted');
   assert(article.includes('<meta name="dateModified" content="2026-11-30">'), 'dateModified metadata is stale');
   assert(article.includes(`<link rel="canonical" href="${CANONICAL}">`), 'Canonical URL contract drifted');
-  assert(count(article, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi) === 1, 'Canonical page must have exactly one Auto Ads loader');
+  assert(count(article, /\/portal\/js\/ad-loader\.js/gi) === 1, 'Canonical page must have exactly one Auto Ads loader');
   assert(article.includes('https://www.myersbriggs.org/type-in-my-life/personality-type-and-relationships/home.htm'), 'Official Myers-Briggs relationship source is missing');
 
   assert(!/FAQPage|AggregateRating/.test(article), 'Unsupported FAQ or rating schema is present');

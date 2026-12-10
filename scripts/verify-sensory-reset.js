@@ -102,7 +102,7 @@ async function run() {
                 firstStep: document.querySelector('.reset-step .step-copy')?.textContent,
                 testHref: document.querySelector('#test-link-bottom')?.getAttribute('href'),
                 guideHref: document.querySelector('#guide-link')?.getAttribute('href'),
-                autoLoaderCount: document.querySelectorAll('script[src*="pagead/js/adsbygoogle.js"]').length,
+                autoLoaderCount: document.querySelectorAll('script[src*="/portal/js/ad-loader.js"]').length,
                 manualAdCount: document.querySelectorAll('ins.adsbygoogle,[data-ad-surface],[data-ad-slot]').length,
                 manualAdPush: [...document.querySelectorAll('script:not([src])')]
                     .some(script => /adsbygoogle[\s\S]*\.push\s*\(/.test(script.textContent)),

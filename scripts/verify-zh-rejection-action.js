@@ -33,7 +33,7 @@ function verifySource(bundle) {
   if (/target_url|link_url|content_ad_|scroll_(?:depth|engagement)|timer_engagement|cross-promo/.test(bundle.guide)) fail("guide retains unsafe legacy telemetry or generic promotion");
   if (count(bundle.guide, /\/portal\/js\/ad-loader\.js/g) !== 1 || /data-ad-slot|<ins[^>]+adsbygoogle|adsbygoogle\s*\.\s*push/.test(bundle.guide)) fail("guide is not managed Auto Ads only");
 
-  if (count(bundle.tool, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-3600813755953882/g) !== 1) fail("tool Auto Ads loader count drifted");
+  if (count(bundle.tool, /\/portal\/js\/ad-loader\.js/g) !== 1) fail("tool Auto Ads loader count drifted");
   if (/data-ad-slot|<ins[^>]+adsbygoogle|data-ad-surface|adsbygoogle\s*=|adsbygoogle\s*\.\s*push/.test(`${bundle.tool}\n${bundle.js}`)) fail("tool contains a manual ad surface or push");
   if (/emotion_action_ad_impression|content_ad_impression|result_ad_impression/.test(`${bundle.tool}\n${bundle.js}`)) fail("tool contains synthetic paid-impression telemetry");
   for (const source of ["direct","portal_tools_catalog","blog_emotion_action_bridge","zh_rsd_guide_primary"]) if (!bundle.js.includes(`'${source}'`)) fail(`tool source allowlist missing: ${source}`);

@@ -52,7 +52,7 @@ function verifySource(fixture, checkProjects = true) {
   assert(page.includes('<meta name="dateModified" content="2026-11-30">'), 'Browser-games dateModified is stale');
   assert(page.includes(`<link rel="canonical" href="${LIVE_URL}">`), 'Browser-games canonical drifted');
   assert(count(page, /rel="alternate"\s+hreflang=/g) === 2, 'Browser-games hreflang must be zh plus x-default');
-  assert(count(page, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi) === 1, 'Browser-games page must have exactly one Auto Ads loader');
+  assert(count(page, /\/portal\/js\/ad-loader\.js/gi) === 1, 'Browser-games page must have exactly one Auto Ads loader');
   assert(!/FAQPage|AggregateRating|content_ad_impression/.test(page), 'Browser-games page retains unsupported schema or synthetic ad telemetry');
   assert(!/最好玩的|TOP\s*10|全球玩家|五星|无广告干扰|每月更新/i.test(text), 'Browser-games page retains an unsupported popularity or ad claim');
   assert(/不是人气排行榜/.test(text) && /时长只是选游戏的参考/.test(text), 'Browser-games ranking or duration boundary is missing');

@@ -62,7 +62,7 @@ async function run() {
                 title: document.querySelector('h1')?.textContent,
                 button: document.querySelector('#build')?.textContent,
                 domains: document.querySelectorAll('#domains .domain').length,
-                autoLoaderCount: document.querySelectorAll('script[src*="pagead/js/adsbygoogle.js"]').length,
+                autoLoaderCount: document.querySelectorAll('script[src*="/portal/js/ad-loader.js"]').length,
                 manualAdCount: document.querySelectorAll('ins.adsbygoogle,[data-ad-surface],[data-ad-slot]').length,
                 manualAdPush: [...document.querySelectorAll('script:not([src])')]
                     .some(script => /adsbygoogle[\s\S]*\.push\s*\(/.test(script.textContent)),

@@ -55,7 +55,7 @@ function verifySource(source) {
   for (const phrase of ['ECR-R', '36 items', 'not the ECR-R', 'not a diagnosis', 'Answers stay in this browser']) {
     if (!source.index.includes(phrase)) fail('visible app boundary missing: ' + phrase);
   }
-  if (count(source.index, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-3600813755953882/g) !== 1) fail('app must contain exactly one Auto Ads loader');
+  if (count(source.index, /\/portal\/js\/ad-loader\.js/g) !== 1) fail('app must contain exactly one Auto Ads loader');
   if (/<ins\b[^>]*adsbygoogle|data-ad-slot|adsbygoogle\s*(?:=|\.push)/i.test(source.index + '\n' + source.js)) fail('app manual ad surface remains');
   if (/result_type|secondary_type|option_key|scenario_number|share_url|attachment_style=|utm_content|trackEvent\([^\n]+scores?\b/i.test(source.js)) fail('private result, answer, score, or share data can leak');
   const shareBody = source.js.match(/function neutralShareUrl\(\)\s*\{([\s\S]*?)\n    \}/);

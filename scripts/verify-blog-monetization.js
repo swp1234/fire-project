@@ -172,10 +172,12 @@ function verifySource(fx) {
   // 2. Managed ad-loader.js RPM shield & Service Worker fetch guards
   assert(fx.adLoader.includes("CLIENT_ID = 'ca-pub-3600813755953882'"), 'ad-loader.js client ID drifted');
   assert(/function\s+isLocalOrPreviewHost\b/.test(fx.adLoader), 'ad-loader.js missing localhost guard');
+  assert(/function\s+isAutomatedBrowser\b/.test(fx.adLoader) && /automated_browser_guard/.test(fx.adLoader), 'ad-loader.js missing automated browser guard');
   assert(/function\s+isSpamReferrer\b/.test(fx.adLoader) && /aocr\.org/.test(fx.adLoader) && /serpcraft\.online/.test(fx.adLoader) && /scriblihelp\.com/.test(fx.adLoader), 'ad-loader.js missing spam referrer guard');
   assert(/function\s+isScanRisk\b/.test(fx.adLoader), 'ad-loader.js missing SG scan risk guard');
   assert(/function\s+isDirectBlogBounceRisk\b/.test(fx.adLoader) && /DIRECT_BLOG_DELAY_MS/.test(fx.adLoader), 'ad-loader.js missing direct-blog bounce guard');
   assert(/function\s+isDirectToolsBounceRisk\b/.test(fx.adLoader) && /DIRECT_TOOLS_DELAY_MS/.test(fx.adLoader), 'ad-loader.js missing direct-tools bounce guard');
+  assert(/function\s+isDirectAppBounceRisk\b/.test(fx.adLoader) && /DIRECT_DESKTOP_DELAY_MS/.test(fx.adLoader), 'ad-loader.js missing universal direct bounce guard');
   assert(!fx.hasStrayLangDir, 'Stray projects/portal/blog/{lang} directory exists');
   assert(/method\s*!==\s*['"]GET['"]/.test(fx.rootSw) && /origin\s*!==\s*self\.location\.origin/.test(fx.rootSw) && /\.ok\b/.test(fx.rootSw), 'root-domain/sw.js missing GET, same-origin, or response.ok cache guard');
   assert(/method\s*!==\s*['"]GET['"]/.test(fx.portalSw) && /origin\s*===\s*self\.location\.origin/.test(fx.portalSw) && /\.ok\b/.test(fx.portalSw), 'portal/sw.js missing GET, same-origin, or response.ok cache guard');
@@ -194,8 +196,12 @@ function verifySource(fx) {
   let missingXDefault = [];
   let hreflangToNoindex = [];
   let anchorToNoindex = [];
+  let rawAdsenseBlogs = [];
   const noindexSet = fx.noindexBlogSet || new Set();
   for (const [rel, html] of Object.entries(fx.blogs)) {
+    if (/<script\b[^>]*\bsrc\s*=\s*["'][^"']*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i.test(html)) {
+      rawAdsenseBlogs.push(rel);
+    }
     if (!/hreflang=["']x-default["']/i.test(html)) {
       missingXDefault.push(rel);
     }
@@ -267,6 +273,7 @@ function verifySource(fx) {
     }
   }
   assert(missingBlogGtag.length === 0, `Sitemap blog pages missing gtag() init: ${missingBlogGtag.slice(0, 5).join(', ')}`);
+  assert(rawAdsenseBlogs.length === 0, `Sitemap blog pages must use managed ad-loader.js instead of raw adsbygoogle.js: ${rawAdsenseBlogs.slice(0, 5).join(', ')}`);
   assert(missingMaxImg.length === 0, `Sitemap blog pages missing max-image-preview:large: ${missingMaxImg.slice(0, 5).join(', ')}`);
   assert(curatedSvgMeta.length === 0, `Monetized blog pages using SVG og/twitter/JSON-LD image: ${curatedSvgMeta.slice(0, 5).join(', ')}`);
   assert(brokenOgImg.length === 0, `Sitemap blog pages with broken 404 og:image: ${brokenOgImg.slice(0, 5).join(', ')}`);
@@ -303,7 +310,11 @@ function verifySource(fx) {
   const untaggedAppAmazon = [];
   const svgOgApps = [];
   const missingAppGeo = [];
+  const rawAdsenseApps = [];
   for (const [app, html] of Object.entries(fx.activeApps)) {
+    if (/<script\b[^>]*\bsrc\s*=\s*["'][^"']*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i.test(html) || !html.includes('/portal/js/ad-loader.js')) {
+      rawAdsenseApps.push(app);
+    }
     if (!/function\s+gtag\s*\(/i.test(html) || !/G-J8GSWM40TV/.test(html)) {
       missingAppGtag.push(app);
     }
@@ -328,6 +339,7 @@ function verifySource(fx) {
   assert(missingAppSponsored.length === 0, `Active monetized apps with Amazon links missing rel=sponsored: ${missingAppSponsored.join(', ')}`);
   assert(svgOgApps.length === 0, `Active monetized apps using SVG og:image/twitter:image: ${svgOgApps.join(', ')}`);
   assert(missingAppGeo.length === 0, `Active monetized apps missing RSS auto-discovery or Organization.sameAs: ${missingAppGeo.join(', ')}`);
+  assert(rawAdsenseApps.length === 0, `Active monetized apps must use /portal/js/ad-loader.js instead of raw adsbygoogle.js: ${rawAdsenseApps.join(', ')}`);
 
   const unsafeActiveSw = [];
   for (const [app, sw] of Object.entries(fx.activeSws || {})) {
@@ -482,6 +494,8 @@ function runMutations(base) {
     ['hub-to-noindex-regression', { ...base, blogHubs: { ...base.blogHubs, fr: `${base.blogHubs.fr}\n<a href="${[...base.noindexBlogSet][0]}">Dead Hub Card</a>` } }],
     ['dead-404-sameas-regression', { ...base, coreGeoApps: { ...base.coreGeoApps, 'stress-check': `${base.coreGeoApps['stress-check']}\n"sameAs":["https://dev.to/swp1234"]` } }],
     ['ad-suspended-blog-cta-leak', { ...base, blogs: { ...base.blogs, [firstQuickKey]: base.blogs[firstQuickKey].replace(/<a class="bm-qc-cta" href="\/[a-z0-9-]+\//i, '<a class="bm-qc-cta" href="/burnout-test/') } }],
+    ['raw-adsense-app-leak', { ...base, activeApps: { ...base.activeApps, 'stress-check': base.activeApps['stress-check'].replace('/portal/js/ad-loader.js', 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3600813755953882') } }],
+    ['ad-loader-bot-guard-removed', { ...base, adLoader: base.adLoader.replace('function isAutomatedBrowser', 'function disabledAutomatedBrowser') }],
   ];
 
   for (const [name, mutated] of cases) {

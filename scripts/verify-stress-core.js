@@ -11,11 +11,11 @@ function count(source,regex){return(source.match(regex)||[]).length}
 function fixture(){return{html:read('index.html'),app:read('js/app.js'),data:read('js/data.js'),i18n:read('js/i18n.js'),sw:read('sw.js'),manifest:read('manifest.json'),locales:LANGS.map(lang=>read('js/locales/'+lang+'.json'))}}
 function source(v){
   ok(v.html.includes('data-stress-check-contract="2026-09-03"'),'release contract missing');
-  const sanitizerIndex=v.html.indexOf('const surfaces = new Set'),externalIndex=v.html.indexOf('<script async src="https://pagead2.googlesyndication.com');
+  const sanitizerIndex=v.html.indexOf('const surfaces = new Set'),externalIndex=v.html.indexOf('<script src="/portal/js/ad-loader.js"');
   ok(sanitizerIndex>=0&&externalIndex>=0&&sanitizerIndex<externalIndex,'query sanitizer must run before external scripts');
   for(const surface of['zh_cognitive_distortion_primary','fr_cognitive_distortion_primary','es_cognitive_distortion_primary'])ok(v.html.includes(surface),'linked source missing: '+surface);
   for(const linkedSource of['doomscroll_guide_primary','doomscroll_guide_quick','doomscroll_guide_footer'])ok(v.html.includes(linkedSource),'linked source missing: '+linkedSource);
-  ok(count(v.html,/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/g)===1&&!/data-ad-slot|<ins[^>]+adsbygoogle|adsbygoogle\.push/.test(v.html+'\n'+v.app),'Auto Ads contract drifted');
+  ok(count(v.html,/\/portal\/js\/ad-loader\.js/g)===1&&!/data-ad-slot|<ins[^>]+adsbygoogle|adsbygoogle\.push/.test(v.html+'\n'+v.app),'Auto Ads contract drifted');
   ok(count(v.data,/id:\s*\d+/g)===15,'exactly 15 questions required');
   ok(count(v.html,/class="related-card"/g)===6,'result must keep exactly six related choices');
   const actionIndex=v.html.indexOf('id="result-primary-action"'),detailIndex=v.html.indexOf('id="radar-list"');

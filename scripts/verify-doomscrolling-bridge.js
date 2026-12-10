@@ -53,7 +53,7 @@ function verifySource(fixture) {
   assert(guide.includes('<meta name="dateModified" content="2026-09-26">') || guide.includes('<meta name="dateModified" content="2026-10-29">'), 'Doomscrolling dateModified is stale');
   assert(guide.includes('<link rel="canonical" href="https://dopabrain.com/portal/blog/en/doom-scrolling-mental-health-effects.html">'), 'Doomscrolling canonical drifted');
   assert(count(guide, /rel="alternate"\s+hreflang=/g) >= 2, 'Doomscrolling hreflang must include alternates');
-  assert(count(guide, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi) === 1, 'Doomscrolling guide must have exactly one Auto Ads loader');
+  assert(count(guide, /\/portal\/js\/ad-loader\.js/gi) === 1, 'Doomscrolling guide must have exactly one Auto Ads loader');
   assert(!/FAQPage|AggregateRating|content_ad_impression/.test(guide), 'Doomscrolling guide retains unsupported schema or synthetic ad telemetry');
   assert(!/hijack(?:s|ing|ed)? (?:your )?(?:brain|dopamine)|neurochemical trap|cortisol levels? for|reward baseline|more than 2 hours|evidence-based strategies/i.test(text), 'Doomscrolling guide retains an unsupported health claim');
   assert(/associations, not proof/.test(text) && /not a diagnosis or treatment/.test(text), 'Doomscrolling health boundary is missing');

@@ -53,7 +53,7 @@ function verifySource(source) {
   for (const phrase of ['ECR-R', '36 items', 'not the ECR-R', 'not a diagnosis', 'Answers stay in this browser']) {
     if (!source.index.includes(phrase)) fail('visible app evidence boundary missing: ' + phrase);
   }
-  if (count(source.index, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-3600813755953882/g) !== 1) {
+  if (count(source.index, /\/portal\/js\/ad-loader\.js/g) !== 1) {
     fail('app must contain exactly one Auto Ads loader');
   }
   if (/<ins\b[^>]*adsbygoogle|data-ad-slot|adsbygoogle\s*(?:=|\.push)/i.test(source.index + '\n' + source.js)) {

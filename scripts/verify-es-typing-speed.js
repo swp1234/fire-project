@@ -60,7 +60,7 @@ function verifySource(data) {
   assert(guide.includes('<meta name="dateModified" content="2026-11-30">'), 'Spanish typing guide dateModified is stale');
   assert(guide.includes(`<link rel="canonical" href="${LIVE_GUIDE}">`), 'Spanish typing guide canonical drifted');
   assert(count(guide, /rel="alternate"\s+hreflang=/g) >= 2, 'Spanish typing guide hreflang must include alternates');
-  assert(count(guide, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi) === 1, 'Spanish typing guide must have exactly one Auto Ads loader');
+  assert(count(guide, /\/portal\/js\/ad-loader\.js/gi) === 1, 'Spanish typing guide must have exactly one Auto Ads loader');
   assert(!/FAQPage|AggregateRating|content_ad_impression|adsbygoogle\.push|data-ad-slot=/i.test(guide), 'Spanish typing guide retains unsupported schema or ad telemetry');
   assert(/No usamos una base de datos poblacional/i.test(text) && /no mostramos percentiles/i.test(text) && /no ofrece evaluación médica/i.test(text), 'Spanish typing guide result and health boundary is missing');
   assert(/WPM mostrado = \(caracteres ÷ 5 ÷ minutos\) × precisión por palabra/.test(text), 'Spanish typing formula is missing');
@@ -80,7 +80,7 @@ function verifySource(data) {
   assert(appHtml.includes('<meta name="dateModified" content="2026-08-30">'), 'Typing Speed app dateModified is stale');
   const isSuspended = /data-ad-serving="suspended-invalid-traffic-/i.test(appHtml);
   if (isSuspended) {
-    assert(count(appHtml, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi) === 0, 'Suspended Typing Speed app must have zero Auto Ads loaders');
+    assert(count(appHtml, /(?:pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js|\/portal\/js\/ad-loader\.js)/gi) === 0, 'Suspended Typing Speed app must have zero Auto Ads loaders');
   } else {
     assert(count(appHtml, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi) === 1, 'Typing Speed app must have exactly one Auto Ads loader');
   }

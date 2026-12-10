@@ -80,7 +80,7 @@ async function run() {
                 outputLines: document.querySelectorAll('.script-line').length,
                 outputLength: document.querySelector('#script-output')?.textContent.length,
                 planHref: document.querySelector('#plan-link')?.getAttribute('href'),
-                adCount: document.querySelectorAll('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]').length,
+                adCount: document.querySelectorAll('script[src*="/portal/js/ad-loader.js"]').length,
                 overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
             }), locale));
         }

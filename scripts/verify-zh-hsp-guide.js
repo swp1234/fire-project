@@ -66,7 +66,7 @@ function source(value) {
   ok(
     (
       value.guide.match(
-        /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/g,
+        /\/portal\/js\/ad-loader\.js/g,
       ) || []
     ).length === 1,
     "Chinese HSP guide Auto Ads drifted",

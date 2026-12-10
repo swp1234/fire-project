@@ -108,7 +108,7 @@ function verifySource(bundle) {
       fail(`IQ stage event missing: ${name}`);
   const autoAds =
     bundle.html.match(
-      /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-3600813755953882/g,
+      /\/portal\/js\/ad-loader\.js/g,
     ) || [];
   if (
     autoAds.length !== 1 ||

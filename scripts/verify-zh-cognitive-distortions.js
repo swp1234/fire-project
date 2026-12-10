@@ -67,7 +67,7 @@ function source(v) {
   ok(
     (
       v.guide.match(
-        /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/g,
+        /\/portal\/js\/ad-loader\.js/g,
       ) || []
     ).length === 1,
     "Chinese thought-check Auto Ads drifted",
@@ -127,7 +127,7 @@ function source(v) {
   ok(
     (
       v.html.match(
-        /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/g,
+        /\/portal\/js\/ad-loader\.js/g,
       ) || []
     ).length === 1,
     "Stress Check Auto Ads drifted",

@@ -338,7 +338,7 @@ function verifyArticle(html) {
 }
 
 function verifyTool(bundle) {
-  verifyAds(bundle.toolHtml, 'K-pop roster tool', 'direct');
+  verifyAds(bundle.toolHtml, 'K-pop roster tool', 'managed');
   verifyForbiddenAdCode(bundle.toolHtml, 'K-pop roster tool HTML');
   verifyForbiddenAdCode(bundle.toolJs, 'K-pop roster tool JS');
   assert(meta(bundle.toolHtml, 'dateModified') === LASTMOD, `K-pop roster dateModified meta must be ${LASTMOD}`);
@@ -430,7 +430,7 @@ function verifyPositionPackage(bundle) {
 
 function verifyPositionTarget(bundle) {
   verifyPositionPackage(bundle);
-  verifyAds(bundle.positionHtml, 'K-pop position test', 'direct');
+  verifyAds(bundle.positionHtml, 'K-pop position test', 'managed');
   const positionSources = {
     HTML: bundle.positionHtml,
     'app.js': bundle.positionJs,
@@ -454,7 +454,7 @@ function verifyPositionTarget(bundle) {
 
   const htmlTag = tags(bundle.positionHtml, 'html');
   assert(htmlTag.length === 1 && attr(htmlTag[0], 'lang') === 'en', 'K-pop position default document language must be en');
-  const alternates = tags(bundle.positionHtml, 'link').filter((tag) => (attr(tag, 'rel') || '').toLowerCase().split(/\s+/).includes('alternate'));
+  const alternates = tags(bundle.positionHtml, 'link').filter((tag) => (attr(tag, 'rel') || '').toLowerCase().split(/\s+/).includes('alternate') && attr(tag, 'hreflang'));
   const languages = alternates.map((tag) => attr(tag, 'hreflang'));
   assert(alternates.length === POSITION_HREFLANGS.length, `K-pop position hreflang count mismatch: ${alternates.length}`);
   assert(JSON.stringify([...languages].sort()) === JSON.stringify([...POSITION_HREFLANGS].sort()), `K-pop position hreflang set mismatch: ${languages.join(', ')}`);
@@ -611,7 +611,7 @@ function catalogContract(html) {
 }
 
 function verifyCatalog(html) {
-  verifyAds(html, 'Portal tools catalog', 'direct');
+  verifyAds(html, 'Portal tools catalog', 'managed');
   verifyForbiddenAdCode(html, 'Portal tools catalog');
   const contract = catalogContract(html);
   assert(contract.cardEntries.filter((entry) => entry.url === TOOL_CANONICAL).length === 1, 'K-pop roster catalog card count mismatch');
@@ -1141,7 +1141,7 @@ async function verifyPositionJourney(browser, origin, viewport, locale) {
       question: document.querySelector('#q-text')?.textContent,
       progress: document.querySelector('#progress-text')?.textContent,
       options: document.querySelectorAll('.option-btn').length,
-      loaders: document.querySelectorAll('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]').length,
+      loaders: document.querySelectorAll('script[src*="/portal/js/ad-loader.js"]').length,
       fakeAds: document.querySelectorAll('ins.adsbygoogle,[data-ad-slot],[data-ad-surface],.ad-overlay,.result-ad-container').length,
       skipTarget: document.querySelector('.skip-link')?.getAttribute('href'),
       main: document.querySelectorAll('main#main-content').length,
@@ -1528,7 +1528,7 @@ function buildMutations(baseline) {
   };
   return [
     mutate('article-manual-slot', 'manual adsbygoogle element', 'articleHtml', (html) => replaceRequired(html, /<\/article>/i, '<ins class="adsbygoogle" data-ad-slot="auto"></ins></article>', 'article-manual-slot')),
-    mutate('tool-loader-removed', 'Auto Ads loader count', 'toolHtml', (html) => replaceRequired(html, /<script\b[^>]*pagead2\.googlesyndication\.com[^>]*><\/script>/i, '', 'tool-loader-removed')),
+    mutate('tool-loader-removed', 'Auto Ads loader count', 'toolHtml', (html) => replaceRequired(html, /<script\b[^>]*\/portal\/js\/ad-loader\.js[^>]*><\/script>/i, '', 'tool-loader-removed')),
     mutate('tool-manual-push', 'manual adsbygoogle.push', 'toolJs', (source) => `${source}\n(window.adsbygoogle=window.adsbygoogle||[]).push({});`),
     mutate('tool-fake-ad-event', 'fake ad impression event', 'toolJs', (source) => `${source}\ngtag('event','kpop_roster_ad_impression');`),
     mutate('faq-schema-drift', 'FAQ schema-visible parity mismatch', 'articleHtml', mutateFaq),

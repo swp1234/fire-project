@@ -41,7 +41,7 @@ function verifySource(data) {
   assert(guide.includes('data-zh-habit-contract="2026-08-30"'),'Chinese habit guide release marker is missing');
   assert(guide.includes('<meta name="dateModified" content="2026-08-30">'),'Chinese habit guide dateModified is stale');
   assert(guide.includes(`<link rel="canonical" href="${LIVE_GUIDE}">`),'Chinese habit guide canonical drifted');
-  assert(count(guide,/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi)===1,'Chinese habit guide must have exactly one Auto Ads loader');
+  assert(count(guide,/\/portal\/js\/ad-loader\.js/gi)===1,'Chinese habit guide must have exactly one Auto Ads loader');
   assert(!/FAQPage|AggregateRating|content_ad_impression|adsbygoogle\.push|data-ad-slot=/i.test(guide),'Chinese habit guide retains unsupported schema or ad telemetry');
   assert(/不是新的倒计时规则/.test(guideText)&&/18至254天/.test(guideText)&&/不诊断健康问题/.test(guideText),'Chinese habit guide research or health boundary is missing');
   for(const source of SOURCES) assert(guide.includes(source),`Chinese habit guide source is missing: ${source}`);
@@ -58,7 +58,7 @@ function verifySource(data) {
   assert(html.includes('<meta name="dateModified" content="2026-08-30">'),'Habit Tracker dateModified is stale');
   const isSuspended = /data-ad-serving="suspended-invalid-traffic-/i.test(html);
   if (isSuspended) {
-    assert(count(html, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi) === 0, 'Suspended Habit Tracker must have zero Auto Ads loaders');
+    assert(count(html, /(?:pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js|\/portal\/js\/ad-loader\.js)/gi) === 0, 'Suspended Habit Tracker must have zero Auto Ads loaders');
   } else {
     assert(count(html, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi) === 1, 'Habit Tracker must have exactly one Auto Ads loader');
   }

@@ -84,7 +84,7 @@ async function run() {
                 lineCount: document.querySelectorAll('.phrase-card .phrase-line').length,
                 editHref: document.querySelector('.phrase-edit')?.getAttribute('href'),
                 countText: document.querySelector('#result-count')?.textContent,
-                adCount: document.querySelectorAll('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]').length,
+                adCount: document.querySelectorAll('script[src*="/portal/js/ad-loader.js"]').length,
                 itemList: [...document.querySelectorAll('script[type="application/ld+json"]')]
                     .some(script => script.textContent.includes('"numberOfItems": 4')),
                 events: (window.dataLayer || [])

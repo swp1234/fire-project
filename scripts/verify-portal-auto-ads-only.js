@@ -44,15 +44,17 @@ function verifySource(value) {
   MANUAL_PUSH.lastIndex = 0;
   assert(!/["'][a-z0-9_]*ad_impression["']/i.test(combined), 'Client-authored ad impression event remains');
 
-  const loader = /<script\b[^>]*\bsrc\s*=\s*["'][^"']*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=([^"'&\s>]+)[^"']*["'][^>]*>\s*<\/script>/gi;
+  const managedLoader = /<script\b[^>]*\bsrc\s*=\s*["']\/portal\/js\/ad-loader\.js["'][^>]*>\s*<\/script>/gi;
+  const rawLoader = /<script\b[^>]*\bsrc\s*=\s*["'][^"']*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"']*["'][^>]*>/i;
   for (const relative of TARGET_PAGES) {
     const source = value.sources[relative];
     assert(source, `Target page missing: ${relative}`);
-    const clients = Array.from(source.matchAll(loader), (match) => match[1]);
-    assert(clients.length === 1, `${relative}: Auto Ads loader count must be one, got ${clients.length}`);
-    assert(clients[0] === CLIENT, `${relative}: Auto Ads publisher changed`);
+    assert(!rawLoader.test(stripComments(source)), `${relative}: unguarded raw adsbygoogle.js remains`);
+    const loaders = Array.from(source.matchAll(managedLoader));
+    assert(loaders.length === 1, `${relative}: Auto Ads loader count must be one, got ${loaders.length}`);
     assert(!/<ins\b|data-ad-slot|data-ad-surface/i.test(stripComments(source)), `${relative}: manual ad surface remains`);
   }
+  assert(value.sources['js/ad-loader.js'].includes(`CLIENT_ID = '${CLIENT}'`), 'js/ad-loader.js: Auto Ads publisher changed');
 
   assert(!/injectInlineAd|type-inline-ad|mbti_type_ad_impression/i.test(value.sources['mbti/type-page-enhancer.js']), 'MBTI type inline-ad injector remains');
   for (const relative of TOOL_PAGES.map((item) => item.replace(/^tools\//, 'js/').replace(/\.html$/, '.js'))) {
@@ -73,8 +75,8 @@ function verifyMutations() {
     ['assigned-push', mutate('js/palworld-base-planner.js', (source) => `${source}\n(window.adsbygoogle=window.adsbygoogle||[]).push({});`)],
     ['direct-push', mutate('js/palworld-base-planner.js', (source) => `${source}\nadsbygoogle.push({});`)],
     ['synthetic-event', mutate('js/palworld-base-planner.js', (source) => `${source}\nevent('palworld_base_ad_impression');`)],
-    ['missing-loader', mutate('tools/palworld-base-planner.html', (source) => source.replace(/<script\b[^>]*pagead2\.googlesyndication\.com[^>]*><\/script>/i, ''))],
-    ['wrong-publisher', mutate('tools/palworld-base-planner.html', (source) => source.replace(CLIENT, 'ca-pub-0000000000000000'))],
+    ['missing-loader', mutate('tools/palworld-base-planner.html', (source) => source.replace(/<script\b[^>]*\/portal\/js\/ad-loader\.js[^>]*><\/script>/i, ''))],
+    ['wrong-publisher', mutate('js/ad-loader.js', (source) => source.replace(CLIENT, 'ca-pub-0000000000000000'))],
     ['surface-returned', mutate('tools/palworld-base-planner.html', (source) => source.replace('</main>', '<div data-ad-surface="inline"></div></main>'))],
     ['injector-returned', mutate('mbti/type-page-enhancer.js', (source) => `${source}\nfunction injectInlineAd(){}`)],
     ['hub-event-returned', mutate('index.html', (source) => `${source}\n<script>trackPortalEvent('hub_ad_impression');</script>`)]

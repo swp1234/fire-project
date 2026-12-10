@@ -29,7 +29,7 @@ function load() {
 
 function verify(source) {
   const joined = [source.html, source.app, source.manifest, source.readme, ...Object.values(source.locales)].join('\n');
-  assert((source.html.match(/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-3600813755953882/g) || []).length === 1, 'Auto Ads loader must exist exactly once');
+  assert((source.html.match(/\/portal\/js\/ad-loader\.js/g) || []).length === 1, 'Auto Ads loader must exist exactly once');
   assert(!/<ins\b[^>]*adsbygoogle/i.test(source.html), 'Manual adsbygoogle unit is forbidden');
   assert(!/data-ad-slot|data-ad-surface|adsbygoogle[\s\S]{0,100}\.push\s*\(/i.test(`${source.html}\n${source.app}`), 'Manual ad slot, surface, or push is forbidden');
   assert(!/_ad_impression\b/.test(source.app), 'Synthetic ad impression telemetry is forbidden');

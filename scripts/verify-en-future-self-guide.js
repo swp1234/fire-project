@@ -31,7 +31,7 @@ function verifySource(bundle){
   for(const route of ['/attachment-style/?lang=en','/stress-check/?lang=en','/hsp-test/?lang=en','/pomodoro-timer/?lang=en'])if(!bundle.guide.includes(route))fail(`related route missing: ${route}`);
   for(const event of GUIDE_EVENTS)if(!bundle.guide.includes(`'${event}'`))fail(`guide event missing: ${event}`);
   if(!/intersectionRatio>=\.5/.test(bundle.guide)||!/setTimeout\(\(\)=>\{[\s\S]{0,250}\},500\)/.test(bundle.guide))fail('qualified 50%/500ms method exposure missing');
-  if(count(bundle.guide,/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/g)!==1||/<ins[^>]+adsbygoogle|adsbygoogle\s*\.\s*push/.test(bundle.guide))fail('guide is not Auto Ads loader-only');
+  if(count(bundle.guide,/\/portal\/js\/ad-loader\.js/g)!==1||/<ins[^>]+adsbygoogle|adsbygoogle\s*\.\s*push/.test(bundle.guide))fail('guide is not Auto Ads loader-only');
   if(!/"@type":"Article"/.test(bundle.guide)||!/"@type":"BreadcrumbList"/.test(bundle.guide))fail('guide schema contract drifted');
   if(!/\^\[a-z0-9_-\]\{1,48\}\$/.test(bundle.app)||!/source_surface: ENTRY_SOURCE/.test(bundle.app))fail('app source normalization or attribution drifted');
   if(!/ENTRY_QUERY\.get\('start'\) === '1'/.test(bundle.app)||!/const queryLang = new URLSearchParams\(window\.location\.search\)\.get\('lang'\)/.test(bundle.i18n))fail('linked start or query language drifted');

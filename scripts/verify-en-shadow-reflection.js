@@ -54,7 +54,7 @@ function verifySource(source) {
     }
     if (/percentile|social_proof|unconscious fear|shadow archetype is|reveals? your hidden/i.test(raw)) fail('retired result claim remains: ' + language);
   }
-  if (count(source.index, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-3600813755953882/g) !== 1) fail('app must contain exactly one Auto Ads loader');
+  if (count(source.index, /\/portal\/js\/ad-loader\.js/g) !== 1) fail('app must contain exactly one Auto Ads loader');
   if (/<ins\b[^>]*adsbygoogle|data-ad-slot|adsbygoogle\s*(?:=|\.push)/i.test(source.index + source.app)) fail('manual ad surface remains');
   if (/AggregateRating|ratingValue|ratingCount|FAQPage|5\.8K|Math\.random|result-card\.js|cross-promo\.js/i.test(source.index + source.app + source.css)) fail('fabricated proof, random result, hidden FAQ, or legacy dependency remains');
   if (/quiz_start|quiz_complete|test_start|test_complete|result_view|page_engage|shadow_work_result_ad_impression|content_ad_impression/.test(source.app)) fail('legacy or synthetic app event remains');

@@ -36,7 +36,7 @@ function verifySource(value) {
   assert(value.guide.includes('data-ja-brain-type-contract="2026-08-30"'), 'Japanese Brain Type guide marker missing');
   assert(value.guide.includes('<meta name="dateModified" content="2026-11-30">'), 'Japanese Brain Type guide date is stale');
   assert(value.guide.includes(`<link rel="canonical" href="${LIVE}">`), 'Japanese Brain Type canonical drifted');
-  assert(count(value.guide, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi) === 1, 'Japanese Brain Type Auto Ads loader drifted');
+  assert(count(value.guide, /\/portal\/js\/ad-loader\.js/gi) === 1, 'Japanese Brain Type Auto Ads loader drifted');
   assert(!/FAQPage|AggregateRating|content_ad_impression|data-ad-slot=|adsbygoogle\.push/i.test(value.guide), 'Japanese Brain Type guide retains unsupported schema or ad telemetry');
   assert(/脳スキャンではありません/.test(text) && /知能、左右脳優位、診断、才能、適職を測るものではありません/.test(text) && /10の選択を、見えるルールでまとめる/.test(text), 'Japanese Brain Type boundary or scoring rule missing');
   assert(value.guide.includes('10.1371/journal.pone.0071275'), 'Japanese Brain Type primary source missing');

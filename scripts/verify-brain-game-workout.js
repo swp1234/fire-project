@@ -21,7 +21,7 @@ async function run(){
     const localeReports=[];
     for(const locale of ['ko','en','zh','hi','ru','ja','es','pt','id','tr','de','fr']){
       await page.goto(`${origin}/portal/tools/brain-game-workout.html?lang=${locale}&source=verify`,{waitUntil:'domcontentloaded'});await page.waitForSelector('#buildPlan');
-      localeReports.push(await page.evaluate(expected=>({expected,lang:document.documentElement.lang,title:document.querySelector('h1')?.textContent,button:document.querySelector('#buildPlan')?.textContent,canonical:document.querySelector('link[rel=canonical]')?.href,adCount:document.querySelectorAll('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]').length,jsonLd:document.querySelectorAll('script[type="application/ld+json"]').length,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth}),locale));
+      localeReports.push(await page.evaluate(expected=>({expected,lang:document.documentElement.lang,title:document.querySelector('h1')?.textContent,button:document.querySelector('#buildPlan')?.textContent,canonical:document.querySelector('link[rel=canonical]')?.href,adCount:document.querySelectorAll('script[src*="/portal/js/ad-loader.js"]').length,jsonLd:document.querySelectorAll('script[type="application/ld+json"]').length,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth}),locale));
     }
     await page.goto(`${origin}/portal/tools/brain-game-workout.html?lang=ko&source=verify`,{waitUntil:'domcontentloaded'});await page.evaluate(()=>localStorage.removeItem('brain_game_workout_v1'));await page.reload({waitUntil:'domcontentloaded'});
     await page.click('#buildPlan');

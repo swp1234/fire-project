@@ -31,7 +31,7 @@ function source(o = {}) {
   const all = [v.html, v.css, v.app, v.data, v.i18n, ...Object.values(v.locales)].join('\n');
 
   // AdSense single-loader contract
-  ok(count(v.html, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-3600813755953882/g) === 1, 'Auto Ads single loader drifted');
+  ok(count(v.html, /\/portal\/js\/ad-loader\.js/g) === 1, 'Auto Ads single loader drifted');
   ok(!/<ins\b[^>]*class="[^"]*adsbygoogle/i.test(all), 'Manual ad container present');
   ok(!/\bpush\s*\(\s*\{/i.test(all), 'Manual ad push present');
   ok(!/data-ad-slot/i.test(all), 'data-ad-slot attribute present');
@@ -72,7 +72,7 @@ function source(o = {}) {
 function mutations() {
   const b = fixture();
   const cases = [
-    ['no-loader', { html: b.html.replace(/<script async src="https:\/\/pagead2\.googlesyndication\.com[^>]*><\/script>/, '') }],
+    ['no-loader', { html: b.html.replace(/<script[^>]*src="\/portal\/js\/ad-loader\.js"[^>]*><\/script>/, '') }],
     ['manual-ad', { html: b.html.replace('</body>', '<ins class="adsbygoogle"></ins></body>') }],
     ['adsbygoogle-push', { app: b.app + '\n(adsbygoogle = window.adsbygoogle || []).push({});' }],
     ['synthetic-timer', { html: b.html.replace('</head>', '<script>gtag("event", "page_engage");</script></head>') }],

@@ -36,7 +36,7 @@ function verifySource(bundle) {
   if (/(?:5,280|AggregateRating|FAQPage|page_engage|timer_engagement|scroll_engagement|zodiac_select|zodiac_quick_start|result_view|result_ad_impression|percentileStat|premium-screen|romantic-score|friendship-score|work-score)/i.test(publicSource)) fail("legacy proof, score, synthetic event, or hidden schema remains");
   if (/\b(?:selected_sign|zodiac_sign|first_sign|second_sign|result|score)\s*:/i.test(bundle.app)) fail("analytics or share code can expose a sign/result");
   for (const event of EVENTS) if (!new RegExp(`track\\(["']${event}["']`).test(bundle.app)) fail(`missing stage event: ${event}`);
-  const ads = bundle.html.match(/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-3600813755953882/g) || [];
+  const ads = bundle.html.match(/\/portal\/js\/ad-loader\.js/g) || [];
   if (ads.length !== 1 || /data-ad-slot|adsbygoogle\s*\.\s*push/.test(bundle.html)) fail("app is not Auto Ads loader-only");
   if (!/window\.i18n\s*=\s*i18n/.test(bundle.i18n)) fail("i18n singleton is not exposed");
   if (!/requestUrl\.pathname\.startsWith\(APP_ROOT\.pathname\)/.test(bundle.sw) || /clients\.openWindow|notificationclick|\/portal\//.test(bundle.sw)) fail("service-worker boundary is unsafe");

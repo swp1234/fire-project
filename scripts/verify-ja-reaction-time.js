@@ -69,7 +69,7 @@ function source(v) {
   ok(
     (
       v.guide.match(
-        /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/g,
+        /\/portal\/js\/ad-loader\.js/g,
       ) || []
     ).length === 1,
     "Japanese reaction guide Auto Ads drifted",
@@ -78,7 +78,7 @@ function source(v) {
   ok(
     (
       v.appHtml.match(
-        /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/g,
+        /\/portal\/js\/ad-loader\.js/g,
       ) || []
     ).length === (appSuspended ? 0 : 1),
     "Reaction app Auto Ads drifted",

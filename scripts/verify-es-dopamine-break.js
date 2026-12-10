@@ -48,7 +48,7 @@ function verifySource(fixture) {
   assert(/<meta name="dateModified" content="2026-(?:08-30|10-29)">/.test(guide), 'Spanish dopamine-break dateModified is stale');
   assert(guide.includes(`<link rel="canonical" href="${LIVE_GUIDE}">`), 'Spanish dopamine-break canonical drifted');
   assert(count(guide,/rel="alternate"\s+hreflang=/g)>=2,'Spanish dopamine-break hreflang must include alternates');
-  assert(count(guide,/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi)===1,'Spanish dopamine-break guide must have exactly one Auto Ads loader');
+  assert(count(guide,/\/portal\/js\/ad-loader\.js/gi)===1,'Spanish dopamine-break guide must have exactly one Auto Ads loader');
   assert(!/FAQPage|AggregateRating|content_ad_impression/.test(guide),'Spanish dopamine-break guide retains unsupported schema or synthetic ad telemetry');
   assert(!/resetear el sistema de recompensa|restaurar niveles saludables|sobrecarga de dopamina|disminuyendo los receptores|cerebro (?:se )?recalibr|estrategias respaldadas por la ciencia|beneficiarse de un detox/i.test(text),'Spanish dopamine-break guide retains an unsupported health claim');
   assert(/no puedes “desintoxicar”/i.test(text)&&/no diagnóstico ni tratamiento/i.test(text)&&/no trata depresión/i.test(text),'Spanish dopamine-break health boundary is missing');
@@ -68,7 +68,7 @@ function verifySource(fixture) {
 
   assert(appHtml.includes('data-detox-timer-contract="2026-08-30"'),'Detox Timer release marker is missing');
   assert(/<meta name="dateModified" content="2026-(?:08-30|11-07)">/.test(appHtml),'Detox Timer dateModified is stale');
-  assert(count(appHtml,/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/gi)===1,'Detox Timer must have exactly one Auto Ads loader');
+  assert(count(appHtml,/\/portal\/js\/ad-loader\.js/gi)===1,'Detox Timer must have exactly one Auto Ads loader');
   assert(!/AggregateRating|FAQPage|50[,. ]?000|2[,.]?300|page_engage|premium-analysis|premium-modal|premiumBtn|socialProof/.test(`${appHtml}${appJs}${Object.values(locales).join('')}`),'Detox Timer retains fabricated proof, unsupported schema, or fake premium output');
   assert(!/showInterstitialAd|closeInterstitialAd|close-ad-btn|interstitial-ad/.test(`${appHtml}${appJs}`),'Detox Timer retains a fake interstitial gate');
   const appTypes=parseJsonLd(appHtml).map(schema=>schema['@type']);
