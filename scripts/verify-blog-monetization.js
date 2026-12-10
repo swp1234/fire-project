@@ -23,7 +23,13 @@ const SUSPENDED_SLUGS = [
   'rizz-score', 'delulu-test', 'brainrot-quiz', 'shadow-work',
   'past-life',
 ];
-const AD_SUSPENDED_CTA_SLUGS = ['burnout-test', 'anxiety-type', 'overthinker-test', 'dopamine-type', 'eq-test'];
+const AD_SUSPENDED_CTA_SLUGS = [
+  'burnout-test', 'anxiety-type', 'overthinker-test', 'dopamine-type', 'eq-test',
+  'brain-type', 'emotional-age', 'pomodoro-timer', 'mental-age', 'reaction-test',
+  'typing-speed', 'color-memory', 'memory-card', 'habit-tracker', 'stress-response',
+  'trauma-response', 'color-personality', 'ai-personality', 'emotion-temp', 'emotion-iceberg',
+  'dream-fortune', 'mbti-love', 'mbti-city', 'mbti-coffee', 'mbti-tips', 'work-style',
+];
 
 function assert(cond, msg) {
   if (!cond) throw new Error(msg);
@@ -101,6 +107,23 @@ function loadFixture() {
     if (fs.existsSync(idx)) coreGeoApps[slug] = fs.readFileSync(idx, 'utf8');
   }
 
+  const portalRawAdsenseFiles = [];
+  function scanPortalHtml(dir) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) {
+        if (ent.name === '.git' || ent.name === 'node_modules') continue;
+        scanPortalHtml(full);
+      } else if (ent.name.endsWith('.html')) {
+        const s = fs.readFileSync(full, 'utf8');
+        if (/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i.test(s)) {
+          portalRawAdsenseFiles.push(path.relative(PORTAL_DIR, full).replace(/\\/g, '/'));
+        }
+      }
+    }
+  }
+  scanPortalHtml(PORTAL_DIR);
+
   return {
     bmCss: fs.readFileSync(path.join(PORTAL_DIR, 'css', 'blog-monetization.css'), 'utf8'),
     bmJs: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'blog-monetization.js'), 'utf8'),
@@ -109,6 +132,7 @@ function loadFixture() {
       : '',
     rssFeeds,
     adLoader: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'ad-loader.js'), 'utf8'),
+    crossPromoJs: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'cross-promo.js'), 'utf8'),
     rootSw: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'sw.js'), 'utf8'),
     portalSw: fs.readFileSync(path.join(PORTAL_DIR, 'sw.js'), 'utf8'),
     portalIndex: fs.readFileSync(path.join(PORTAL_DIR, 'index.html'), 'utf8'),
@@ -127,6 +151,7 @@ function loadFixture() {
     activeApps,
     activeSws,
     coreGeoApps,
+    portalRawAdsenseFiles,
   };
 }
 
@@ -340,6 +365,10 @@ function verifySource(fx) {
   assert(svgOgApps.length === 0, `Active monetized apps using SVG og:image/twitter:image: ${svgOgApps.join(', ')}`);
   assert(missingAppGeo.length === 0, `Active monetized apps missing RSS auto-discovery or Organization.sameAs: ${missingAppGeo.join(', ')}`);
   assert(rawAdsenseApps.length === 0, `Active monetized apps must use /portal/js/ad-loader.js instead of raw adsbygoogle.js: ${rawAdsenseApps.join(', ')}`);
+  assert(
+    Array.isArray(fx.portalRawAdsenseFiles) && fx.portalRawAdsenseFiles.length === 0,
+    `Portal HTML pages must not use raw adsbygoogle.js (${(fx.portalRawAdsenseFiles || []).length}): ${(fx.portalRawAdsenseFiles || []).slice(0, 5).join(', ')}`
+  );
 
   const unsafeActiveSw = [];
   for (const [app, sw] of Object.entries(fx.activeSws || {})) {
@@ -420,6 +449,17 @@ function verifySource(fx) {
   // 9. Portal tools hub must also expose RSS auto-discovery
   assert(/rel="alternate"[^>]*type="application\/rss\+xml"/i.test(fx.portalToolsIndex || ''), 'portal/tools/index.html missing RSS auto-discovery link');
 
+  // 10. cross-promo.js must exclude ad-suspended apps and avoid pomodoro-timer defaults
+  const cpSuspendedBlock = (fx.crossPromoJs || '').match(/var\s+SUSPENDED_IDS\s*=\s*\[([\s\S]*?)\];/);
+  assert(cpSuspendedBlock, 'portal/js/cross-promo.js missing SUSPENDED_IDS block');
+  for (const slug of ['brain-type', 'emotional-age', 'burnout-test', 'pomodoro-timer', 'eq-test', 'work-style']) {
+    assert(cpSuspendedBlock[1].includes(`'${slug}'`), `portal/js/cross-promo.js SUSPENDED_IDS missing ad-suspended slug: ${slug}`);
+  }
+  const cpBridgeLine = (fx.crossPromoJs || '').match(/var\s+EN_TOOL_BRIDGE_IDS\s*=\s*\[([\s\S]*?)\];/);
+  const cpStratLine = (fx.crossPromoJs || '').match(/key:\s*'productivity'[\s\S]*?ids:\s*\[([\s\S]*?)\]/);
+  assert(cpBridgeLine && !cpBridgeLine[1].includes("'pomodoro-timer'"), 'portal/js/cross-promo.js EN_TOOL_BRIDGE_IDS must not include pomodoro-timer');
+  assert(cpStratLine && !cpStratLine[1].includes("'pomodoro-timer'"), 'portal/js/cross-promo.js productivity strategy must not include pomodoro-timer');
+
   return {
     blogsChecked: Object.keys(fx.blogs).length,
     curatedCount,
@@ -495,7 +535,9 @@ function runMutations(base) {
     ['dead-404-sameas-regression', { ...base, coreGeoApps: { ...base.coreGeoApps, 'stress-check': `${base.coreGeoApps['stress-check']}\n"sameAs":["https://dev.to/swp1234"]` } }],
     ['ad-suspended-blog-cta-leak', { ...base, blogs: { ...base.blogs, [firstQuickKey]: base.blogs[firstQuickKey].replace(/<a class="bm-qc-cta" href="\/[a-z0-9-]+\//i, '<a class="bm-qc-cta" href="/burnout-test/') } }],
     ['raw-adsense-app-leak', { ...base, activeApps: { ...base.activeApps, 'stress-check': base.activeApps['stress-check'].replace('/portal/js/ad-loader.js', 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3600813755953882') } }],
+    ['raw-adsense-portal-noindex-leak', { ...base, portalRawAdsenseFiles: ['blog/zh/daily-tarot-reading-guide.html'] }],
     ['ad-loader-bot-guard-removed', { ...base, adLoader: base.adLoader.replace('function isAutomatedBrowser', 'function disabledAutomatedBrowser') }],
+    ['cross-promo-ad-suspended-leak', { ...base, crossPromoJs: base.crossPromoJs.replace("'burnout-test'", "'removed-burnout'") }],
   ];
 
   for (const [name, mutated] of cases) {
