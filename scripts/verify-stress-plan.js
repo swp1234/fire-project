@@ -152,8 +152,11 @@ async function run() {
         if (initial.focus !== 'work') failures.push(`expected work focus, received ${initial.focus}`);
         if (initial.level !== 'high') failures.push(`expected high level, received ${initial.level}`);
         const loaderCount = sourceAds.directLoaders + sourceAds.managedLoaders;
-        if (loaderCount !== 1 || sourceAds.loaderClients[0] !== ADSENSE_CLIENT) {
-            failures.push(`expected one official Auto Ads loader in source, received ${sourceAds.loaderClients.join(', ') || 'none'}`);
+        const adLoaderSource = sourceAds.managedLoaders > 0
+            ? fs.readFileSync(path.resolve(__dirname, '..', 'projects', 'portal', 'js', 'ad-loader.js'), 'utf8')
+            : '';
+        if (loaderCount !== 1 || (sourceAds.directLoaders > 0 && sourceAds.loaderClients[0] !== ADSENSE_CLIENT) || (sourceAds.managedLoaders > 0 && !adLoaderSource.includes(ADSENSE_CLIENT))) {
+            failures.push(`expected one official Auto Ads loader in source, received ${sourceAds.loaderClients.join(', ') || (sourceAds.managedLoaders ? 'managed-ad-loader-client-mismatch' : 'none')}`);
         }
         if (sourceAds.invalidAutoSlots) failures.push(`invalid auto slots in source: ${sourceAds.invalidAutoSlots}`);
         if (sourceAds.manualUnits) failures.push(`manual ad units in source: ${sourceAds.manualUnits}`);

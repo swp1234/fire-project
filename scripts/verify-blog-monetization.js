@@ -222,6 +222,7 @@ function verifySource(fx) {
   let hreflangToNoindex = [];
   let anchorToNoindex = [];
   let rawAdsenseBlogs = [];
+  let bodySuspendedLinks = [];
   const noindexSet = fx.noindexBlogSet || new Set();
   for (const [rel, html] of Object.entries(fx.blogs)) {
     if (/<script\b[^>]*\bsrc\s*=\s*["'][^"']*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i.test(html)) {
@@ -296,8 +297,12 @@ function verifySource(fx) {
       assert(!AD_SUSPENDED_CTA_SLUGS.includes(mc[1]), `${rel}: quick-check CTA points to ad-suspended app /${mc[1]}/`);
       assert(html.includes('role="checkbox"'), `${rel}: quick-check missing accessible checkbox role`);
     }
+    if (/<a\b[^>]*\bhref=(["'])\/(?:emotional-age|eq-test|burnout-test|work-style|overthinker-test)\/[^"']*\1/i.test(html)) {
+      bodySuspendedLinks.push(rel);
+    }
   }
   assert(missingBlogGtag.length === 0, `Sitemap blog pages missing gtag() init: ${missingBlogGtag.slice(0, 5).join(', ')}`);
+  assert(bodySuspendedLinks.length === 0, `Sitemap blog body/related links point to ad-suspended apps: ${bodySuspendedLinks.slice(0, 5).join(', ')}`);
   assert(rawAdsenseBlogs.length === 0, `Sitemap blog pages must use managed ad-loader.js instead of raw adsbygoogle.js: ${rawAdsenseBlogs.slice(0, 5).join(', ')}`);
   assert(missingMaxImg.length === 0, `Sitemap blog pages missing max-image-preview:large: ${missingMaxImg.slice(0, 5).join(', ')}`);
   assert(curatedSvgMeta.length === 0, `Monetized blog pages using SVG og/twitter/JSON-LD image: ${curatedSvgMeta.slice(0, 5).join(', ')}`);
@@ -538,6 +543,7 @@ function runMutations(base) {
     ['raw-adsense-portal-noindex-leak', { ...base, portalRawAdsenseFiles: ['blog/zh/daily-tarot-reading-guide.html'] }],
     ['ad-loader-bot-guard-removed', { ...base, adLoader: base.adLoader.replace('function isAutomatedBrowser', 'function disabledAutomatedBrowser') }],
     ['cross-promo-ad-suspended-leak', { ...base, crossPromoJs: base.crossPromoJs.replace("'burnout-test'", "'removed-burnout'") }],
+    ['curated-blog-body-suspended-leak', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: `${base.blogs[firstCuratedKey]}\n<a href="/emotional-age/?lang=en">EQ Test</a>` } }],
   ];
 
   for (const [name, mutated] of cases) {
