@@ -243,7 +243,11 @@ const EXISTING_FLAGSHIPS = [
   'brain-game-workout',
 ];
 const LOCALES = ['en', 'ko', 'zh', 'hi', 'ru', 'ja', 'es', 'pt', 'id', 'tr', 'de', 'fr'];
-const SUSPENDED = ['past-life', 'brainrot-quiz', 'delulu-test', 'rizz-score', 'sleep-animal', 'luck-meter'];
+const SUSPENDED = [
+  'past-life', 'brainrot-quiz', 'delulu-test', 'rizz-score', 'sleep-animal', 'luck-meter',
+  'burnout-test', 'pomodoro-timer', 'anxiety-type', 'habit-tracker', 'brain-type',
+  'work-style', 'dopamine-type', 'emotion-temp', 'emotional-age', 'eq-test', 'overthinker-test',
+];
 
 function assert(cond, msg) {
   if (!cond) throw new Error(msg);
@@ -343,6 +347,7 @@ function verifySource(fx) {
     for (const bad of SUSPENDED) {
       assert(!html.includes(`href="/${bad}/`), `${slug}: links to suspended app /${bad}/`);
     }
+    assert(!/['"]\/(?:work-style|pomodoro-timer)\/\?lang=/i.test(js), `${slug}: JS links to ad-suspended app`);
     assert(!/<ins\b[^>]*adsbygoogle|data-ad-slot|page_engage|ad_impression|AggregateRating|Math\.random/i.test(html + '\n' + js), `${slug}: forbidden ad/trust/random pattern detected`);
     assert(/window\.i18n\s*=/.test(js), `${slug}: window.i18n not exposed`);
     assert(!/\.innerHTML\s*=\s*(?:rawThought|fullScript|note)/i.test(js), `${slug}: unsafe innerHTML user input detected`);
@@ -678,6 +683,7 @@ function runMutations(base) {
     ['wave6-es-pt-24labs-regression', () => { const m = clone(); m.tools['emotional-trigger-decoder'].js = m.tools['emotional-trigger-decoder'].js.replace("['ko', 'zh', 'ja', 'es', 'pt', 'de', 'fr']", "['ko', 'zh', 'ja', 'de', 'fr']"); return m; }],
     ['wave7-es-pt-20labs-regression', () => { const m = clone(); m.tools['portfolio-red-day-chart-compulsion-reset'].js = m.tools['portfolio-red-day-chart-compulsion-reset'].js.replace("['ko', 'zh', 'ja', 'es', 'pt', 'de', 'fr']", "['ko', 'zh', 'ja', 'de', 'fr']"); return m; }],
     ['wave8-es-pt-20labs-regression', () => { const m = clone(); m.tools['payday-lifestyle-creep-money-envy-check'].js = m.tools['payday-lifestyle-creep-money-envy-check'].js.replace("['ko', 'zh', 'ja', 'es', 'pt', 'de', 'fr']", "['ko', 'zh', 'ja', 'de', 'fr']"); return m; }],
+    ['wellness-tool-ad-suspended-link', () => { const m = clone(); m.tools['cognitive-distortion-reframer'].html += '<a href="/burnout-test/?lang=en">Burnout</a>'; return m; }],
   ];
   for (const [name, build] of cases) {
     let caught = false;
