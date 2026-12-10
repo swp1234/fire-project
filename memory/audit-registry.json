@@ -78,7 +78,7 @@
       "trustCompliant": true
     },
     "portal": {
-      "headCommit": "ad708da542931fcc51908a869578a894f97d4e7a",
+      "headCommit": "fb410c6c5e3fcdded5d6ed6c1f24c2ade3cae777",
       "branch": "main",
       "auditedAt": "2026-12-10",
       "overflowPx": 0,
@@ -381,7 +381,7 @@
       "trustCompliant": true
     },
     "root-domain": {
-      "headCommit": "fa7e2bfb53744f810518a5fab799cde59a70da7d",
+      "headCommit": "d1aa27a664d0316c4cac7e12586c406333cedc2a",
       "branch": "main",
       "auditedAt": "2026-12-10",
       "overflowPx": 0,

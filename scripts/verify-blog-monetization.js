@@ -133,6 +133,7 @@ function loadFixture() {
     rssFeeds,
     adLoader: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'ad-loader.js'), 'utf8'),
     crossPromoJs: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'cross-promo.js'), 'utf8'),
+    appDataJs: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'app-data.js'), 'utf8'),
     rootSw: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'sw.js'), 'utf8'),
     portalSw: fs.readFileSync(path.join(PORTAL_DIR, 'sw.js'), 'utf8'),
     portalIndex: fs.readFileSync(path.join(PORTAL_DIR, 'index.html'), 'utf8'),
@@ -465,6 +466,22 @@ function verifySource(fx) {
   assert(cpBridgeLine && !cpBridgeLine[1].includes("'pomodoro-timer'"), 'portal/js/cross-promo.js EN_TOOL_BRIDGE_IDS must not include pomodoro-timer');
   assert(cpStratLine && !cpStratLine[1].includes("'pomodoro-timer'"), 'portal/js/cross-promo.js productivity strategy must not include pomodoro-timer');
 
+  // 11. app-data.js must not mark ad-suspended apps as isPopular: true
+  const SUSPENDED_POPULAR_BLOCK = new Set([
+    'dream-fortune', 'mbti-tips', 'sky-runner', 'emotion-temp', 'mbti-love',
+    'stack-tower', 'emoji-merge', 'idle-clicker', 'number-puzzle', 'pomodoro-timer',
+    'color-personality', 'dark-core', 'emotional-age', 'mbti-coffee', 'work-style',
+    'dopamine-type', 'anxiety-type', 'brain-type', 'burnout-test', 'overthinker-test', 'eq-test',
+  ]);
+  let curAppId = null;
+  for (const line of String(fx.appDataJs || '').split(/\r?\n/)) {
+    const m = line.match(/^\s*id:\s*'([^']+)'/);
+    if (m) curAppId = m[1];
+    if (curAppId && /^\s*isPopular:\s*true\b/.test(line)) {
+      assert(!SUSPENDED_POPULAR_BLOCK.has(curAppId), `portal/js/app-data.js marks ad-suspended app as isPopular: ${curAppId}`);
+    }
+  }
+
   return {
     blogsChecked: Object.keys(fx.blogs).length,
     curatedCount,
@@ -544,6 +561,7 @@ function runMutations(base) {
     ['ad-loader-bot-guard-removed', { ...base, adLoader: base.adLoader.replace('function isAutomatedBrowser', 'function disabledAutomatedBrowser') }],
     ['cross-promo-ad-suspended-leak', { ...base, crossPromoJs: base.crossPromoJs.replace("'burnout-test'", "'removed-burnout'") }],
     ['curated-blog-body-suspended-leak', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: `${base.blogs[firstCuratedKey]}\n<a href="/emotional-age/?lang=en">EQ Test</a>` } }],
+    ['app-data-suspended-popular-leak', { ...base, appDataJs: base.appDataJs.replace(/(id:\s*'dream-fortune'[\s\S]{0,600}?isPopular:\s*)false/, '$1true') }],
   ];
 
   for (const [name, mutated] of cases) {

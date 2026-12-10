@@ -2,9 +2,9 @@
 
 Updated: 2026-12-11 KST. Release history: `memory/data-check-log.md`; ops loop: `dopabrain-growth-ops`.
 
-## Latest release: 2026-12-11 — P0–P4 Profitability Fix (Bot Shield, 1,857 Legacy Blogs, 265+ Funnel Leaks, 9 Apps & MIT OSS #13)
-- **Bot Shield & Universal `ad-loader.js` (`portal` `e9a0ca1`..`ad708da` `sw v36`, `root-domain` `fa7e2bf` `sw v18`, 20+9 submodules)**: Deployed `4` Cloudflare WAF `managed_challenge` rules (`f83cd9f6...` preserving `cf.client.bot`/SEO), hardened `ad-loader.js` (`v2026-12-10`), and migrated `67` active HTMLs + **all `1,857` `noindex` portal HTMLs (`0/4,797` raw `adsbygoogle.js`)**.
-- **Funnel Monetization, OSS #13 & Permanent Guards**: Plugged `58+4+3+28+111` blog CTA/body leaks (`0` remaining), `61` Wellness Lab HTML+`2` JS leaks across `59` tools, `cross-promo.js`, and `9` active apps (`attachment-style` `f8ce522` `clarity.*` untouched..`valentine` `e60f50a`); published MIT OSS #13 `swp1234/vanilla-ad-bounce-guard` (`v1.0.0`, `6/6` tests, live `dopabrain.com/vanilla-ad-bounce-guard/` + Gist `200`). Promoted `60/60` `verify:blog-monetization` + `79/79` `verify:wellness-tools`; all sequential suites, live WAF/E2E, GSC `518`, IndexNow `15/15` (`200`) PASS. Review: **2026-12-18** / **2026-12-25..01-08**. Prior `12-09`: Wave 7–8.
+## Latest release: 2026-12-11 — P0–P5 Profitability Fix (Bot Shield, 1,857 Legacy Blogs, 265+ Leaks, `app-data.js` Rebalance & OSS #13)
+- **Bot Shield & Universal `ad-loader.js` (`portal` `e9a0ca1`..`fb410c6` `sw v37`, `root-domain` `fa7e2bf`..`d1aa27a` `sw v19`, 20+9 submodules)**: Deployed `4` Cloudflare WAF `managed_challenge` rules (`f83cd9f6...` preserving `cf.client.bot`/SEO), hardened `ad-loader.js` (`v2026-12-10`), and migrated `67` active HTMLs + **all `1,857` `noindex` portal HTMLs (`0/4,797` raw `adsbygoogle.js`)**.
+- **Funnel, Popular Rebalance & Permanent Guards**: Plugged `204` blog CTA/body leaks, `61` tool HTML+`2` JS leaks, `cross-promo.js`, `9` active apps, and rebalanced `app-data.js` (`17` suspended `isPopular:false`; `detox-timer`/`white-noise`/`color-blindness` `true`); synced OSS #13 `vanilla-ad-bounce-guard` (`v1.0.0`, `6/6` tests, live `200`) into `llms*.txt` & GH profile README. Promoted `61/61` `verify:blog-monetization` + `79/79` `verify:wellness-tools`; all sequential suites, live WAF/E2E, GSC `518`, IndexNow `15/15` PASS. Review: **2026-12-18** / **2026-12-25..01-08**. Prior `12-09`: Wave 7–8.
 
 ## Target and status
 
