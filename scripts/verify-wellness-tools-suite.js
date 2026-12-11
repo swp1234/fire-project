@@ -618,6 +618,25 @@ function verifySource(fx) {
     }
   }
 
+  const WAVE10_ES_PT_20_SLUGS = [
+    'afternoon-slump-recovery-protocol', 'afternoon-power-nap-timer-guide', 'blue-light-bedroom-scroll-swap',
+    'early-morning-waking-cortisol-calm', 'middle-of-night-3am-wake-reset', 'late-night-heavy-meal-sleep-reset',
+    'dopamine-detox-weekend-planner', 'digital-declutter-15min-reset', 'inbox-zero-10min-triage',
+    'multitasking-context-switch-audit', 'creative-block-momentum-starter', 'deep-study-note-overload-reset',
+    'career-pivot-fear-audit', 'layoff-job-security-anxiety-plan', 'job-interview-postmortem-calm',
+    'manager-1on1-feedback-prep', 'freelance-client-scope-creep-guard', 'chronic-overcommitment-no-audit',
+    'memory-name-recall-trainer', 'awkward-small-talk-icebreaker-kit',
+  ];
+  for (const slug of WAVE10_ES_PT_20_SLUGS) {
+    const js = fx.tools[slug].js;
+    for (const locCode of ['es', 'pt']) {
+      const cnt = (js.match(new RegExp('(?:"' + locCode + '"|\\b' + locCode + ')\\s*:', 'g')) || []).length;
+      assert(cnt >= 5, `${slug}: Wave 10 8-lang interactive UX missing >=5 native ${locCode}: blocks (found ${cnt})`);
+      assert(new RegExp(`"${locCode}":\\s*\\{[\\s\\S]*?"resultBadge"\\s*:`).test(js), `${slug}: UI.${locCode} missing localized resultBadge`);
+      assert(new RegExp(`"${locCode}":\\s*\\{[\\s\\S]*?"stepsTitle"\\s*:`).test(js), `${slug}: UI.${locCode} missing localized stepsTitle`);
+    }
+  }
+
   return { newTools: NEW_TOOLS.length, existingUpgraded: EXISTING_FLAGSHIPS.length, bridgeCount: fx.bridgeCount };
 }
 
@@ -704,6 +723,7 @@ function runMutations(base) {
     ['wave8-es-pt-20labs-regression', () => { const m = clone(); m.tools['payday-lifestyle-creep-money-envy-check'].js = m.tools['payday-lifestyle-creep-money-envy-check'].js.replace("['ko', 'zh', 'ja', 'es', 'pt', 'de', 'fr']", "['ko', 'zh', 'ja', 'de', 'fr']"); return m; }],
     ['wellness-tool-ad-suspended-link', () => { const m = clone(); m.tools['cognitive-distortion-reframer'].html += '<a href="/burnout-test/?lang=en">Burnout</a>'; return m; }],
     ['wave9-es-pt-20labs-regression', () => { const m = clone(); m.tools['loneliness-micro-connection-plan'].js = m.tools['loneliness-micro-connection-plan'].js.replace(/"es"\s*:/g, '"xx":'); return m; }],
+    ['wave10-es-pt-20labs-regression', () => { const m = clone(); m.tools['afternoon-slump-recovery-protocol'].js = m.tools['afternoon-slump-recovery-protocol'].js.replace(/"pt"\s*:/g, '"xx":'); return m; }],
   ];
   for (const [name, build] of cases) {
     let caught = false;

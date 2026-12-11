@@ -2,9 +2,9 @@
 
 Updated: 2026-12-11 KST. Release history: `memory/data-check-log.md`; ops loop: `dopabrain-growth-ops`.
 
-## Latest release: 2026-12-11 — P0–P6 Profitability Fix (Bot Shield, 1,857 Legacy Blogs, 265+ Leaks, `app-data`/`personalize` Rebalance & Wave 9 ES/PT)
-- **Bot Shield & Universal `ad-loader.js` (`portal` `e9a0ca1`..`65d95a2` `sw v38`, `root-domain` `fa7e2bf`..`d1aa27a` `sw v19`, 20+9 submodules)**: Deployed `4` Cloudflare WAF `managed_challenge` rules (`f83cd9f6...` preserving `cf.client.bot`/SEO), hardened `ad-loader.js` (`v2026-12-10`), and migrated `67` active HTMLs + **all `1,857` `noindex` portal HTMLs (`0/4,797` raw `adsbygoogle.js`)**.
-- **Funnel, Popular/Personalize Rebalance & Wave 9 Global (`84` 8-Lang Labs)**: Plugged `204` blog CTA/body leaks, `61` tool HTML+`2` JS leaks, `cross-promo.js`, `9` active apps; rebalanced `app-data.js` (`17` suspended `isPopular:false`; `3` flagships `true`) & `personalize.js` (`6` boost hooks->Auto Ads); upgraded `+20` Wave 9 Wellness Labs to native ES/PT (`84` total 8-lang, `40/40` `390x844` + `8/8` live `0px`); synced OSS #13 (`vanilla-ad-bounce-guard` `v1.0.0`) into `llms*.txt` & GH profile. Promoted `62/62` `verify:blog-monetization` + `80/80` `verify:wellness-tools`; `19/19` harness, live WAF/E2E, GSC `518`, IndexNow `15/15` PASS. Review: **2026-12-18** / **2026-12-25..01-08**. Prior `12-09`: Wave 7–8.
+## Latest release: 2026-12-11 — P0–P7 Profitability Fix (`104` 8-Lang Labs, Flagship Story Cards, Latin Guard & Zero Leaks)
+- **Bot Shield & Universal `ad-loader.js` (`portal` `e9a0ca1`..`9db7742` `sw v39`, `root-domain` `fa7e2bf`..`d1aa27a` `sw v19`, `color-blindness` `38eb158`, `white-noise` `7678bc6`, 20+9 submodules)**: Deployed `4` Cloudflare WAF `managed_challenge` rules (`f83cd9f6...`), hardened `ad-loader.js` (`v2026-12-10`), and migrated `67` active + **`1,857` `noindex` portal HTMLs (`0/4,797` raw)**.
+- **Funnel, Story Cards, Latin Guard & Wave 10 (`104` 8-Lang Labs)**: Plugged `265+` leaks + `app-data`/`personalize`; added `1080x1920` Story Cards + 220-lab bridges to `color-blindness` & `white-noise`; fixed `blog-monetization.js` `FOREIGN_LATIN_RE`; upgraded `+20` Wave 10 labs to ES/PT (`104` 8-lang, `44/44` local + `10/10` live `0px`). `verify:blog-monetization` `62/62`, `verify:wellness-tools` `81/81`, `19/19` harness PASS. Review: **2026-12-18** / **2026-12-25..01-08**. Prior `12-09`: Wave 7–8.
 
 ## Target and status
 
