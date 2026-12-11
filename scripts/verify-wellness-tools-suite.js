@@ -637,6 +637,25 @@ function verifySource(fx) {
     }
   }
 
+  const WAVE11_ES_PT_20_SLUGS = [
+    'adhd-body-doubling-session-prep', 'agentic-ai-2027-career-calm-audit', 'allostatic-stress-budgeter',
+    'anger-cooldown-deescalator', 'bedtime-revenge-procrastination-reset', 'borrowed-money-friend-awkward-script',
+    'brain-fog-clarity-checklist', 'breakup-no-contact-anchor', 'burnout-return-to-work-planner',
+    'caffeine-cutoff-sleep-calculator', 'career-burnout-sabbatical-planner', 'chronic-lateness-time-buffer',
+    'claustrophobia-elevator-mri-calm-kit', 'codependency-reset-audit', 'comparison-spiral-detox',
+    'conflict-repair-apology-builder', 'crowded-commute-transit-calm-kit', 'crowded-grocery-store-sensory-kit',
+    'december-social-fatigue-rsvp-filter', 'dental-medical-visit-calm-kit',
+  ];
+  for (const slug of WAVE11_ES_PT_20_SLUGS) {
+    const js = fx.tools[slug].js;
+    for (const locCode of ['es', 'pt']) {
+      const cnt = (js.match(new RegExp('(?:"' + locCode + '"|\\b' + locCode + ')\\s*:', 'g')) || []).length;
+      assert(cnt >= 5, `${slug}: Wave 11 8-lang interactive UX missing >=5 native ${locCode}: blocks (found ${cnt})`);
+      assert(new RegExp(`"${locCode}":\\s*\\{[\\s\\S]*?"resultBadge"\\s*:`).test(js), `${slug}: UI.${locCode} missing localized resultBadge`);
+      assert(new RegExp(`"${locCode}":\\s*\\{[\\s\\S]*?"stepsTitle"\\s*:`).test(js), `${slug}: UI.${locCode} missing localized stepsTitle`);
+    }
+  }
+
   return { newTools: NEW_TOOLS.length, existingUpgraded: EXISTING_FLAGSHIPS.length, bridgeCount: fx.bridgeCount };
 }
 
@@ -724,6 +743,7 @@ function runMutations(base) {
     ['wellness-tool-ad-suspended-link', () => { const m = clone(); m.tools['cognitive-distortion-reframer'].html += '<a href="/burnout-test/?lang=en">Burnout</a>'; return m; }],
     ['wave9-es-pt-20labs-regression', () => { const m = clone(); m.tools['loneliness-micro-connection-plan'].js = m.tools['loneliness-micro-connection-plan'].js.replace(/"es"\s*:/g, '"xx":'); return m; }],
     ['wave10-es-pt-20labs-regression', () => { const m = clone(); m.tools['afternoon-slump-recovery-protocol'].js = m.tools['afternoon-slump-recovery-protocol'].js.replace(/"pt"\s*:/g, '"xx":'); return m; }],
+    ['wave11-es-pt-20labs-regression', () => { const m = clone(); m.tools['adhd-body-doubling-session-prep'].js = m.tools['adhd-body-doubling-session-prep'].js.replace(/"es"\s*:/g, '"xx":'); return m; }],
   ];
   for (const [name, build] of cases) {
     let caught = false;

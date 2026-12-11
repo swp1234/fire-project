@@ -78,7 +78,7 @@
       "trustCompliant": true
     },
     "portal": {
-      "headCommit": "9db7742f4b87c6559576db8dd509acaf187c87bd",
+      "headCommit": "b85ffdf87665c089bca92f5e85bc699f39421c11",
       "branch": "main",
       "auditedAt": "2026-12-11",
       "overflowPx": 0,
@@ -100,9 +100,9 @@
       "trust_issues": 0
     },
     "animal-personality": {
-      "headCommit": "d4316eff01cbcb02b586a2206d942e7dcfb703a6",
+      "headCommit": "11eeb985ad9d7e26c0fff964ceaa2891eef89678",
       "branch": "master",
-      "auditedAt": "2026-12-10",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -154,9 +154,9 @@
       "trustCompliant": true
     },
     "detox-timer": {
-      "headCommit": "fda210ad8680719ea529bef7a6176cf5a9bcfb73",
+      "headCommit": "f8ea2b9f1cabf37c77ee8412c88277557a7ddfaf",
       "branch": "main",
-      "auditedAt": "2026-12-10",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -252,9 +252,9 @@
       "lastAudited": "2026-11-12T10:37:04.089Z"
     },
     "kpop-position": {
-      "headCommit": "dc084125abbf2888c210a39363b063037d9f0837",
+      "headCommit": "09c48c745082d2988f365372327fe3fb105de7cd",
       "branch": "main",
-      "auditedAt": "2026-12-10",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -381,9 +381,9 @@
       "trustCompliant": true
     },
     "root-domain": {
-      "headCommit": "d1aa27a664d0316c4cac7e12586c406333cedc2a",
+      "headCommit": "878df9d55832ce2124e27c13e852c5b33ed8e7e0",
       "branch": "main",
-      "auditedAt": "2026-12-10",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -573,9 +573,9 @@
       "trustCompliant": true
     },
     "fortune-cookie": {
-      "headCommit": "03e994d260ca7ca272037202b5c2218593d94b51",
+      "headCommit": "c495862731c49c92d8fb2324e99b33f6e0033629",
       "branch": "master",
-      "auditedAt": "2026-12-10",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",

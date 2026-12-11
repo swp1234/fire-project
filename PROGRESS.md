@@ -2,9 +2,9 @@
 
 Updated: 2026-12-11 KST. Release history: `memory/data-check-log.md`; ops loop: `dopabrain-growth-ops`.
 
-## Latest release: 2026-12-11 — P0–P7 Profitability Fix (`104` 8-Lang Labs, Flagship Story Cards, Latin Guard & Zero Leaks)
-- **Bot Shield & Universal `ad-loader.js` (`portal` `e9a0ca1`..`9db7742` `sw v39`, `root-domain` `fa7e2bf`..`d1aa27a` `sw v19`, `color-blindness` `38eb158`, `white-noise` `7678bc6`, 20+9 submodules)**: Deployed `4` Cloudflare WAF `managed_challenge` rules (`f83cd9f6...`), hardened `ad-loader.js` (`v2026-12-10`), and migrated `67` active + **`1,857` `noindex` portal HTMLs (`0/4,797` raw)**.
-- **Funnel, Story Cards, Latin Guard & Wave 10 (`104` 8-Lang Labs)**: Plugged `265+` leaks + `app-data`/`personalize`; added `1080x1920` Story Cards + 220-lab bridges to `color-blindness` & `white-noise`; fixed `blog-monetization.js` `FOREIGN_LATIN_RE`; upgraded `+20` Wave 10 labs to ES/PT (`104` 8-lang, `44/44` local + `10/10` live `0px`). `verify:blog-monetization` `62/62`, `verify:wellness-tools` `81/81`, `19/19` harness PASS. Review: **2026-12-18** / **2026-12-25..01-08**. Prior `12-09`: Wave 7–8.
+## Latest release: 2026-12-11 — P0–P8 Profitability Fix (`124` 8-Lang Labs, 6 Flagship Story Cards, OSS #14 & Zero Leaks)
+- **Bot Shield & Universal `ad-loader.js` (`portal` `e9a0ca1`..`b85ffdf` `sw v40`, `root-domain` `fa7e2bf`..`878df9d`, `kpop-position` `09c48c7`, `detox-timer` `f8ea2b9`, `fortune-cookie` `c495862`, `animal-personality` `11eeb98`)**: `4` Cloudflare WAF rules, `ad-loader.js` (`v2026-12-10`), `1,857` `noindex` + `67` active (`0/4,797` raw), OSS #13 (`vanilla-ad-bounce-guard`) + **OSS #14 (`vanilla-focus-timer` `91fd0eb` `v1.0.0`, `7/7` tests, Gist + GH Pages `200`, `llms*.txt` & profile README synced)**.
+- **Funnel, Story Cards, Latin Guard & Wave 11 (`124` 8-Lang Labs)**: Added `1080x1920` Story Cards + 220-lab bridges to `color-blindness`, `white-noise`, `kpop-position`, `detox-timer`, `fortune-cookie`, `animal-personality`; fixed `blog-monetization.js` `FOREIGN_LATIN_RE`; upgraded `+20` Wave 11 labs to ES/PT (`124` 8-lang, `49/49` local + `14/14` live `0px`). `verify-kpop-position`, `verify:blog-monetization` `62/62`, `verify:wellness-tools` `82/82`, `19/19` harness PASS. Review: **2026-12-18** / **2026-12-25..01-08**. Prior `12-09`: Wave 7–8.
 
 ## Target and status
 
