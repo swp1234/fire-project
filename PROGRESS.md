@@ -2,9 +2,9 @@
 
 Updated: 2026-12-11 KST. Release history: `memory/data-check-log.md`; ops loop: `dopabrain-growth-ops`.
 
-## Latest release: 2026-12-11 — P0–P8 Profitability Fix (`124` 8-Lang Labs, 6 Flagship Story Cards, OSS #14 & Zero Leaks)
-- **Bot Shield & Universal `ad-loader.js` (`portal` `e9a0ca1`..`b85ffdf` `sw v40`, `root-domain` `fa7e2bf`..`878df9d`, `kpop-position` `09c48c7`, `detox-timer` `f8ea2b9`, `fortune-cookie` `c495862`, `animal-personality` `11eeb98`)**: `4` Cloudflare WAF rules, `ad-loader.js` (`v2026-12-10`), `1,857` `noindex` + `67` active (`0/4,797` raw), OSS #13 (`vanilla-ad-bounce-guard`) + **OSS #14 (`vanilla-focus-timer` `91fd0eb` `v1.0.0`, `7/7` tests, Gist + GH Pages `200`, `llms*.txt` & profile README synced)**.
-- **Funnel, Story Cards, Latin Guard & Wave 11 (`124` 8-Lang Labs)**: Added `1080x1920` Story Cards + 220-lab bridges to `color-blindness`, `white-noise`, `kpop-position`, `detox-timer`, `fortune-cookie`, `animal-personality`; fixed `blog-monetization.js` `FOREIGN_LATIN_RE`; upgraded `+20` Wave 11 labs to ES/PT (`124` 8-lang, `49/49` local + `14/14` live `0px`). `verify-kpop-position`, `verify:blog-monetization` `62/62`, `verify:wellness-tools` `82/82`, `19/19` harness PASS. Review: **2026-12-18** / **2026-12-25..01-08**. Prior `12-09`: Wave 7–8.
+## Latest release: 2026-12-11 — P0–P9 Profitability Fix (`144` 8-Lang Labs, 23 App 220-Bridges, OSS #14 & Zero Leaks)
+- **Bot Shield & Universal `ad-loader.js` (`portal` `e9a0ca1`..`f131d6f` `sw v41`, `root-domain` `fa7e2bf`..`ae8f664`, `25` apps updated)**: `4` Cloudflare WAF rules, `ad-loader.js` (`v2026-12-10`), `1,857` `noindex` + `67` active (`0/4,797` raw), OSS #13–14 (`vanilla-focus-timer` `91fd0eb` `v1.0.0`, `7/7` tests, Gist/Pages `200`, `llms*.txt` & profile README `144/220` synced).
+- **Funnel, Story Cards, Bridges & Wave 12 (`144` 8-Lang Labs)**: Removed all stale `60 Wellness Labs` bridges across `23` active apps (`220` labs + `sw` bump; `verify:blog-monetization` `63/63`); fixed `locKey()` ES/PT allowlists + upgraded `+20` Wave 12 labs to ES/PT (`144` 8-lang, `46/46` local + `15/15` live `0px`). `verify:wellness-tools` `83/83`, `19/19` harness PASS. Review: **2026-12-18** / **2026-12-25..01-08**. Prior `12-09`: Wave 7–8.
 
 ## Target and status
 

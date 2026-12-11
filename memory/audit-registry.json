@@ -51,9 +51,9 @@
       "trustCompliant": true
     },
     "sebatdon-calc": {
-      "headCommit": "6a0673c986501eed714ba4d1a367cca2d06552eb",
+      "headCommit": "ce9c9bd51919a44f71757ecb55ac642227a69530",
       "branch": "master",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -78,7 +78,7 @@
       "trustCompliant": true
     },
     "portal": {
-      "headCommit": "b85ffdf87665c089bca92f5e85bc699f39421c11",
+      "headCommit": "f131d6fa0a76dd4b18dba211d1edee61791df952",
       "branch": "main",
       "auditedAt": "2026-12-11",
       "overflowPx": 0,
@@ -88,9 +88,9 @@
       "lastAudited": "2026-11-12T10:47:48.464Z"
     },
     "affirmation": {
-      "headCommit": "274cf4a8a852177e2e9b2c0177f8380de22a73b7",
+      "headCommit": "9f88ba03c0b6a9ef4fa19f822499090167af3750",
       "branch": "main",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -145,9 +145,9 @@
       "trustCompliant": true
     },
     "dday-counter": {
-      "headCommit": "a62fcdd4eff9566d220194411d8b05f66de99d7b",
+      "headCommit": "dfcf908a3452b84c76265a8fe23e5c7c9c39ee04",
       "branch": "main",
-      "auditedAt": "2026-12-10",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -261,18 +261,18 @@
       "trustCompliant": true
     },
     "lottery": {
-      "headCommit": "618eef01af2d2adce092660fcf72ae86516a9a22",
+      "headCommit": "19864a44ca226782f8de8871756df3e8ef09ae2f",
       "branch": "main",
-      "auditedAt": "2026-12-10",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
       "trustCompliant": true
     },
     "love-frequency": {
-      "headCommit": "0f2e710bd4b8255052b4c91535d44a826b623a9f",
+      "headCommit": "95cbd1e66f5f30858a9d305468d1af30982ccb8a",
       "branch": "master",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -324,9 +324,9 @@
       "status": "VERIFIED_PASSED"
     },
     "password-generator": {
-      "headCommit": "378ef5ae2d9aed816187d59e17e1fd3880e31c19",
+      "headCommit": "e8b4dc392d0ad0800027925fb70d35892c486560",
       "branch": "master",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -381,7 +381,7 @@
       "trustCompliant": true
     },
     "root-domain": {
-      "headCommit": "878df9d55832ce2124e27c13e852c5b33ed8e7e0",
+      "headCommit": "ae8f664f9f60a1950b98c92da70c9b7f8b6332ab",
       "branch": "main",
       "auditedAt": "2026-12-11",
       "overflowPx": 0,
@@ -400,9 +400,9 @@
       "trustCompliant": true
     },
     "shopping-calc": {
-      "headCommit": "06e8753a0b85156f6538f36e261a49d70e3cd2c2",
+      "headCommit": "9757c1e6ea11f00669c60a10fdf365e8e60587a0",
       "branch": "main",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "trustCompliant": true,
@@ -436,9 +436,9 @@
       "trustCompliant": true
     },
     "tax-refund-preview": {
-      "headCommit": "98b7f95c3b175549158f7651317065a7ab5a6166",
+      "headCommit": "06316d507700355935e1f01aeb99a930439444e9",
       "branch": "main",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -454,9 +454,9 @@
       "trustCompliant": true
     },
     "unit-converter": {
-      "headCommit": "f853302f6e00a514ac31e4449e356c966b802cc4",
+      "headCommit": "e60468fee33f6c84e40807166766fee0758ff238",
       "branch": "main",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -466,9 +466,9 @@
       "trust_issues": 0
     },
     "valentine": {
-      "headCommit": "e60f50a4f2922c39e2a561ada8816036c212e8e4",
+      "headCommit": "589737c0288d5729738a284ed4c324b6ba7ca3d3",
       "branch": "main",
-      "auditedAt": "2026-12-10",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -524,9 +524,9 @@
       "trust_issues": 0
     },
     "love-language": {
-      "headCommit": "b6b9f4af17af5a37159951d25b58e315300783b4",
+      "headCommit": "ab722d13a3e03e5672db81836118472e67f2d4b8",
       "branch": "master",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "trustCompliant": true,
@@ -564,9 +564,9 @@
       "trust_issues": 0
     },
     "name-match": {
-      "headCommit": "82a4b83684ffe6b8c5998f72a566999844c0cb69",
+      "headCommit": "8f5fdf11900ddb0d94ea2b8dbf61b9f8682a20ab",
       "branch": "main",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -582,9 +582,9 @@
       "trustCompliant": true
     },
     "would-you-rather": {
-      "headCommit": "63dc0523023f93b4fa36ae654e295bd6751fe42b",
+      "headCommit": "d2b3e352998cd8855dc672b5f885759597b6c876",
       "branch": "master",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -609,9 +609,9 @@
       "trustCompliant": true
     },
     "red-green-flag": {
-      "headCommit": "92ccc295195bb5784e434c439c191c1b675afb99",
+      "headCommit": "be66f5483a1aeae771f89a1d3706be1f0728e072",
       "branch": "master",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -619,9 +619,9 @@
       "lastAudited": "2026-11-07T11:15:00.000Z"
     },
     "toxic-trait": {
-      "headCommit": "641ad0ebaac5b954c606734e2002ad66d5ec1dfa",
+      "headCommit": "e3b34615ca463259a7ea2f2e762b6259a995391e",
       "branch": "master",
-      "auditedAt": "2026-12-10",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -665,9 +665,9 @@
       "trustCompliant": true
     },
     "bmi-calculator": {
-      "headCommit": "0484c9903d5b250ea1db56f385f1b66d3efb7e49",
+      "headCommit": "c3ae9fd02769ba174f4851d589fcd3af5df1d210",
       "branch": "main",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "trustCompliant": true,
@@ -684,9 +684,9 @@
       "lastAudited": "2026-11-07T09:55:51.177Z"
     },
     "color-palette": {
-      "headCommit": "767d6aeddc773762164198a951a2290e3af72475",
+      "headCommit": "ba94e77e85d7591f8c1fd5adf61747f32fdbba4b",
       "branch": "master",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -793,9 +793,9 @@
       "trustCompliant": true
     },
     "aura-score": {
-      "headCommit": "33ad90103fd2332a6c4e48944873c551bc0bac29",
+      "headCommit": "eb987c0c100444ea20d06955866a0fdff955213b",
       "branch": "master",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -833,18 +833,18 @@
       "lastAudited": "2026-11-07T10:56:00.000Z"
     },
     "soul-age": {
-      "headCommit": "662db412b520272ccc0d2c756bec9f24da8f2954",
+      "headCommit": "c44c96e3d73d7672a9fea1d5b04e59fa6c2d1666",
       "branch": "master",
-      "auditedAt": "2026-12-10",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "trustCompliant": true,
       "status": "VERIFIED_PASSED"
     },
     "pick-me": {
-      "headCommit": "0f988e21af0111f659c4a2f40d3f08a79dbf9111",
+      "headCommit": "9999c5c79d4993240ae97874409f6f77557471bf",
       "branch": "master",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -860,9 +860,9 @@
       "status": "VERIFIED_PASSED"
     },
     "villain-origin": {
-      "headCommit": "0a4ee69a9d1b97637cc82248c8d46255f5d0e218",
+      "headCommit": "336acebfb9f40b4353885b2791d3aa3c32853a16",
       "branch": "master",
-      "auditedAt": "2026-12-10",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -872,9 +872,9 @@
       "trust_issues": 0
     },
     "ick-factor": {
-      "headCommit": "f9399dc68f7bc22eb3bcb30a495d9086df43b19c",
+      "headCommit": "d4d5354afcce3480a42fd8052e614d135680c99f",
       "branch": "master",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -884,9 +884,9 @@
       "trust_issues": 0
     },
     "life-in-numbers": {
-      "headCommit": "f5caa88a2646187159f0b096faa5d32779668774",
+      "headCommit": "4ddb0916fcfc9ea3e5fef1bd46e8a1831b4ff892",
       "branch": "master",
-      "auditedAt": "2026-12-06",
+      "auditedAt": "2026-12-11",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",

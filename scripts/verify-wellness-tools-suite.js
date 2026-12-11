@@ -656,6 +656,29 @@ function verifySource(fx) {
     }
   }
 
+  const WAVE12_ES_PT_20_SLUGS = [
+    'difficult-phone-call-starter', 'driving-highway-anxiety-calm-kit', 'dry-january-urge-surf-companion',
+    'dual-n-back-focus-warmup', 'emotional-validation-reframer', 'flying-turbulence-calm-protocol',
+    'friendship-drift-repair-planner', 'grief-loss-wave-companion', 'group-chat-drama-mute-boundary',
+    'guilt-vs-responsibility-filter', 'half-finished-side-project-picker', 'health-checkup-appointment-calm',
+    'holiday-spending-financial-calm-reset', 'hyperfocus-exit-transition-cue', 'in-law-holiday-boundary-prep',
+    'january-back-to-work-sunday-reset', 'meeting-fatigue-recovery-scheduler', 'meeting-note-action-distiller',
+    'mental-clarity-weekly-review', 'morning-energy-architect',
+  ];
+  for (const slug of WAVE12_ES_PT_20_SLUGS) {
+    const js = fx.tools[slug].js;
+    for (const locCode of ['es', 'pt']) {
+      const cnt = (js.match(new RegExp('(?:"' + locCode + '"|\\b' + locCode + ')\\s*:', 'g')) || []).length;
+      assert(cnt >= 5, `${slug}: Wave 12 8-lang interactive UX missing >=5 native ${locCode}: blocks (found ${cnt})`);
+      assert(new RegExp(`"${locCode}":\\s*\\{[\\s\\S]*?"resultBadge"\\s*:`).test(js), `${slug}: UI.${locCode} missing localized resultBadge`);
+      assert(new RegExp(`"${locCode}":\\s*\\{[\\s\\S]*?"stepsTitle"\\s*:`).test(js), `${slug}: UI.${locCode} missing localized stepsTitle`);
+    }
+    const lk = js.match(/function locKey\s*\(\)\s*\{\s*return\s*\[([^\]]+)\]/);
+    if (lk) {
+      assert(lk[1].includes("'es'") && lk[1].includes("'pt'"), `${slug}: locKey() missing 'es' or 'pt'`);
+    }
+  }
+
   return { newTools: NEW_TOOLS.length, existingUpgraded: EXISTING_FLAGSHIPS.length, bridgeCount: fx.bridgeCount };
 }
 
@@ -726,7 +749,7 @@ function runMutations(base) {
     ['wellness-lab-missing-share-btn', () => { const m = clone(); m.wellnessLabHtml = m.wellnessLabHtml.replace('id="labShareBtn"', 'id="removedShareBtn"'); return m; }],
     ['wellness-lab-bundle-bloat', () => { const m = clone(); m.wellnessLabJs += '\n// ' + 'x'.repeat(25000); return m; }],
     ['calm-pacer-synthetic-leak', () => { const m = clone(); m.calmPacerJs += '\n// page_engage'; return m; }],
-    ['sprint2-6lang-interactive-regression', () => { const m = clone(); m.tools['morning-energy-architect'].js = m.tools['morning-energy-architect'].js.replace(/\bfr\s*:/g, 'xx:'); return m; }],
+    ['sprint2-6lang-interactive-regression', () => { const m = clone(); m.tools['morning-energy-architect'].js = m.tools['morning-energy-architect'].js.replace(/(?:"fr"|\bfr)\s*:/g, '"xx":'); return m; }],
     ['wave2-24labs-6lang-regression', () => { const m = clone(); m.tools['loneliness-micro-connection-plan'].js = m.tools['loneliness-micro-connection-plan'].js.replace(/"fr"\s*:/g, '"xx":'); return m; }],
     ['wave3-24labs-6lang-regression', () => { const m = clone(); m.tools['afternoon-slump-recovery-protocol'].js = m.tools['afternoon-slump-recovery-protocol'].js.replace(/"fr"\s*:/g, '"xx":'); return m; }],
     ['wave4-30labs-6lang-regression', () => { const m = clone(); m.tools['salary-negotiation-nerves-prep'].js = m.tools['salary-negotiation-nerves-prep'].js.replace(/"fr"\s*:/g, '"xx":'); return m; }],
@@ -744,6 +767,7 @@ function runMutations(base) {
     ['wave9-es-pt-20labs-regression', () => { const m = clone(); m.tools['loneliness-micro-connection-plan'].js = m.tools['loneliness-micro-connection-plan'].js.replace(/"es"\s*:/g, '"xx":'); return m; }],
     ['wave10-es-pt-20labs-regression', () => { const m = clone(); m.tools['afternoon-slump-recovery-protocol'].js = m.tools['afternoon-slump-recovery-protocol'].js.replace(/"pt"\s*:/g, '"xx":'); return m; }],
     ['wave11-es-pt-20labs-regression', () => { const m = clone(); m.tools['adhd-body-doubling-session-prep'].js = m.tools['adhd-body-doubling-session-prep'].js.replace(/"es"\s*:/g, '"xx":'); return m; }],
+    ['wave12-es-pt-20labs-regression', () => { const m = clone(); m.tools['difficult-phone-call-starter'].js = m.tools['difficult-phone-call-starter'].js.replace(/"pt"\s*:/g, '"xx":'); return m; }],
   ];
   for (const [name, build] of cases) {
     let caught = false;

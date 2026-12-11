@@ -491,6 +491,15 @@ function verifySource(fx) {
     }
   }
 
+  // 13. Non-suspended active apps must not retain stale "60 FREE WELLNESS LABS" bridge copy
+  for (const [slug, html] of Object.entries(fx.activeApps || {})) {
+    if (blockedBoostSet.has(slug)) continue;
+    assert(
+      !/\b60\s+(?:FREE\s+WELLNESS\s+LABS|free\s+Wellness\s+Labs|Wellness\s+Labs)\b/i.test(html),
+      `Active app ${slug} still contains stale "60 Wellness Labs" bridge copy`
+    );
+  }
+
   return {
     blogsChecked: Object.keys(fx.blogs).length,
     curatedCount,
@@ -572,6 +581,7 @@ function runMutations(base) {
     ['curated-blog-body-suspended-leak', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: `${base.blogs[firstCuratedKey]}\n<a href="/emotional-age/?lang=en">EQ Test</a>` } }],
     ['app-data-suspended-popular-leak', { ...base, appDataJs: base.appDataJs.replace(/(id:\s*'dream-fortune'[\s\S]{0,600}?isPopular:\s*)false/, '$1true') }],
     ['personalize-suspended-boost-leak', { ...base, personalizeJs: base.personalizeJs.replace("'fortune-cookie'", "'daily-tarot'") }],
+    ['active-app-stale-60-wellness-bridge', { ...base, activeApps: { ...base.activeApps, affirmation: `${base.activeApps.affirmation}\n<span>60 FREE WELLNESS LABS</span>` } }],
   ];
 
   for (const [name, mutated] of cases) {
