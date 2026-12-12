@@ -1,10 +1,9 @@
 # DopaBrain current status
 
-Updated: 2026-12-11 KST. Release history: `memory/data-check-log.md`; ops loop: `dopabrain-growth-ops`.
+Updated: 2026-12-12 KST. Release history: `memory/data-check-log.md`; ops loop: `dopabrain-growth-ops`.
 
-## Latest release: 2026-12-11 — P0–P9 Profitability Fix (`144` 8-Lang Labs, 23 App 220-Bridges, OSS #14 & Zero Leaks)
-- **Bot Shield & Universal `ad-loader.js` (`portal` `e9a0ca1`..`f131d6f` `sw v41`, `root-domain` `fa7e2bf`..`ae8f664`, `25` apps updated)**: `4` Cloudflare WAF rules, `ad-loader.js` (`v2026-12-10`), `1,857` `noindex` + `67` active (`0/4,797` raw), OSS #13–14 (`vanilla-focus-timer` `91fd0eb` `v1.0.0`, `7/7` tests, Gist/Pages `200`, `llms*.txt` & profile README `144/220` synced).
-- **Funnel, Story Cards, Bridges & Wave 12 (`144` 8-Lang Labs)**: Removed all stale `60 Wellness Labs` bridges across `23` active apps (`220` labs + `sw` bump; `verify:blog-monetization` `63/63`); fixed `locKey()` ES/PT allowlists + upgraded `+20` Wave 12 labs to ES/PT (`144` 8-lang, `46/46` local + `15/15` live `0px`). `verify:wellness-tools` `83/83`, `19/19` harness PASS. Review: **2026-12-18** / **2026-12-25..01-08**. Prior `12-09`: Wave 7–8.
+## Latest release: 2026-12-12 — Wave P10 (`164` 8-Lang Labs, 4 Core Flagship 220-Bridges & OSS #15)
+- **Wave 13 ES/PT & Flagship Bridges (`portal` `689340e` `sw v42`, `root-domain` `af2bb23`, `stress-check` `f9c627d`, `hsp-test` `cc0d086`, `future-self` `8bb260e`, `iq-test` `093ce2a`)**: `+20` Wave 13 labs upgraded to native ES/PT (`164/220` 8-lang, `3` `locKey()` fixed, `verify:wellness-tools` `84/84`), `220 FREE WELLNESS LABS` bridges (`data-preserve-lang`, SW bumped, `verify-future-self-funnel` synced) on 4 highest-RPM flagships, MIT OSS #15 `swp1234/vanilla-color-jnd` (`2318bbd` `v1.0.0`, `8/8` tests, Gist/Pages `200`, `llms*.txt` & profile README `164/220` & `15/15`). Verified `45/45` local (`0px`), `13/13` suites PASS, `7/7` Pages `built`, CF purged, `14/14` live (`0` ad leaks). Review: **2026-12-19** / **2026-12-26..01-09**. Prior `12-11` (`8a58342`): P0–P9 (`144` 8-lang, `23` active bridges, OSS #14).
 
 ## Target and status
 

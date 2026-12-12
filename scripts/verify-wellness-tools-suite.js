@@ -679,6 +679,29 @@ function verifySource(fx) {
     }
   }
 
+  const WAVE13_ES_PT_20_SLUGS = [
+    'needle-blood-draw-faint-calm-kit', 'new-city-adult-friendship-plan', 'new-job-onboarding-overwhelm-plan',
+    'new-parent-sleep-sanity-plan', 'night-shift-circadian-anchor', 'nvc-conflict-script-builder',
+    'overstimulation-quiet-corner-plan', 'parent-adult-child-boundary-plan', 'partner-chore-fairness-reset',
+    'perfectionist-inbox-triage-lab', 'perfectionist-parenting-guilt-reset', 'performance-review-nerves-prep',
+    'phone-call-voicemail-dread-reset', 'phone-scroll-friction-builder', 'podcast-background-noise-focus-audit',
+    'popcorn-brain-2027-dopamine-reset', 'pre-travel-early-flight-sleep-plan', 'quiet-quitting-energy-boundary-audit',
+    'quitters-day-january-habit-rescue', 'racing-mind-bedtime-worry-shelf',
+  ];
+  for (const slug of WAVE13_ES_PT_20_SLUGS) {
+    const js = fx.tools[slug].js;
+    for (const locCode of ['es', 'pt']) {
+      const cnt = (js.match(new RegExp('(?:"' + locCode + '"|\\b' + locCode + ')\\s*:', 'g')) || []).length;
+      assert(cnt >= 5, `${slug}: Wave 13 8-lang interactive UX missing >=5 native ${locCode}: blocks (found ${cnt})`);
+      assert(new RegExp(`"${locCode}":\\s*\\{[\\s\\S]*?"resultBadge"\\s*:`).test(js), `${slug}: UI.${locCode} missing localized resultBadge`);
+      assert(new RegExp(`"${locCode}":\\s*\\{[\\s\\S]*?"stepsTitle"\\s*:`).test(js), `${slug}: UI.${locCode} missing localized stepsTitle`);
+    }
+    const lk = js.match(/function locKey\s*\(\)\s*\{\s*return\s*\[([^\]]+)\]/);
+    if (lk) {
+      assert(lk[1].includes("'es'") && lk[1].includes("'pt'"), `${slug}: locKey() missing 'es' or 'pt'`);
+    }
+  }
+
   return { newTools: NEW_TOOLS.length, existingUpgraded: EXISTING_FLAGSHIPS.length, bridgeCount: fx.bridgeCount };
 }
 
@@ -768,6 +791,7 @@ function runMutations(base) {
     ['wave10-es-pt-20labs-regression', () => { const m = clone(); m.tools['afternoon-slump-recovery-protocol'].js = m.tools['afternoon-slump-recovery-protocol'].js.replace(/"pt"\s*:/g, '"xx":'); return m; }],
     ['wave11-es-pt-20labs-regression', () => { const m = clone(); m.tools['adhd-body-doubling-session-prep'].js = m.tools['adhd-body-doubling-session-prep'].js.replace(/"es"\s*:/g, '"xx":'); return m; }],
     ['wave12-es-pt-20labs-regression', () => { const m = clone(); m.tools['difficult-phone-call-starter'].js = m.tools['difficult-phone-call-starter'].js.replace(/"pt"\s*:/g, '"xx":'); return m; }],
+    ['wave13-es-pt-20labs-regression', () => { const m = clone(); m.tools['needle-blood-draw-faint-calm-kit'].js = m.tools['needle-blood-draw-faint-calm-kit'].js.replace(/"es"\s*:/g, '"xx":'); return m; }],
   ];
   for (const [name, build] of cases) {
     let caught = false;

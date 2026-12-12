@@ -94,7 +94,7 @@ function verifySource(fixture) {
   assert(writeIndex >= 0 && successIndex > writeIndex && shareIndex > successIndex, 'Clipboard share is recorded before success');
 
   const cached = [...sw.matchAll(/'\/future-self\/([^']+)'/g)].map(match => match[1]);
-  assert(sw.includes("const CACHE_NAME = 'future-self-v4-harmony26'"), 'Future Self service-worker cache version is stale');
+  assert(sw.includes("const CACHE_NAME = 'future-self-v5-bridge220'"), 'Future Self service-worker cache version is stale');
   assert(!cached.includes('js/quiz-data.js'), 'Service worker caches a nonexistent quiz-data file');
   for (const lang of LANGS) assert(cached.includes(`js/locales/${lang}.json`), `Service worker omits ${lang} locale`);
   for (const relative of cached) assert(fs.existsSync(path.join(APP, ...relative.split('/'))), `Service worker asset is missing: ${relative}`);
@@ -129,7 +129,7 @@ function runMutations(baseline) {
     ['auto-start-removed', 'Linked auto-start contract is missing', value => { value.appJs=value.appJs.replace("if (ENTRY_QUERY.get('start') === '1') startJourney('linked');", ''); }],
     ['result-privacy-leak', 'Result type or score leaks', value => { value.appJs=value.appJs.replace("question_count: MOMENTS.length,", "result_type: winner,\n            question_count: MOMENTS.length,"); }],
     ['premature-share', 'Clipboard share is recorded before success', value => { value.appJs=value.appJs.replace("navigator.clipboard.writeText('https://dopabrain.com/future-self/').then(() => {", "if (typeof gtag === 'function') gtag('event', 'share', { method: 'clipboard', app_name: 'future-self' });\n    navigator.clipboard.writeText('https://dopabrain.com/future-self/').then(() => {"); }],
-    ['stale-service-worker', 'Future Self service-worker cache version is stale', value => { value.sw=value.sw.replace('future-self-v4-harmony26','future-self-v3'); }],
+    ['stale-service-worker', 'Future Self service-worker cache version is stale', value => { value.sw=value.sw.replace('future-self-v5-bridge220','future-self-v3'); }],
     ['missing-locale-cache', 'Service worker omits fr locale', value => { value.sw=value.sw.replace("    '/future-self/js/locales/fr.json',\n", ''); }],
     ['broken-primary-cta', 'Primary guide CTA does not auto-start', value => { value.guide=value.guide.replace('/future-self/?lang=ko&start=1&source=future_self_guide_primary','/portal/'); }],
     ['tracking-too-easy', 'Qualified CTA exposure contract is incomplete', value => { value.guide=value.guide.replace('entry.intersectionRatio>=0.5','entry.intersectionRatio>=0'); }],
