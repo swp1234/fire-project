@@ -793,7 +793,9 @@ function verifySource(fx) {
     }
   }
   assert(fx.storyJs.includes('225 Free Interactive Wellness Labs') && !fx.storyJs.includes('50 Free Interactive Wellness Labs'), 'tool-story-card.js FOOTER_TAGLINES must cite 225 Wellness Labs');
-  const staleLabRe = /\b(170|183|190|200|210|220)\+?\s*(?:Free\s+Tools|(?:free\s+|interactive\s+)?(?:mental\s+)?(?:wellness|mind)\s+(?:labs?|tools?))\b/i;
+  assert(fx.storyJs.includes('SAVED_LABELS') && fx.storyJs.includes("'btn-story-card'") && fx.storyJs.includes("'love-language'") && fx.storyJs.includes("'life-in-numbers'"), 'tool-story-card.js missing SAVED_LABELS, label sync, or Wave P19 extractors');
+  assert(/"@type"\s*:\s*"FAQPage"/.test(fx.emotionRegHtml), 'emotion-regulation-planner.html missing FAQPage JSON-LD schema');
+  const staleLabRe = /\b(50|60|170|183|190|200|210|220)\+?\s*(?:Free\s+Tools|(?:free\s+|interactive\s+|browser-private\s+)?(?:mental\s+)?(?:wellness|mind)\s+(?:labs?|tools?))\b/i;
   const staleToolPages = [];
   for (const [slug, t] of Object.entries(fx.tools || {})) {
     if (staleLabRe.test(t.html || '')) staleToolPages.push(slug);
@@ -899,6 +901,8 @@ function runMutations(base) {
     ['wave16-custom-15labs-es-pt-regression', () => { const m = clone(); m.tools['perfectionism-loop-decoder'].js = m.tools['perfectionism-loop-decoder'].js.replace(/\bes\s*:/g, 'xx:'); return m; }],
     ['story-card-stale-50-labs', () => { const m = clone(); m.storyJs = m.storyJs.replace('225 Free Interactive Wellness Labs', '50 Free Interactive Wellness Labs'); return m; }],
     ['tool-stale-lab-count', () => { const m = clone(); if (m.existing['dopamine-detox-protocol']) { m.existing['dopamine-detox-protocol'] += '<span>220 Free Tools</span>'; } else { m.tools['decision-matrix'] = { html: '<span>220 Free Tools</span>', js: '' }; } return m; }],
+    ['emotion-reg-faqpage-removed', () => { const m = clone(); m.emotionRegHtml = m.emotionRegHtml.replace(/"@type"\s*:\s*"FAQPage"/g, '"@type":"Removed"'); return m; }],
+    ['story-card-saved-labels-or-p19-removed', () => { const m = clone(); m.storyJs = m.storyJs.replaceAll('SAVED_LABELS', 'REMOVED_LABELS'); return m; }],
   ];
   for (const [name, build] of cases) {
     let caught = false;

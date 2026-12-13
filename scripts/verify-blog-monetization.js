@@ -502,13 +502,19 @@ function verifySource(fx) {
     }
   }
 
-  // 13. Non-suspended active apps must not retain stale "60 FREE WELLNESS LABS" bridge copy
+  // 13. Non-suspended active apps must not retain stale "60 FREE WELLNESS LABS" bridge copy, suspended links, or SVG JSON-LD images
   for (const [slug, html] of Object.entries(fx.activeApps || {})) {
     if (blockedBoostSet.has(slug)) continue;
     assert(
-      !/\b60\s+(?:FREE\s+WELLNESS\s+LABS|free\s+Wellness\s+Labs|Wellness\s+Labs)\b/i.test(html),
+      !/\b60\s+(?:FREE\s+WELLNESS\s+LABS|free\s+Wellness\s+Labs|free\s+Mental\s+Wellness\s+Labs|Wellness\s+Labs)\b/i.test(html),
       `Active app ${slug} still contains stale "60 Wellness Labs" bridge copy`
     );
+    if (slug !== 'portal' && slug !== 'root-domain') {
+      for (const hm of html.matchAll(/href=["'](?:https:\/\/dopabrain\.com)?\/([a-z0-9-]+)\//gi)) {
+        assert(!blockedBoostSet.has(hm[1]), `Active app ${slug} links to suspended/ad-suspended app /${hm[1]}/`);
+      }
+      assert(!/"image"\s*:\s*"[^"]+\.svg"/i.test(html), `Active app ${slug} JSON-LD "image" uses SVG instead of verified PNG`);
+    }
   }
 
   // 14. Portal sub-hubs (tests/mbti) zero noindex leaks + blog-monetization 225 unification & Dec 2026 new5 chain
@@ -523,6 +529,10 @@ function verifySource(fx) {
   }
   const faqPageCount = Object.values(fx.blogs).filter((html) => /"@type"\s*:\s*"FAQPage"/.test(html)).length;
   assert(faqPageCount >= 210, `Expected >=210 sitemap blogs with FAQPage schema, got ${faqPageCount}`);
+  const lowHreflangBlogs = Object.entries(fx.blogs)
+    .filter(([, h]) => (h.match(/hreflang="/gi) || []).length < 2)
+    .map(([k]) => k);
+  assert(lowHreflangBlogs.length === 0, `Sitemap blog(s) missing self + x-default hreflang: ${lowHreflangBlogs.slice(0, 5).join(', ')}`);
   assert(!/\b220\+?\s+(?:Free\s+Wellness|browser-private\s+wellness)/i.test(fx.portalIndex), 'portal/index.html still contains stale 220+ wellness count');
   assert(!/Wellness\s+Lab\s*\(\s*220\s*\)/i.test(fx.portalGamesHub || ''), 'portal/games/index.html still contains stale Wellness Lab (220)');
   const staleBlogLabs = Object.entries(fx.blogs)
@@ -627,6 +637,9 @@ function runMutations(base) {
     ['portal-index-stale-220', { ...base, portalIndex: base.portalIndex.replace(/225\+\s+Free\s+Wellness/g, '220+ Free Wellness') }],
     ['portal-games-stale-220', { ...base, portalGamesHub: (base.portalGamesHub || '').replace(/Wellness Lab \(225\)/g, 'Wellness Lab (220)') }],
     ['blog-stale-wellness-count', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: `${base.blogs[firstCuratedKey]}\n<a href="/portal/tools/wellness-lab.html">220 Wellness Labs</a>` } }],
+    ['active-app-suspended-link-leak', { ...base, activeApps: { ...base.activeApps, 'name-match': `${base.activeApps['name-match']}\n<a href="/mbti-love/">MBTI Love</a>` } }],
+    ['active-app-svg-jsonld-image', { ...base, activeApps: { ...base.activeApps, affirmation: base.activeApps.affirmation.replace(/affirmation\.png"/g, 'icon-512.svg"') } }],
+    ['blog-low-hreflang-regression', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: base.blogs[firstCuratedKey].replace(/hreflang="/gi, 'data-removed="') } }],
   ];
 
   for (const [name, mutated] of cases) {
