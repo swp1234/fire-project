@@ -138,6 +138,7 @@ function loadFixture() {
     rootSw: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'sw.js'), 'utf8'),
     portalSw: fs.readFileSync(path.join(PORTAL_DIR, 'sw.js'), 'utf8'),
     portalIndex: fs.readFileSync(path.join(PORTAL_DIR, 'index.html'), 'utf8'),
+    portalGamesHub: fs.readFileSync(path.join(PORTAL_DIR, 'games', 'index.html'), 'utf8'),
     portalTestsHub: fs.readFileSync(path.join(PORTAL_DIR, 'tests', 'index.html'), 'utf8'),
     portalMbtiHub: fs.readFileSync(path.join(PORTAL_DIR, 'mbti', 'index.html'), 'utf8'),
     portalI18nJs: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'i18n.js'), 'utf8'),
@@ -522,9 +523,15 @@ function verifySource(fx) {
   }
   const faqPageCount = Object.values(fx.blogs).filter((html) => /"@type"\s*:\s*"FAQPage"/.test(html)).length;
   assert(faqPageCount >= 210, `Expected >=210 sitemap blogs with FAQPage schema, got ${faqPageCount}`);
-  for (const slug of ['iq-test', 'stress-type', 'kpop-position', 'detox-timer', 'white-noise', 'color-blindness', 'affirmation', 'fortune-cookie']) {
-    const html = (fx.activeApps || {})[slug] || '';
-    assert(!/\b220\s+(?:FREE\s+WELLNESS\s+LABS|browser-local\s+Wellness\s+Labs)/i.test(html), `Flagship app ${slug} retains stale 220 Wellness Labs bridge`);
+  assert(!/\b220\+?\s+(?:Free\s+Wellness|browser-private\s+wellness)/i.test(fx.portalIndex), 'portal/index.html still contains stale 220+ wellness count');
+  assert(!/Wellness\s+Lab\s*\(\s*220\s*\)/i.test(fx.portalGamesHub || ''), 'portal/games/index.html still contains stale Wellness Lab (220)');
+  const staleBlogLabs = Object.entries(fx.blogs)
+    .filter(([, h]) => /\b(1[5-9]\d|2[01]\d|220)\+?\s*(?:free\s+|interactive\s+)?(?:mental\s+)?(?:wellness|mind)\s+(?:labs?|tools?)/i.test(h))
+    .map(([k]) => k);
+  assert(staleBlogLabs.length === 0, `Sitemap blog(s) retain stale wellness lab count: ${staleBlogLabs.slice(0, 5).join(', ')}`);
+  for (const [slug, html] of Object.entries(fx.activeApps || {})) {
+    if (blockedBoostSet.has(slug) || slug === 'portal' || slug === 'root-domain') continue;
+    assert(!/\b220\+?\s+(?:FREE\s+|free\s+|browser-local\s+|Mental\s+)?Wellness\s+Labs?\b/i.test(html), `Active app ${slug} retains stale 220 Wellness Labs bridge`);
   }
 
   return {
@@ -617,6 +624,9 @@ function runMutations(base) {
     ['bm-missing-new5-companion', { ...base, bmJs: base.bmJs.replace(/ai-prompt-fatigue-human-thinking-reset/g, 'removed-new5-slug') }],
     ['faqpage-coverage-drop', { ...base, blogs: Object.fromEntries(Object.entries(base.blogs).map(([k, v]) => [k, v.replace(/"FAQPage"/g, '"WebPage"')])) }],
     ['flagship-stale-220-bridge', { ...base, activeApps: { ...base.activeApps, 'iq-test': `${base.activeApps['iq-test']}\n<span>220 FREE WELLNESS LABS</span>` } }],
+    ['portal-index-stale-220', { ...base, portalIndex: base.portalIndex.replace(/225\+\s+Free\s+Wellness/g, '220+ Free Wellness') }],
+    ['portal-games-stale-220', { ...base, portalGamesHub: (base.portalGamesHub || '').replace(/Wellness Lab \(225\)/g, 'Wellness Lab (220)') }],
+    ['blog-stale-wellness-count', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: `${base.blogs[firstCuratedKey]}\n<a href="/portal/tools/wellness-lab.html">220 Wellness Labs</a>` } }],
   ];
 
   for (const [name, mutated] of cases) {
