@@ -803,6 +803,9 @@ function verifySource(fx) {
     if (!/property=["']og:image:width["']/i.test(html) || !/name=["']twitter:image["']/i.test(html) || !/"image"\s*:\s*"https:\/\/dopabrain\.com\/portal\/img\/og\/[^"]+\.png"/i.test(html) || !/"inLanguage"\s*:/i.test(html)) {
       missingRichMetaTools.push(slug);
     }
+    if (!/rel=["']apple-touch-icon["']/i.test(html) || !/name=["']theme-color["']/i.test(html) || !/application\/rss\+xml/i.test(html)) {
+      missingRichMetaTools.push(slug + '(pwa/rss)');
+    }
   };
   for (const [slug, t] of Object.entries(fx.tools || {})) {
     if (staleLabRe.test(t.html || '')) staleToolPages.push(slug);
@@ -914,6 +917,7 @@ function runMutations(base) {
     ['emotion-reg-faqpage-removed', () => { const m = clone(); m.emotionRegHtml = m.emotionRegHtml.replace(/"@type"\s*:\s*"FAQPage"/g, '"@type":"Removed"'); return m; }],
     ['story-card-saved-labels-or-p19-removed', () => { const m = clone(); m.storyJs = m.storyJs.replaceAll('SAVED_LABELS', 'REMOVED_LABELS'); return m; }],
     ['tool-missing-rich-result-meta', () => { const m = clone(); m.tools['cognitive-distortion-reframer'].html = m.tools['cognitive-distortion-reframer'].html.replace(/property=["']og:image:width["']/gi, 'property="og:removed"'); return m; }],
+    ['tool-missing-pwa-or-rss-meta', () => { const m = clone(); m.tools['cognitive-distortion-reframer'].html = m.tools['cognitive-distortion-reframer'].html.replace(/name=["']theme-color["']/gi, 'name="removed-theme"'); return m; }],
   ];
   for (const [name, build] of cases) {
     let caught = false;

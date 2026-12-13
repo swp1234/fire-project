@@ -67,6 +67,13 @@ function loadFixture() {
     if (fs.existsSync(hp)) blogHubs[loc] = fs.readFileSync(hp, 'utf8');
   }
 
+  const mbtiPages = {};
+  const mbtiDir = path.join(PORTAL_DIR, 'mbti');
+  for (const fn of fs.readdirSync(mbtiDir).sort()) {
+    if (!fn.endsWith('.html') || fn === 'index.html') continue;
+    mbtiPages[fn] = fs.readFileSync(path.join(mbtiDir, fn), 'utf8');
+  }
+
   const noindexBlogSet = new Set();
   const blogRootDir = path.join(PORTAL_DIR, 'blog');
   const collectNoindex = (dirPath, prefix) => {
@@ -150,6 +157,8 @@ function loadFixture() {
     llmsFullTxt: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'llms-full.txt'), 'utf8'),
     blogs,
     blogHubs,
+    mbtiPages,
+    mbtiEnhancerJs: fs.readFileSync(path.join(PORTAL_DIR, 'mbti', 'type-page-enhancer.js'), 'utf8'),
     noindexBlogSet,
     hasStrayLangDir: fs.existsSync(path.join(PORTAL_DIR, 'blog', '{lang}')),
     rootBlogHub: fs.readFileSync(path.join(PORTAL_DIR, 'blog', 'index.html'), 'utf8'),
@@ -515,6 +524,15 @@ function verifySource(fx) {
         assert(!blockedBoostSet.has(hm[1]), `Active app ${slug} links to suspended/ad-suspended app /${hm[1]}/`);
       }
       assert(!/"image"\s*:\s*"[^"]+\.svg"/i.test(html), `Active app ${slug} JSON-LD "image" uses SVG instead of verified PNG`);
+      assert(
+        /property=["']og:image:width["'][^>]*content=["']1200["']|content=["']1200["'][^>]*property=["']og:image:width["']/i.test(html) &&
+          /property=["']og:image:height["'][^>]*content=["']630["']|content=["']630["'][^>]*property=["']og:image:height["']/i.test(html),
+        `Active app ${slug} missing 1200x630 og:image dimensions`
+      );
+      assert(/name=["']twitter:image["']/i.test(html), `Active app ${slug} missing twitter:image`);
+      assert(/rel=["']apple-touch-icon["']/i.test(html), `Active app ${slug} missing apple-touch-icon`);
+      assert(/name=["']theme-color["']/i.test(html), `Active app ${slug} missing theme-color`);
+      assert(/property=["']og:image:type["']/i.test(html), `Active app ${slug} missing og:image:type`);
     }
   }
 
@@ -560,6 +578,52 @@ function verifySource(fx) {
   for (const [slug, html] of Object.entries(fx.activeApps || {})) {
     if (blockedBoostSet.has(slug) || slug === 'portal' || slug === 'root-domain') continue;
     assert(!/\b220\+?\s+(?:FREE\s+|free\s+|browser-local\s+|Mental\s+)?Wellness\s+Labs?\b/i.test(html), `Active app ${slug} retains stale 220 Wellness Labs bridge`);
+  }
+
+  // 15. Wave P28 & P32: 16 MBTI type pages (rich meta + Wellness Lab bridge + inLanguage), 18 portal hubs, 213 blog skip-links
+  const mbtiEntries = Object.entries(fx.mbtiPages || {});
+  assert(mbtiEntries.length === 16, `Expected 16 MBTI type pages, got ${mbtiEntries.length}`);
+  for (const [fn, html] of mbtiEntries) {
+    assert(/"@type"\s*:\s*"BreadcrumbList"/.test(html), `MBTI page ${fn} missing BreadcrumbList JSON-LD`);
+    assert(/"inLanguage"/i.test(html), `MBTI page ${fn} missing Article inLanguage`);
+    assert(/\/portal\/tools\//i.test(html), `MBTI page ${fn} missing Wellness Lab CTA bridge`);
+    assert(/property=["']og:image:width["'][^>]*content=["']1200["']/i.test(html), `MBTI page ${fn} missing 1200px og:image:width`);
+    assert(/name=["']twitter:image["']/i.test(html), `MBTI page ${fn} missing twitter:image`);
+    assert(/rel=["']apple-touch-icon["']/i.test(html) && /name=["']theme-color["']/i.test(html) && /application\/rss\+xml/i.test(html), `MBTI page ${fn} missing apple-touch-icon, theme-color, or RSS discovery`);
+    assert(!/"logo"\s*:\s*\{[^}]*\.svg|"logo"\s*:\s*"[^"]+\.svg"/i.test(html), `MBTI page ${fn} JSON-LD publisher logo still uses SVG`);
+  }
+  assert(/\/portal\/tools\//i.test(fx.mbtiEnhancerJs), 'mbti/type-page-enhancer.js missing Wellness Lab funnel bridge');
+  assert(/\.skip-link\b/.test(fx.bmCss), 'blog-monetization.css missing .skip-link WCAG rule');
+  const blogsMissingSkip = Object.entries(fx.blogs)
+    .filter(([, h]) => !/class=["'][^"']*\bskip(?:-link)?\b/i.test(h))
+    .map(([k]) => k);
+  assert(blogsMissingSkip.length === 0, `Sitemap blog(s) missing WCAG skip-link: ${blogsMissingSkip.slice(0, 5).join(', ')}`);
+  const blogsMissingRssOrPwa = Object.entries(fx.blogs)
+    .filter(([, h]) => !/application\/rss\+xml/i.test(h) || !/rel=["']apple-touch-icon["']/i.test(h) || !/name=["']theme-color["']/i.test(h))
+    .map(([k]) => k);
+  assert(blogsMissingRssOrPwa.length === 0, `Sitemap blog(s) missing RSS, apple-touch-icon, or theme-color: ${blogsMissingRssOrPwa.slice(0, 5).join(', ')}`);
+  const hubChecks = [
+    ['portal/index.html', fx.portalIndex],
+    ['portal/tools/index.html', fx.portalToolsIndex],
+    ['portal/tests/index.html', fx.portalTestsHub],
+    ['portal/mbti/index.html', fx.portalMbtiHub],
+    ['portal/games/index.html', fx.portalGamesHub],
+    ['portal/blog/index.html', fx.rootBlogHub],
+    ...Object.entries(fx.blogHubs || {}).map(([loc, h]) => [`portal/blog/${loc}/index.html`, h]),
+  ];
+  assert(hubChecks.length === 18, `Expected 18 portal hubs, got ${hubChecks.length}`);
+  for (const [hubLabel, html] of hubChecks) {
+    assert(/summary_large_image/i.test(html), `Hub ${hubLabel} missing summary_large_image twitter card`);
+    assert(/name=["']twitter:image["']/i.test(html), `Hub ${hubLabel} missing twitter:image`);
+    assert(/property=["']og:image:width["'][^>]*content=["']1200["']/i.test(html), `Hub ${hubLabel} missing og:image:width=1200`);
+    assert(/rel=["']apple-touch-icon["']/i.test(html) && /name=["']theme-color["']/i.test(html), `Hub ${hubLabel} missing apple-touch-icon or theme-color`);
+    if (hubLabel !== 'portal/index.html' && hubLabel !== 'portal/tests/index.html') {
+      assert(/"@type"\s*:\s*"BreadcrumbList"/.test(html), `Hub ${hubLabel} missing BreadcrumbList JSON-LD`);
+    }
+    if (hubLabel.startsWith('portal/blog/')) {
+      assert(/class=["'][^"']*\bskip(?:-link)?\b/i.test(html), `Blog hub ${hubLabel} missing WCAG skip-link`);
+    }
+    assert(!/"logo"\s*:\s*\{[^}]*\.svg|"logo"\s*:\s*"[^"]+\.svg"/i.test(html), `Hub ${hubLabel} JSON-LD logo still uses SVG`);
   }
 
   return {
@@ -661,6 +725,15 @@ function runMutations(base) {
     ['blog-svg-publisher-logo', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: `${base.blogs[firstCuratedKey]}\n<script type="application/ld+json">{"logo":{"@type":"ImageObject","url":"https://dopabrain.com/portal/icon-512.svg"}}</script>` } }],
     ['blog-missing-twitter-image', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: base.blogs[firstCuratedKey].replace(/name=["']twitter:image["']/gi, 'name="twitter:removed"') } }],
     ['blog-missing-og-image-dims', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: base.blogs[firstCuratedKey].replace(/property=["']og:image:width["']/gi, 'property="og:removed"') } }],
+    ['active-app-og-dims-or-tw-img', { ...base, activeApps: { ...base.activeApps, affirmation: base.activeApps.affirmation.replace(/(property=["']og:image:width["'][^>]*content=["'])1200(["'])/i, '$1512$2') } }],
+    ['mbti-rich-meta-regression', { ...base, mbtiPages: { ...base.mbtiPages, 'intj.html': base.mbtiPages['intj.html'].replace('BreadcrumbList', 'RemovedList') } }],
+    ['portal-hub-social-meta-regression', { ...base, portalToolsIndex: base.portalToolsIndex.replace(/property=["']og:image:width["']/gi, 'property="og:removed"') }],
+    ['mbti-wellness-bridge-or-inlang-removed', { ...base, mbtiPages: { ...base.mbtiPages, 'intj.html': base.mbtiPages['intj.html'].replace(/\/portal\/tools\//gi, '/portal/removed/') } }],
+    ['blog-skip-link-a11y-regression', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: base.blogs[firstCuratedKey].replace(/class=["'][^"']*\bskip(?:-link)?\b[^"']*["']/gi, 'class="removed-a11y"') } }],
+    ['active-app-pwa-meta-regression', { ...base, activeApps: { ...base.activeApps, affirmation: base.activeApps.affirmation.replace(/name=["']theme-color["']/gi, 'name="removed-theme"') } }],
+    ['hub-pwa-breadcrumb-or-skip-regression', { ...base, blogHubs: { ...base.blogHubs, ko: base.blogHubs.ko.replace(/class=["'][^"']*\bskip(?:-link)?\b[^"']*["']/gi, 'class="removed"') } }],
+    ['blog-rss-or-pwa-meta-regression', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: base.blogs[firstCuratedKey].replace(/rel=["']apple-touch-icon["']/gi, 'rel="removed-icon"') } }],
+    ['mbti-rss-or-pwa-meta-regression', { ...base, mbtiPages: { ...base.mbtiPages, 'intj.html': base.mbtiPages['intj.html'].replace(/application\/rss\+xml/gi, 'text/plain') } }],
   ];
 
   for (const [name, mutated] of cases) {

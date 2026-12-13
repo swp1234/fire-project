@@ -2,8 +2,8 @@
 
 Updated: 2026-12-13 KST. Release history: `memory/data-check-log.md`; ops loop: `dopabrain-growth-ops`.
 
-## Latest release: 2026-12-13 — Waves P11–P25 (`225/225` Labs & `213/213` Blogs PNG Rich Results + Large Social Cards, 12-Lang Story Cards, Zero Suspended Links)
-- **Wave P11–P25 (`portal` `cf1d5ce` `sw v53`, `root-domain` `394dfaa` `sw v22`, `36` child repos synced)**: Completed **225/225** 8-lang, `FAQPage`, `1200x630` OG/Twitter large cards, & `WebApplication.image`/`inLanguage` (`icon-512.png` + `5` flagship `50→225`, `verify:wellness-tools` `93/93`), **211/213** `FAQPage` + **213/213** PNG `publisher.logo`/`summary_large_image`/`twitter:image`/`og:image:width`/`hreflang>=2` blogs (`verify:blog-monetization` `80/80`), 12-lang Story Cards (`SAVED_LABELS` + `stress-check`/`hsp-test`/`future-self`/`iq-test`/`attachment-style` + 6 Wave P19 apps), `root-domain` 12-lang `explore` `225+` & `llms*.txt`, zero suspended links, & PNG JSON-LD on `16` apps. Review: **2026-12-20** / **2026-12-27..01-10**.
+## Latest release: 2026-12-13 — Waves P11–P36 (`1200x630` Social Parity, MBTI Wellness Bridges, 481 Portal PWA/RSS/Skip-Links)
+- **Waves P26–P36 (`portal` `7db5e8d` `sw v57`, `31` child repos synced)**: Unified **18/18** portal hubs (`1200x630`, `summary_large_image`, `twitter:image`, PNG logo, `apple-touch-icon`, `theme-color`, `BreadcrumbList`, blog `.skip-link`), **16/16** MBTI types (`icon-512.png`, `1200x630`, `twitter:image`, `BreadcrumbList`, `inLanguage`, temperament Wellness Lab bridge + 4-card `type-page-enhancer.js`, RSS/PWA), **233/233** portal tools + **213/213** sitemap blogs (100% WCAG `.skip-link`, `apple-touch-icon`, `theme-color`, locale-matched RSS), `7` RSS refreshed, `tool-story-card.js` 8-lang `CARD_COPY` + `seollal-greetings` StoryCard, **27** apps `1200x630` + `twitter:image`, & **16** apps PWA/`inLanguage`. Verifiers: `verify:blog-monetization` `89/89`, `verify:wellness-tools` `94/94`. Earlier **P11–P25 (`394dfaa`)**: `225/225` Labs. Review: **2026-12-20** / **2026-12-27..01-10**.
 
 ## Target and status
 
