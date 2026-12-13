@@ -746,6 +746,54 @@ function verifySource(fx) {
     assert(fx.wellnessLabJs.includes(`mood === 'new5'`) || fx.wellnessLabJs.includes(`'new5'`), 'wellness-lab.js missing ?mood=new5 filter preset');
   }
 
+  const WAVE15_ES_PT_16_SLUGS = [
+    'self-worth-evidence-builder', 'winter-solstice-circadian-energy-plan', 'year-end-loneliness-gentle-connection-plan',
+    'sunday-meal-decision-fatigue', 'seasonal-winter-mood-light-plan', 'social-hangover-recovery-timer',
+    'snoring-partner-sleep-peace-plan', 'writer-blank-page-momentum-kit', 'toxic-coworker-grey-rock-script',
+    'sunday-night-insomnia-clock-reset', 'sunday-work-email-boundary-plan', 'social-event-cancel-guilt-script',
+    'roommate-shared-space-peace-plan', 'waiting-for-medical-test-results-calm', 'unsolicited-advice-polite-deflector',
+    'sleep-tracker-orthosomnia-calm-reset',
+  ];
+  for (const slug of WAVE15_ES_PT_16_SLUGS) {
+    const js = fx.tools[slug].js;
+    for (const locCode of ['es', 'pt']) {
+      const cnt = (js.match(new RegExp('(?:"' + locCode + '"|\\b' + locCode + ')\\s*:', 'g')) || []).length;
+      assert(cnt >= 5, `${slug}: Wave 15 8-lang interactive UX missing >=5 native ${locCode}: blocks (found ${cnt})`);
+      assert(new RegExp(`"${locCode}":\\s*\\{[\\s\\S]*?"resultBadge"\\s*:`).test(js), `${slug}: UI.${locCode} missing localized resultBadge`);
+      assert(new RegExp(`"${locCode}":\\s*\\{[\\s\\S]*?"stepsTitle"\\s*:`).test(js), `${slug}: UI.${locCode} missing localized stepsTitle`);
+    }
+    const lk = js.match(/function locKey\s*\(\)\s*\{\s*return\s*\[([^\]]+)\]/);
+    if (lk) {
+      assert(lk[1].includes("'es'") && lk[1].includes("'pt'"), `${slug}: locKey() must include 'es' and 'pt'`);
+    }
+  }
+
+  const WAVE16_GROUP_A_4_SLUGS = [
+    'dopamine-detox-protocol', 'imposter-syndrome-audit', 'procrastination-root-decoder', 'sleep-chronotype-reset',
+  ];
+  for (const slug of WAVE16_GROUP_A_4_SLUGS) {
+    const js = fx.custom13Js[slug];
+    for (const locCode of ['es', 'pt']) {
+      assert(new RegExp(`(?:^|\\n)\\s+(?:"${locCode}"|${locCode})\\s*:\\s*\\{[\\s\\S]*?(?:"heroTitle"|heroTitle)\\s*:`).test(js), `${slug}: Wave 16 Group A missing native ${locCode} dictionary`);
+    }
+  }
+
+  const WAVE16_GROUP_B_11_SLUGS = [
+    'inner-child-need-decoder', 'social-anxiety-exposure-ladder', 'relationship-green-flag-audit',
+    'emotional-flashback-grounding', 'emotional-energy-audit', 'daily-mind-checkin',
+    'vagal-nervous-system-reset', 'anxiety-vs-panic-reset', 'decision-fatigue-declutter',
+    'gaslighting-reality-check', 'perfectionism-loop-decoder',
+  ];
+  for (const slug of WAVE16_GROUP_B_11_SLUGS) {
+    const js = (fx.tools[slug] && fx.tools[slug].js) || fx.custom13Js[slug];
+    assert(js, `${slug}: Wave 16 fixture missing JS source`);
+    for (const locCode of ['es', 'pt']) {
+      const cnt = (js.match(new RegExp(`(?:^|\\s)(?:"${locCode}"|${locCode})\\s*:`, 'g')) || []).length;
+      assert(cnt >= 5, `${slug}: Wave 16 8-lang interactive UX missing >=5 native ${locCode}: blocks (found ${cnt})`);
+    }
+  }
+  assert(fx.storyJs.includes('225 Free Interactive Wellness Labs') && !fx.storyJs.includes('50 Free Interactive Wellness Labs'), 'tool-story-card.js FOOTER_TAGLINES must cite 225 Wellness Labs');
+
   return { newTools: NEW_TOOLS.length, existingUpgraded: EXISTING_FLAGSHIPS.length, bridgeCount: fx.bridgeCount };
 }
 
@@ -838,6 +886,9 @@ function runMutations(base) {
     ['wave13-es-pt-20labs-regression', () => { const m = clone(); m.tools['needle-blood-draw-faint-calm-kit'].js = m.tools['needle-blood-draw-faint-calm-kit'].js.replace(/"es"\s*:/g, '"xx":'); return m; }],
     ['wave14-es-pt-20labs-regression', () => { const m = clone(); m.tools['salary-negotiation-nerves-prep'].js = m.tools['salary-negotiation-nerves-prep'].js.replace(/"es"\s*:/g, '"xx":'); return m; }],
     ['new5-8lang-regression', () => { const m = clone(); m.tools['ai-prompt-fatigue-human-thinking-reset'].js = m.tools['ai-prompt-fatigue-human-thinking-reset'].js.replace(/"fr"\s*:/g, '"xx":'); return m; }],
+    ['wave15-es-pt-16labs-regression', () => { const m = clone(); m.tools['sunday-meal-decision-fatigue'].js = m.tools['sunday-meal-decision-fatigue'].js.replace(/"pt"\s*:/g, '"xx":'); return m; }],
+    ['wave16-custom-15labs-es-pt-regression', () => { const m = clone(); m.tools['perfectionism-loop-decoder'].js = m.tools['perfectionism-loop-decoder'].js.replace(/\bes\s*:/g, 'xx:'); return m; }],
+    ['story-card-stale-50-labs', () => { const m = clone(); m.storyJs = m.storyJs.replace('225 Free Interactive Wellness Labs', '50 Free Interactive Wellness Labs'); return m; }],
   ];
   for (const [name, build] of cases) {
     let caught = false;

@@ -138,6 +138,8 @@ function loadFixture() {
     rootSw: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'sw.js'), 'utf8'),
     portalSw: fs.readFileSync(path.join(PORTAL_DIR, 'sw.js'), 'utf8'),
     portalIndex: fs.readFileSync(path.join(PORTAL_DIR, 'index.html'), 'utf8'),
+    portalTestsHub: fs.readFileSync(path.join(PORTAL_DIR, 'tests', 'index.html'), 'utf8'),
+    portalMbtiHub: fs.readFileSync(path.join(PORTAL_DIR, 'mbti', 'index.html'), 'utf8'),
     portalI18nJs: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'i18n.js'), 'utf8'),
     portalToolsIndex: fs.readFileSync(path.join(PORTAL_DIR, 'tools', 'index.html'), 'utf8'),
     rootIndex: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'index.html'), 'utf8'),
@@ -508,6 +510,23 @@ function verifySource(fx) {
     );
   }
 
+  // 14. Portal sub-hubs (tests/mbti) zero noindex leaks + blog-monetization 225 unification & Dec 2026 new5 chain
+  for (const [hubName, hubHtml] of [['portal/tests/index.html', fx.portalTestsHub], ['portal/mbti/index.html', fx.portalMbtiHub]]) {
+    for (const m of String(hubHtml || '').matchAll(/href=["'](\/portal\/blog\/[^"'#?]+)["']/gi)) {
+      assert(!noindexSet.has(m[1]), `${hubName} links to noindex blog: ${m[1]}`);
+    }
+  }
+  assert(!/220\s+(?:FREE\s+|Free\s+|Labos|Lab|GRATIS|무료|개|个|ラボ|ÜCRETSİZ|मुफ़्त|БЕСПЛАТНЫХ|практик)/i.test(fx.bmJs), 'blog-monetization.js still contains stale 220 lab count');
+  for (const new5Slug of ['ai-prompt-fatigue-human-thinking-reset', 'subscription-creep-financial-calm-audit', 'second-screen-multitasking-dopamine-reset', 'chronotype-peak-focus-window-mapper', 'emotional-bandwidth-daily-capacity-gauge']) {
+    assert(fx.bmJs.includes(new5Slug), `blog-monetization.js DEC2026_COMPANIONS missing ${new5Slug}`);
+  }
+  const faqPageCount = Object.values(fx.blogs).filter((html) => /"@type"\s*:\s*"FAQPage"/.test(html)).length;
+  assert(faqPageCount >= 210, `Expected >=210 sitemap blogs with FAQPage schema, got ${faqPageCount}`);
+  for (const slug of ['iq-test', 'stress-type', 'kpop-position', 'detox-timer', 'white-noise', 'color-blindness', 'affirmation', 'fortune-cookie']) {
+    const html = (fx.activeApps || {})[slug] || '';
+    assert(!/\b220\s+(?:FREE\s+WELLNESS\s+LABS|browser-local\s+Wellness\s+Labs)/i.test(html), `Flagship app ${slug} retains stale 220 Wellness Labs bridge`);
+  }
+
   return {
     blogsChecked: Object.keys(fx.blogs).length,
     curatedCount,
@@ -593,6 +612,11 @@ function runMutations(base) {
     ['portal-canonical-mutation-regression', { ...base, portalI18nJs: `${base.portalI18nJs}\ncanonical.href = targetHref;` }],
     ['portal-container-opacity0-blocker', { ...base, portalIndex: base.portalIndex.replace('<head>', '<head>\n<style>.container { opacity: 0; }</style>') }],
     ['404-past-life-alias-removed', { ...base, page404: base.page404.replace('/past-life-test', '/removed-alias') }],
+    ['tests-hub-noindex-leak', { ...base, portalTestsHub: `${base.portalTestsHub}\n<a href="${[...base.noindexBlogSet][0]}">Leak</a>` }],
+    ['bm-stale-220-count', { ...base, bmJs: base.bmJs.replace(/225 FREE WELLNESS LABS/g, '220 FREE WELLNESS LABS') }],
+    ['bm-missing-new5-companion', { ...base, bmJs: base.bmJs.replace(/ai-prompt-fatigue-human-thinking-reset/g, 'removed-new5-slug') }],
+    ['faqpage-coverage-drop', { ...base, blogs: Object.fromEntries(Object.entries(base.blogs).map(([k, v]) => [k, v.replace(/"FAQPage"/g, '"WebPage"')])) }],
+    ['flagship-stale-220-bridge', { ...base, activeApps: { ...base.activeApps, 'iq-test': `${base.activeApps['iq-test']}\n<span>220 FREE WELLNESS LABS</span>` } }],
   ];
 
   for (const [name, mutated] of cases) {
