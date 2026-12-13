@@ -138,6 +138,7 @@ function loadFixture() {
     rootSw: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'sw.js'), 'utf8'),
     portalSw: fs.readFileSync(path.join(PORTAL_DIR, 'sw.js'), 'utf8'),
     portalIndex: fs.readFileSync(path.join(PORTAL_DIR, 'index.html'), 'utf8'),
+    portalI18nJs: fs.readFileSync(path.join(PORTAL_DIR, 'js', 'i18n.js'), 'utf8'),
     portalToolsIndex: fs.readFileSync(path.join(PORTAL_DIR, 'tools', 'index.html'), 'utf8'),
     rootIndex: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'index.html'), 'utf8'),
     robotsTxt: fs.readFileSync(path.join(PROJECTS_DIR, 'root-domain', 'robots.txt'), 'utf8'),
@@ -393,6 +394,13 @@ function verifySource(fx) {
   assert(/URLSearchParams/.test(fx.page404), '404.html missing ?lang= query priority');
   assert(/\.chip\s*\{[^}]*min-height:\s*44px/i.test(fx.page404), '404.html .chip missing 44px touch target');
   assert(/\/attachment-style-test/.test(fx.page404) && /\/stress-level-check/.test(fx.page404) && /\/privacy-policy/.test(fx.page404) && /\/impressum/.test(fx.page404), '404.html missing test/E-E-A-T trust alias recovery routes');
+  assert(/\/past-life-test/.test(fx.page404) && /\/raise-myself/.test(fx.page404), '404.html missing /past-life-test or /raise-myself GA4 recovery routes');
+
+  // 5b. Portal/Tools static canonical preservation & instant-paint (zero canonical.href overwrite or opacity:0 container blocker)
+  assert(!/canonical\.href\s*=/.test(fx.portalIndex), 'portal/index.html must not dynamically mutate <link rel="canonical">');
+  assert(!/canonical\.href\s*=/.test(fx.portalI18nJs || ''), 'portal/js/i18n.js must not overwrite <link rel="canonical">');
+  assert(!/canonical\.href\s*=/.test(fx.portalToolsIndex || ''), 'portal/tools/index.html must not dynamically mutate <link rel="canonical">');
+  assert(!/\.container\s*\{\s*opacity:\s*0\s*;\s*\}/.test(fx.portalIndex), 'portal/index.html must not hide .container with opacity:0 before JS hydration');
 
   // 6. Zero broken 404 URLs in AI discovery manifests (llms.txt / llms-full.txt)
   checkLlmsUrls(fx.llmsTxt, 'llms.txt');
@@ -582,6 +590,9 @@ function runMutations(base) {
     ['app-data-suspended-popular-leak', { ...base, appDataJs: base.appDataJs.replace(/(id:\s*'dream-fortune'[\s\S]{0,600}?isPopular:\s*)false/, '$1true') }],
     ['personalize-suspended-boost-leak', { ...base, personalizeJs: base.personalizeJs.replace("'fortune-cookie'", "'daily-tarot'") }],
     ['active-app-stale-60-wellness-bridge', { ...base, activeApps: { ...base.activeApps, affirmation: `${base.activeApps.affirmation}\n<span>60 FREE WELLNESS LABS</span>` } }],
+    ['portal-canonical-mutation-regression', { ...base, portalI18nJs: `${base.portalI18nJs}\ncanonical.href = targetHref;` }],
+    ['portal-container-opacity0-blocker', { ...base, portalIndex: base.portalIndex.replace('<head>', '<head>\n<style>.container { opacity: 0; }</style>') }],
+    ['404-past-life-alias-removed', { ...base, page404: base.page404.replace('/past-life-test', '/removed-alias') }],
   ];
 
   for (const [name, mutated] of cases) {

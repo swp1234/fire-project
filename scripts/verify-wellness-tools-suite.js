@@ -233,6 +233,11 @@ const NEW_TOOLS = [
   'news-doom-war-economy-cortisol-detox',
   'ai-job-replacement-midnight-panic-reset',
   'perfectionist-all-or-nothing-diet-habit-reset',
+  'ai-prompt-fatigue-human-thinking-reset',
+  'subscription-creep-financial-calm-audit',
+  'second-screen-multitasking-dopamine-reset',
+  'chronotype-peak-focus-window-mapper',
+  'emotional-bandwidth-daily-capacity-gauge',
 ];
 const EXISTING_FLAGSHIPS = [
   'burnout-stress-differential',
@@ -367,18 +372,18 @@ function verifySource(fx) {
   }
 
   // 5. MBTI curated affiliate & tool bridge enhancement
-  assert(fx.mbtiEnhancer.includes('tag=dopabrain-20') && /\bsponsored\b/i.test(fx.mbtiEnhancer) && /curated_resource_click/.test(fx.mbtiEnhancer) && fx.mbtiEnhancer.includes('All 220 Mental Wellness Labs'), 'MBTI enhancer missing curated affiliate or 220-Lab bridge contract');
+  assert(fx.mbtiEnhancer.includes('tag=dopabrain-20') && /\bsponsored\b/i.test(fx.mbtiEnhancer) && /curated_resource_click/.test(fx.mbtiEnhancer) && fx.mbtiEnhancer.includes('All 225 Mental Wellness Labs'), 'MBTI enhancer missing curated affiliate or 225-Lab bridge contract');
 
   // 6. Contextual blog tool bridges
   assert(fx.bridgeCount >= 180, `Expected >=180 contextual blog tool bridges across focused sitemap cohort, got ${fx.bridgeCount}`);
 
-  // 7. Interactive Mental Wellness Lab Pillar Hub (220 tools + instant local search + 12-locale lead pack)
+  // 7. Interactive Mental Wellness Lab Pillar Hub (225 tools + instant local search + 12-locale lead pack)
   const labCanon = 'https://dopabrain.com/portal/tools/wellness-lab.html';
   assert(fx.wellnessLabHtml.includes(`<link rel="canonical" href="${labCanon}">`), 'wellness-lab: canonical missing');
-  assert(fx.wellnessLabHtml.includes('CollectionPage') && fx.wellnessLabHtml.includes('"numberOfItems": 220'), 'wellness-lab: CollectionPage/ItemList(220) schema missing');
+  assert(fx.wellnessLabHtml.includes('CollectionPage') && fx.wellnessLabHtml.includes('"numberOfItems": 225'), 'wellness-lab: CollectionPage/ItemList(225) schema missing');
   assert(fx.wellnessLabHtml.includes('id="labSearch"'), 'wellness-lab: instant local #labSearch input missing');
   const leadsObj = JSON.parse(fx.wellnessLabLeads);
-  assert(Object.keys(leadsObj).length === 220, `wellness-lab-leads.json must cover 220 tools, got ${Object.keys(leadsObj).length}`);
+  assert(Object.keys(leadsObj).length === 225, `wellness-lab-leads.json must cover 225 tools, got ${Object.keys(leadsObj).length}`);
   for (const slug of NEW_TOOLS) {
     assert(leadsObj[slug] && leadsObj[slug].de && leadsObj[slug].fr && leadsObj[slug].ja && leadsObj[slug].es, `wellness-lab-leads.json missing Tier-1 locales for ${slug}`);
   }
@@ -392,7 +397,7 @@ function verifySource(fx) {
   assert(fx.wellnessLabJs.includes('renderInstantTriage') && fx.wellnessLabJs.includes('wellness_instant_triage_click'), 'wellness-lab.js missing 15s instant triage router');
   assert(Buffer.byteLength(fx.wellnessLabJs, 'utf8') < 120000, `wellness-lab.js exceeds 120KB lazy-split ceiling: ${Buffer.byteLength(fx.wellnessLabJs, 'utf8')} bytes`);
   for (const [loc, cnt] of Object.entries(fx.wellnessLabLocaleCounts || {})) {
-    assert(cnt === 220, `wellness-lab-data/${loc}.json must cover 220 tools, got ${cnt}`);
+    assert(cnt === 225, `wellness-lab-data/${loc}.json must cover 225 tools, got ${cnt}`);
   }
   assert(fx.calmPacerJs.includes('mountImpulseCooldown') && fx.calmPacerJs.includes('impulse_cooldown_start'), 'tool-calm-pacer.js missing 17-lab interactive impulse cooldown timer');
   assert(fx.tools['crypto-fomo-revenge-trading-breaker'].js.includes('function locKey()') && fx.tools['crypto-fomo-revenge-trading-breaker'].js.includes('"frT":') && fx.tools['crypto-fomo-revenge-trading-breaker'].js.includes('"zhT":'), 'visceral impulse labs missing 6-language interactive axes/tiers');
@@ -702,6 +707,45 @@ function verifySource(fx) {
     }
   }
 
+  const WAVE14_ES_PT_20_SLUGS = [
+    'salary-negotiation-nerves-prep', 'toxic-workplace-exit-readiness', 'workplace-stress-triage',
+    'work-from-home-shutdown-ritual', 'tab-overload-browser-focus-reset', 'sleep-schedule-reset-2027-new-year',
+    'year-end-burnout-closure-audit', 'travel-jetlag-sleep-shifter', 'sunday-money-admin-sprint-plan',
+    'retirement-transition-purpose-map', 'reading-attention-span-rebuilder', 'study-pomodoro-customizer',
+    'social-media-envy-detox', 'scrolling-envy-comparison-reset', 'weekend-sleep-debt-recovery',
+    'texting-anxiety-reply-pace-guide', 'saying-no-to-family-guilt-script', 'shift-end-evening-winddown-timer',
+    'return-from-vacation-reentry-plan', 'workplace-micromanager-calm-buffer',
+  ];
+  for (const slug of WAVE14_ES_PT_20_SLUGS) {
+    const js = fx.tools[slug].js;
+    for (const locCode of ['es', 'pt']) {
+      const cnt = (js.match(new RegExp('(?:"' + locCode + '"|\\b' + locCode + ')\\s*:', 'g')) || []).length;
+      assert(cnt >= 5, `${slug}: Wave 14 8-lang interactive UX missing >=5 native ${locCode}: blocks (found ${cnt})`);
+      assert(new RegExp(`"${locCode}":\\s*\\{[\\s\\S]*?"resultBadge"\\s*:`).test(js), `${slug}: UI.${locCode} missing localized resultBadge`);
+      assert(new RegExp(`"${locCode}":\\s*\\{[\\s\\S]*?"stepsTitle"\\s*:`).test(js), `${slug}: UI.${locCode} missing localized stepsTitle`);
+    }
+    const lk = js.match(/function locKey\s*\(\)\s*\{\s*return\s*\[([^\]]+)\]/);
+    if (lk) {
+      assert(lk[1].includes("'es'") && lk[1].includes("'pt'"), `${slug}: locKey() must include 'es' and 'pt'`);
+    }
+  }
+
+  const NEW5_8LANG_SLUGS = [
+    'ai-prompt-fatigue-human-thinking-reset',
+    'subscription-creep-financial-calm-audit',
+    'second-screen-multitasking-dopamine-reset',
+    'chronotype-peak-focus-window-mapper',
+    'emotional-bandwidth-daily-capacity-gauge',
+  ];
+  for (const slug of NEW5_8LANG_SLUGS) {
+    const js = fx.tools[slug].js;
+    for (const locCode of ['ko', 'zh', 'ja', 'de', 'fr', 'es', 'pt']) {
+      assert(new RegExp(`"${locCode}":\\s*\\{[\\s\\S]*?"resultBadge"\\s*:`).test(js), `${slug}: UI.${locCode} missing localized resultBadge`);
+      assert(new RegExp(`"${locCode}":\\s*\\{[\\s\\S]*?"stepsTitle"\\s*:`).test(js), `${slug}: UI.${locCode} missing localized stepsTitle`);
+    }
+    assert(fx.wellnessLabJs.includes(`mood === 'new5'`) || fx.wellnessLabJs.includes(`'new5'`), 'wellness-lab.js missing ?mood=new5 filter preset');
+  }
+
   return { newTools: NEW_TOOLS.length, existingUpgraded: EXISTING_FLAGSHIPS.length, bridgeCount: fx.bridgeCount };
 }
 
@@ -792,6 +836,8 @@ function runMutations(base) {
     ['wave11-es-pt-20labs-regression', () => { const m = clone(); m.tools['adhd-body-doubling-session-prep'].js = m.tools['adhd-body-doubling-session-prep'].js.replace(/"es"\s*:/g, '"xx":'); return m; }],
     ['wave12-es-pt-20labs-regression', () => { const m = clone(); m.tools['difficult-phone-call-starter'].js = m.tools['difficult-phone-call-starter'].js.replace(/"pt"\s*:/g, '"xx":'); return m; }],
     ['wave13-es-pt-20labs-regression', () => { const m = clone(); m.tools['needle-blood-draw-faint-calm-kit'].js = m.tools['needle-blood-draw-faint-calm-kit'].js.replace(/"es"\s*:/g, '"xx":'); return m; }],
+    ['wave14-es-pt-20labs-regression', () => { const m = clone(); m.tools['salary-negotiation-nerves-prep'].js = m.tools['salary-negotiation-nerves-prep'].js.replace(/"es"\s*:/g, '"xx":'); return m; }],
+    ['new5-8lang-regression', () => { const m = clone(); m.tools['ai-prompt-fatigue-human-thinking-reset'].js = m.tools['ai-prompt-fatigue-human-thinking-reset'].js.replace(/"fr"\s*:/g, '"xx":'); return m; }],
   ];
   for (const [name, build] of cases) {
     let caught = false;
@@ -1127,10 +1173,10 @@ async function runRuntime() {
       await page.click('.mood-chip[data-mood="panic"]');
       const labMoodCleared = await page.evaluate(() => document.querySelectorAll('#labGrid .lab-card').length);
       const expectLangQuery = vp.lang === 'en' ? !labBefore.firstHref.includes('?lang=') : labBefore.firstHref.includes(`?lang=${vp.lang}`);
-      assert(labBefore.lang === vp.lang && labBefore.count === 220 && labBefore.searchHeight >= 44 && expectLangQuery && labBefore.overflow <= 0, `Wellness Lab initial check failed: ${JSON.stringify(labBefore)}`);
+      assert(labBefore.lang === vp.lang && labBefore.count === 225 && labBefore.searchHeight >= 44 && expectLangQuery && labBefore.overflow <= 0, `Wellness Lab initial check failed: ${JSON.stringify(labBefore)}`);
       assert(labAfter.count === 48 && labAfter.filterEvents === 1, `Wellness Lab filter check failed: ${JSON.stringify(labAfter)}`);
-      assert(labSearch.count >= 1 && labSearch.count < 12 && !labSearch.leakedQuery && labClearedCount === 220, `Wellness Lab search check failed: ${JSON.stringify({ labSearch, labClearedCount })}`);
-      assert(labMood.count === 7 && labMood.moodEvents === 1 && labMoodCleared === 220, `Wellness Lab mood chip check failed: ${JSON.stringify({ labMood, labMoodCleared })}`);
+      assert(labSearch.count >= 1 && labSearch.count < 12 && !labSearch.leakedQuery && labClearedCount === 225, `Wellness Lab search check failed: ${JSON.stringify({ labSearch, labClearedCount })}`);
+      assert(labMood.count === 7 && labMood.moodEvents === 1 && labMoodCleared === 225, `Wellness Lab mood chip check failed: ${JSON.stringify({ labMood, labMoodCleared })}`);
 
       // 17. Gaslighting & Manipulation Reality-Check Log + XSS Escaping
       await page.goto(`${srv.origin}/portal/tools/gaslighting-reality-check.html?lang=${vp.lang}`, { waitUntil: 'domcontentloaded' });
@@ -1372,6 +1418,27 @@ async function runRuntime() {
         startEvents: (window.dataLayer || []).filter((r) => r && r[0] === 'event' && r[1] === 'impulse_cooldown_start').length,
       }));
       assert(coolCheck.clock !== '01:30' && coolCheck.btnH >= 44 && coolCheck.pillH >= 44 && coolCheck.overflow <= 0 && coolCheck.startEvents === 1, `Impulse cooldown timer failed: ${JSON.stringify(coolCheck)}`);
+
+      // 44. Wellness Lab ?mood=new5 Dec 2026 New 5 deep-link runtime check
+      await page.goto(`${srv.origin}/portal/tools/wellness-lab.html?lang=${vp.lang}&mood=new5`, { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('.mood-chip[data-mood="new5"].is-active');
+      const new5Hub = await page.evaluate(() => ({
+        cards: document.querySelectorAll('#labGrid .lab-card').length,
+        activePressed: document.querySelector('.mood-chip[data-mood="new5"]')?.getAttribute('aria-pressed'),
+        overflow: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth,
+      }));
+      assert(new5Hub.cards === 5 && new5Hub.activePressed === 'true' && new5Hub.overflow <= 0, `Wellness Lab ?mood=new5 deep-link failed: ${JSON.stringify(new5Hub)}`);
+
+      // 45. Wave P11 New Tool Interactive Execution check (ai-prompt-fatigue-human-thinking-reset)
+      await page.goto(`${srv.origin}/portal/tools/ai-prompt-fatigue-human-thinking-reset.html?lang=${vp.lang}`, { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#runBtn');
+      await page.click('#runBtn');
+      const new5Tool = await page.evaluate(() => ({
+        visible: !document.getElementById('resultCard')?.hidden,
+        verdict: (document.getElementById('verdictTitle')?.textContent || '').trim().length > 4,
+        overflow: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth,
+      }));
+      assert(new5Tool.visible && new5Tool.verdict && new5Tool.overflow <= 0, `New 5 tool runtime check failed: ${JSON.stringify(new5Tool)}`);
 
       assert(errors.length === 0, `${vp.width}px runtime errors: ${errors.join(' | ')}`);
       await ctx.close();

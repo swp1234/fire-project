@@ -2,13 +2,13 @@
 
 This file keeps only evidence that still changes a product, traffic, or release decision. Full release narratives remain in Git history and child repositories; raw responses and console output belong in ignored reports.
 
-## Current account state — 2026-12-05 KST
+## Current account state — 2026-12-13 KST
 
 - Goal: `$1.40` / 7 complete days (`$0.20/day`) interim, scaling toward `$1.00/day`.
-- Matured 7d (`2026-11-28..12-04`, Waves 61–84): AdSense **$0.45 / 7d** (`+10%` vs `$0.41` prior 7d; `1,132` PV, `649` impr, `8` clicks, `$0.40` RPM, `19.7%` coverage, `0` policy issues).
-- Country RPM signal (`11-28..12-04`): FR `$7.70`, CH `$6.75`, CA `$5.94`, DE `$2.09`, KR `$1.61`, JP `$1.20` vs CN `$0.27` (`517` PV = `45.7%` share).
-- GA4 (`11-28..12-04`): Bing `50` sess (`79` PV, `74–81%` eng), ChatGPT `6` (`83%`), Naver `6`, Ecosia `6`, DEV.to `2` (`28` PV, `100%`), Google `1` (`4` PV); Direct `1,762` sess (`7.5%` eng — 0–3s bot/scan hits to `/` & legacy ZH blogs). `test_start=21` → `test_complete=11` (`52.4%`).
-- GSC (`2026-12-05`): `2,389` sitemap URLs (`0` errors) → **`0` indexed in sitemaps, `1` total indexed (`/`)**; `/stress-check/` crawled `11-14` not indexed; `grounding-exercise` unknown.
+- Matured 7d (`2026-12-06..12-12`): AdSense **$0.57 / 7d** (`+26.7%` vs `$0.45` prior 7d; `0` policy issues). Post-P0 (`12-11..12-12`) RPM jumped to `$1.65` (`37.31%` cov) & `$1.01` (`19.03%` cov) as bot PVs fell `~160→55/day`.
+- Country RPM (`28d 11-15..12-12`): FR `$5.48`, CH `$5.32`, GE `$5.07`, CA `$4.23`, DE `$2.05`, JP `$2.05` (7d `$4.76`), KR 7d `$3.00`, US 7d `$2.40` (`54.5%` cov), CO 7d `$1.50` (`68.4%` cov), Mobile `$1.08` vs Desktop `$0.24`, CN `$0.38`.
+- GA4 (`11-15..12-12`): `cn.bing` `24` (`66.7%` eng), Bing `21` (`76.2%`), Ecosia `11` (`63.6%`), Naver `10`, DDG `2` (`826s`), Brave `2` (`626s`), GeekNews `3`, ChatGPT `1` (`89s`); top pages: `/stress-check/`, `/hsp-test/`, `zh/dopamine-detox`, `/portal/`, `/future-self/`, `wellness-lab`, `dopamine-detox-protocol` (`106.9s`), `/attachment-style/`, `2048/coach`.
+- GSC (`2026-12-13`): `523` sitemap URLs (`521` unique, `0` errors) → `/` indexed (`12-02`); 7 core pages `Crawled - currently not indexed`; `/portal/`, `wellness-lab.html` `unknown to Google`. Root `404.html` now recovers `/past-life-test` & `/raise-myself`.
 - Account constraints: AdSense PIN hold is user-acknowledged/in-progress — do **not** re-warn or ask; focus only on human traffic quality, Google de-quarantine, and conversion telemetry.
 
 ## Measurement rules
@@ -23,13 +23,11 @@ This file keeps only evidence that still changes a product, traffic, or release 
 
 | Deployed | Workstream & scope | Pre-change baseline | Primary tracking metrics | Earliest review |
 |---|---|---|---|---|
-| 2026-11-12..12-04 | Foundation + Waves 1–98 (`92ac7ff`..`a6d4f96`): `127.0.0.1`/SG WAF, `210` Labs, `1,804` clones → freeze clones | `$0.22→$0.52/7d` | Bing `50` (`80%`), `impulse_*`, FR/DE/ZH engagement & RPM | `12-05` / `01-01` |
-| 2026-12-05..07 | Dual Track + Waves 1–5 (`portal` `19f32dd`..`c7bea4f`, `root` `536e00f`..`1fc25ff`): Sitemaps `2,389→518`, 7 RSS, `213` GEO, `207` labs 6-lang, OSS #2–10 | `$0.45/7d`, GSC `1` idx | `blog_share_click`, RSS/OSS referrals, `518`-URL re-indexing | `12-14` / `12-21..01-04` |
-| 2026-12-08 | **GSC Hygiene, TokenLedger v10.1 & Wave 6 (`tokenledger` `894b98d7`, `portal` `6ddf082`/`e58729b`, `root` `b5de63a`/`835e73f`)**: `1,791` uncurated blogs `noindex`, `1,278` hreflang/`281` `<a>` fixed; `220/220` 6-lang + Story Cards + Top 24 `+es/+pt` labs; 11 blogs/RSS refreshed; OSS #11–12 | GSC `1` idx/`2.09천` unidx | GSC Validate Fix drops, Direct bounce eng, `220/220` FR/DE/JA/ES/PT lab conversion | `12-15` / `12-22..01-05` |
-| 2026-12-09 | **Wave 7–8 Flagships, 63 Blog Leak Fixes, 20 Blogs & 40 ES/PT Labs (`hsp-test` `fe68f1e`, `stress-type` `5d16e92`, `biorhythm` `a1d104c`, `portal` `c82490f`, `root` `177161a`)**: Rewired `63` ad-suspended CTAs → Auto Ads; upgraded 3 flagships; 20 blogs + 40 Labs `+es/+pt` (`80/80`) | `12-08` `$0.17` (`$0.96` RPM) | PNG shares, Wellness bridges, DE/FR/ZH/JA blog & ES/PT lab RPM | `12-16` / `12-23..01-06` |
+| 2026-12-05..09 | Dual Track + GSC Hygiene + Waves 1–8 (`portal` `19f32dd`..`c82490f`, `root` `536e00f`..`177161a`, `3` apps): Sitemaps `2,389→518`, `1,791` `noindex`, `80/80` 8-lang, `63` CTA fixes, OSS #2–12 | `$0.45/7d`, GSC `1` idx/`2.09k` unidx | `518`-URL re-indexing, PNG shares, DE/FR/JA/ES/PT RPM | `12-16` / `12-23..01-06` |
 | 2026-12-10 | **P0 Root-Cause Profitability Fix (`portal` `e9a0ca1`, `root` `fa7e2bf`, 20 submodules)**: `ad-loader.js` (`isAutomatedBrowser`, `6s`/`2.5s` `isDirectAppBounceRisk`) on `67` pages; `4` Cloudflare WAF rules | 28d `11-12..12-09`: `24%` `127.0.0.1`, `92.6%` Direct bot, `$0.31` RPM | Bot PV drop, Direct eng, cov & RPM | `2026-12-17` / `2026-12-24..01-07` |
 | 2026-12-11 | **P1–P9 Zero Raw AdSense, 265+ Leaks, 23 Active Bridges, OSS #13–14 & 144 8-Lang (`portal` `f131d6f` `v41`, `root` `ae8f664`, `23` apps)**: `1,857` `ad-loader.js`; `265+` leaks; `6` PNG cards + `23` active `220` bridges; `144` 8-lang; OSS #13–14 | `1,857` raw, `265+` leaks, `23` stale-60, `64` 8-lang | Direct cov, Auto Ads RPM, ES/PT & OSS | `2026-12-18` / `2026-12-25..01-08` |
 | 2026-12-12 | **Wave P10 (`portal` `689340e` `v42`, `root` `af2bb23`, `stress-check` `f9c627d`, `hsp-test` `cc0d086`, `future-self` `8bb260e`, `iq-test` `093ce2a`, OSS #15 `2318bbd`)**: `+20` Wave 13 ES/PT (`164` 8-lang); `4` core flagship `220` bridges + SW bumps; `vanilla-color-jnd` (`v1.0.0`) + `llms*.txt`/README | `144` 8-lang, `0/4` core bridges, `14` OSS | Core flagship → lab CTR, ES/PT RPM, OSS referrals | **`2026-12-19`** / **`2026-12-26..01-09`** |
+| 2026-12-13 | **Wave P11 (`portal` `0aaf2ca` `v43`, `root` `4a8a5ae` `v20`)**: Static canonical & instant-paint (`portal/`, `tools/`, `i18n.js`), `/past-life-test` & `/raise-myself` 404 aliases; `+5` Dec 2026 labs (`220→225`, `?mood=new5`); `+20` Wave 14 ES/PT (`184` 8-lang); Root `.fresh-highlights` & Portal `#whats-new-section` + `BLOG_DATA`/TOC `noindex` cleanup + `country-content.js` 225-Labs | `0` portal idx, `220` labs, `75/101` `BLOG_DATA` `noindex` | Portal/Lab indexing (`523` GSC / `9` IndexNow), `#whats-new`/`.fresh` CTR, ES/PT & Tier-1 RPM | **`2026-12-20`** / **`2026-12-27..01-10`** |
 
 ## Portfolio decisions still in force
 
@@ -58,7 +56,6 @@ This file keeps only evidence that still changes a product, traffic, or release 
 
 ## Verification baseline
 
-- **2026-12-07..08 Wave 4–6 (`portal` `2b4dbf7`..`e58729b`, `root` `a04b32b`..`835e73f`, `tokenledger` `8c5f540`)**: `213/213` Answer-First GEO, `207/207` 6-lang + Top 24 8-lang labs, `verify:blog-monetization` `54/54`, `verify:wellness-tools` `76/76`, `verify:indexing-inventory` (`516`/0), `19/19` harness PASS.
-- **2026-12-09 Wave 7–8 (`portal` `c82490f`, `root` `177161a`)**: `verify:blog-monetization` `55/55`, `verify:wellness-tools` `78/78`, `19/19` harness, GSC `518`. Gates: `12-16` / `12-23..01-06`.
-- **2026-12-10..11 P0–P9 (`portal` `f131d6f` `v41`, `root` `ae8f664`, `23` active apps, `kpop`/`detox`/`fortune`/`animal`, OSS #14 `91fd0eb`)**: `verify-kpop-position`, `verify:blog-monetization` `63/63`, `verify:wellness-tools` `83/83` (`46/46` `390x844`), `19/19` `harness:release`, live `15/15` (`0px`/0 ad leaks), OSS #14 `7/7` + `200` PASS. Gates: `12-18` / `12-25..01-08`.
+- **2026-12-10..11 P0–P9 (`portal` `f131d6f` `v41`, `root` `ae8f664`, `23` apps, OSS #14 `91fd0eb`)**: `verify-kpop-position`, `verify:blog-monetization` `63/63`, `verify:wellness-tools` `83/83` (`46/46` `390x844`), `19/19` `harness:release`, live `15/15`, OSS #14 `7/7`. Gates: `12-18` / `12-25..01-08`.
 - **2026-12-12 Wave P10 (`portal` `689340e` `v42`, `root` `af2bb23`, `stress-check` `f9c627d`, `hsp-test` `cc0d086`, `future-self` `8bb260e`, `iq-test` `093ce2a`, OSS #15 `2318bbd`)**: `verify-future-self-funnel` `15/15`, `verify:blog-monetization` `63/63`, `verify:wellness-tools` `84/84` (`wave13-es-pt-20labs-regression`, `45/45` `390x844` `0px`), `13/13` local suites PASS, `7/7` Pages `built`, CF purged, live `14/14` (`0` ad leaks), OSS #15 `8/8` + `200` PASS. Gates: **2026-12-19** / **2026-12-26..01-09**.
+- **2026-12-13 Wave P11 (`portal` `0aaf2ca` `v43`, `root` `4a8a5ae` `v20`)**: `verify:root` `24/24` + `14/14`, `verify:blog-monetization` `66/66`, `verify:wellness-tools` `86/86` (`wave14`+`new5`), `verify:indexing-inventory` `521/0`, `verify-ux-e2e` PASS (`390x844`/`1440x900`), `13/13` suites PASS, `2/2` Pages `built`, live `8/8` (`200 OK`), GSC `523` (`3/3`) & IndexNow `9/9` (`200`). Gates: **2026-12-20** / **2026-12-27..01-10**.
