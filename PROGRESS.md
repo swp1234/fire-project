@@ -2,8 +2,8 @@
 
 Updated: 2026-12-13 KST. Release history: `memory/data-check-log.md`; ops loop: `dopabrain-growth-ops`.
 
-## Latest release: 2026-12-13 — Waves P11–P22 (`225/225` 8-Lang + `FAQPage`, 12-Lang Story Cards, Zero Suspended Links & PNG Rich-Result Schemas)
-- **Wave P11–P22 (`portal` `243b4f3` `sw v51`, `root-domain` `394dfaa` `sw v22`, `36` active child repos synced)**: Completed **225/225** 8-lang & `FAQPage` Wellness Labs (`emotion-regulation-planner` `FAQPage` + 5 tools `50→225`, `verify:wellness-tools` `92/92`), **211/213** `FAQPage` + `100%` `hreflang>=2` blogs (`fr/guide-quiz-developpeur`), `12-lang` Story Cards (`SAVED_LABELS` + `iq-test`/`attachment-style` label sync + 6 Wave P19 apps `love-language`/`toxic-trait`/`love-frequency`/`name-match`/`would-you-rather`/`life-in-numbers`), `root-domain` 12-lang `explore` `60+→225+` & `llms*.txt`, `seollal-greetings` `hreflang`/bridge/curated, zero suspended links (`name-match`/`seollal-greetings`), & PNG JSON-LD `"image"` across `16` apps (`verify:blog-monetization` `77/77`). Review: **2026-12-20** / **2026-12-27..01-10**.
+## Latest release: 2026-12-13 — Waves P11–P25 (`225/225` Labs & `213/213` Blogs PNG Rich Results + Large Social Cards, 12-Lang Story Cards, Zero Suspended Links)
+- **Wave P11–P25 (`portal` `cf1d5ce` `sw v53`, `root-domain` `394dfaa` `sw v22`, `36` child repos synced)**: Completed **225/225** 8-lang, `FAQPage`, `1200x630` OG/Twitter large cards, & `WebApplication.image`/`inLanguage` (`icon-512.png` + `5` flagship `50→225`, `verify:wellness-tools` `93/93`), **211/213** `FAQPage` + **213/213** PNG `publisher.logo`/`summary_large_image`/`twitter:image`/`og:image:width`/`hreflang>=2` blogs (`verify:blog-monetization` `80/80`), 12-lang Story Cards (`SAVED_LABELS` + `stress-check`/`hsp-test`/`future-self`/`iq-test`/`attachment-style` + 6 Wave P19 apps), `root-domain` 12-lang `explore` `225+` & `llms*.txt`, zero suspended links, & PNG JSON-LD on `16` apps. Review: **2026-12-20** / **2026-12-27..01-10**.
 
 ## Target and status
 

@@ -797,13 +797,23 @@ function verifySource(fx) {
   assert(/"@type"\s*:\s*"FAQPage"/.test(fx.emotionRegHtml), 'emotion-regulation-planner.html missing FAQPage JSON-LD schema');
   const staleLabRe = /\b(50|60|170|183|190|200|210|220)\+?\s*(?:Free\s+Tools|(?:free\s+|interactive\s+|browser-private\s+)?(?:mental\s+)?(?:wellness|mind)\s+(?:labs?|tools?))\b/i;
   const staleToolPages = [];
+  const missingRichMetaTools = [];
+  const checkRichMeta = (slug, html) => {
+    if (slug === 'brain-game-workout') return;
+    if (!/property=["']og:image:width["']/i.test(html) || !/name=["']twitter:image["']/i.test(html) || !/"image"\s*:\s*"https:\/\/dopabrain\.com\/portal\/img\/og\/[^"]+\.png"/i.test(html) || !/"inLanguage"\s*:/i.test(html)) {
+      missingRichMetaTools.push(slug);
+    }
+  };
   for (const [slug, t] of Object.entries(fx.tools || {})) {
     if (staleLabRe.test(t.html || '')) staleToolPages.push(slug);
+    checkRichMeta(slug, t.html || '');
   }
   for (const [slug, html] of Object.entries(fx.existing || {})) {
     if (staleLabRe.test(html || '')) staleToolPages.push(slug);
+    checkRichMeta(slug, html || '');
   }
   assert(staleToolPages.length === 0, `Wellness Lab tool page(s) retain stale tool count: ${staleToolPages.slice(0, 5).join(', ')}`);
+  assert(missingRichMetaTools.length === 0, `Wellness Lab tool page(s) missing og:image:width, twitter:image, PNG JSON-LD image, or inLanguage: ${missingRichMetaTools.slice(0, 5).join(', ')}`);
 
   return { newTools: NEW_TOOLS.length, existingUpgraded: EXISTING_FLAGSHIPS.length, bridgeCount: fx.bridgeCount };
 }
@@ -903,6 +913,7 @@ function runMutations(base) {
     ['tool-stale-lab-count', () => { const m = clone(); if (m.existing['dopamine-detox-protocol']) { m.existing['dopamine-detox-protocol'] += '<span>220 Free Tools</span>'; } else { m.tools['decision-matrix'] = { html: '<span>220 Free Tools</span>', js: '' }; } return m; }],
     ['emotion-reg-faqpage-removed', () => { const m = clone(); m.emotionRegHtml = m.emotionRegHtml.replace(/"@type"\s*:\s*"FAQPage"/g, '"@type":"Removed"'); return m; }],
     ['story-card-saved-labels-or-p19-removed', () => { const m = clone(); m.storyJs = m.storyJs.replaceAll('SAVED_LABELS', 'REMOVED_LABELS'); return m; }],
+    ['tool-missing-rich-result-meta', () => { const m = clone(); m.tools['cognitive-distortion-reframer'].html = m.tools['cognitive-distortion-reframer'].html.replace(/property=["']og:image:width["']/gi, 'property="og:removed"'); return m; }],
   ];
   for (const [name, build] of cases) {
     let caught = false;

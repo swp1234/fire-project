@@ -158,6 +158,7 @@ function loadFixture() {
     activeSws,
     coreGeoApps,
     portalRawAdsenseFiles,
+    hasPortalPngLogo: fs.existsSync(path.join(PORTAL_DIR, 'icon-512.png')),
   };
 }
 
@@ -533,6 +534,23 @@ function verifySource(fx) {
     .filter(([, h]) => (h.match(/hreflang="/gi) || []).length < 2)
     .map(([k]) => k);
   assert(lowHreflangBlogs.length === 0, `Sitemap blog(s) missing self + x-default hreflang: ${lowHreflangBlogs.slice(0, 5).join(', ')}`);
+  assert(fx.hasPortalPngLogo, 'projects/portal/icon-512.png PNG logo is missing');
+  const svgLogoBlogs = Object.entries(fx.blogs)
+    .filter(([, h]) => /"logo"\s*:\s*\{[^}]*\.svg/i.test(h))
+    .map(([k]) => k);
+  assert(svgLogoBlogs.length === 0, `Sitemap blog(s) still use SVG publisher logo: ${svgLogoBlogs.slice(0, 5).join(', ')}`);
+  const missingTwImgBlogs = Object.entries(fx.blogs)
+    .filter(([, h]) => !/name=["']twitter:image["']/i.test(h))
+    .map(([k]) => k);
+  assert(missingTwImgBlogs.length === 0, `Sitemap blog(s) missing twitter:image: ${missingTwImgBlogs.slice(0, 5).join(', ')}`);
+  const smallTwCardBlogs = Object.entries(fx.blogs)
+    .filter(([, h]) => !/summary_large_image/i.test(h))
+    .map(([k]) => k);
+  assert(smallTwCardBlogs.length === 0, `Sitemap blog(s) not using summary_large_image: ${smallTwCardBlogs.slice(0, 5).join(', ')}`);
+  const missingOgDimsBlogs = Object.entries(fx.blogs)
+    .filter(([, h]) => !/property=["']og:image:width["']/i.test(h))
+    .map(([k]) => k);
+  assert(missingOgDimsBlogs.length === 0, `Sitemap blog(s) missing og:image:width: ${missingOgDimsBlogs.slice(0, 5).join(', ')}`);
   assert(!/\b220\+?\s+(?:Free\s+Wellness|browser-private\s+wellness)/i.test(fx.portalIndex), 'portal/index.html still contains stale 220+ wellness count');
   assert(!/Wellness\s+Lab\s*\(\s*220\s*\)/i.test(fx.portalGamesHub || ''), 'portal/games/index.html still contains stale Wellness Lab (220)');
   const staleBlogLabs = Object.entries(fx.blogs)
@@ -640,6 +658,9 @@ function runMutations(base) {
     ['active-app-suspended-link-leak', { ...base, activeApps: { ...base.activeApps, 'name-match': `${base.activeApps['name-match']}\n<a href="/mbti-love/">MBTI Love</a>` } }],
     ['active-app-svg-jsonld-image', { ...base, activeApps: { ...base.activeApps, affirmation: base.activeApps.affirmation.replace(/affirmation\.png"/g, 'icon-512.svg"') } }],
     ['blog-low-hreflang-regression', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: base.blogs[firstCuratedKey].replace(/hreflang="/gi, 'data-removed="') } }],
+    ['blog-svg-publisher-logo', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: `${base.blogs[firstCuratedKey]}\n<script type="application/ld+json">{"logo":{"@type":"ImageObject","url":"https://dopabrain.com/portal/icon-512.svg"}}</script>` } }],
+    ['blog-missing-twitter-image', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: base.blogs[firstCuratedKey].replace(/name=["']twitter:image["']/gi, 'name="twitter:removed"') } }],
+    ['blog-missing-og-image-dims', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: base.blogs[firstCuratedKey].replace(/property=["']og:image:width["']/gi, 'property="og:removed"') } }],
   ];
 
   for (const [name, mutated] of cases) {
