@@ -168,6 +168,31 @@ function loadFixture() {
     coreGeoApps,
     portalRawAdsenseFiles,
     hasPortalPngLogo: fs.existsSync(path.join(PORTAL_DIR, 'icon-512.png')),
+    portalSitemap: fs.readFileSync(path.join(PORTAL_DIR, 'sitemap.xml'), 'utf8'),
+    seasonalTools: Object.fromEntries(
+      [
+        '2026-emotional-wrapped.html',
+        '2027-word-of-the-year-finder.html',
+        'holiday-gathering-stress-shield.html',
+        '2027-life-balance-wheel.html',
+        '2027-habit-streak-calculator.html',
+        'social-media-screen-time-cost-calculator.html',
+        'sleep-debt-recovery-calculator.html',
+        'deep-work-focus-capacity-calculator.html',
+        'workplace-burnout-recovery-timeline.html',
+        'dopamine-menu-builder.html',
+        'imposter-comparison-detox-calculator.html',
+        'nervous-system-reset-timer-planner.html',
+        'night-overthinking-brain-dump-calculator.html',
+        'impulse-purchase-hours-worked-calculator.html',
+        'meeting-fatigue-calendar-audit.html',
+        'caffeine-half-life-sleep-cutoff-calculator.html',
+        'weekly-energy-audit-battery-planner.html',
+      ].map((fn) => [fn, fs.readFileSync(path.join(PORTAL_DIR, 'tools', fn), 'utf8')])
+    ),
+    viralChallengeJs: fs.existsSync(path.join(PORTAL_DIR, 'js', 'viral-challenge-bar.js'))
+      ? fs.readFileSync(path.join(PORTAL_DIR, 'js', 'viral-challenge-bar.js'), 'utf8')
+      : '',
   };
 }
 
@@ -208,6 +233,34 @@ function verifySource(fx) {
   assert(/data-tool-slug/.test(fx.bmJs), 'blog-monetization.js missing exact per-tool bridge slug attribution');
   assert(/#bmReadProgress/.test(fx.bmCss) && /\.bm-toc\b/.test(fx.bmCss), 'blog-monetization.css missing #bmReadProgress or .bm-toc styles');
   assert(/TOC_I18N/.test(fx.bmJs) && /bmReadProgress/.test(fx.bmJs) && /bmToc/.test(fx.bmJs) && /blog_toc_jump/.test(fx.bmJs), 'blog-monetization.js missing reading progress bar or 12-locale TOC');
+  assert(/BRIDGE_TRIAGE_I18N/.test(fx.bmJs) && /blog_bridge_triage_select/.test(fx.bmJs), 'blog-monetization.js missing 1-tap bridge triage CRO selector');
+  assert(/share_method:\s*['"]whatsapp['"]/.test(fx.bmJs) && /share_method:\s*['"]threads['"]/.test(fx.bmJs), 'blog-monetization.js missing WhatsApp/Threads viral share buttons');
+  assert(
+    fx.viralChallengeJs &&
+      /viral_challenge_inbound_view/.test(fx.viralChallengeJs) &&
+      /viral_challenge_copy/.test(fx.viralChallengeJs) &&
+      !/page_engage|ad_impression/i.test(fx.viralChallengeJs),
+    'viral-challenge-bar.js missing 12-locale friend challenge contract or contains synthetic telemetry'
+  );
+  for (const [fn, toolHtml] of Object.entries(fx.seasonalTools || {})) {
+    assert(
+      fx.portalSitemap.includes(`/portal/tools/${fn}`) &&
+        fx.portalToolsIndex.includes(`/portal/tools/${fn}`) &&
+        toolHtml.includes('/portal/js/viral-challenge-bar.js') &&
+        toolHtml.includes('id="storyCardBtn"'),
+      `Seasonal tool ${fn} missing sitemap/hub registration, viral-challenge-bar.js, or #storyCardBtn`
+    );
+  }
+  const viralApps = [
+    ...new Set([
+      ...Object.keys(fx.activeApps || {}).filter((s) => s !== 'portal' && s !== 'root-domain'),
+      'brain-type', 'mbti-love', 'emotion-iceberg',
+    ]),
+  ];
+  for (const slug of viralApps) {
+    const appHtml = (fx.activeApps && fx.activeApps[slug]) || (fx.coreGeoApps && fx.coreGeoApps[slug]) || '';
+    assert(appHtml.includes('/portal/js/viral-challenge-bar.js'), `Viral-loop standalone app ${slug} missing /portal/js/viral-challenge-bar.js`);
+  }
   assert(!/page_engage|ad_impression/i.test(fx.bmJs), 'blog-monetization.js contains forbidden synthetic telemetry');
 
   // 2. Managed ad-loader.js RPM shield & Service Worker fetch guards
@@ -734,6 +787,11 @@ function runMutations(base) {
     ['hub-pwa-breadcrumb-or-skip-regression', { ...base, blogHubs: { ...base.blogHubs, ko: base.blogHubs.ko.replace(/class=["'][^"']*\bskip(?:-link)?\b[^"']*["']/gi, 'class="removed"') } }],
     ['blog-rss-or-pwa-meta-regression', { ...base, blogs: { ...base.blogs, [firstCuratedKey]: base.blogs[firstCuratedKey].replace(/rel=["']apple-touch-icon["']/gi, 'rel="removed-icon"') } }],
     ['mbti-rss-or-pwa-meta-regression', { ...base, mbtiPages: { ...base.mbtiPages, 'intj.html': base.mbtiPages['intj.html'].replace(/application\/rss\+xml/gi, 'text/plain') } }],
+    ['bm-bridge-triage-removed', { ...base, bmJs: base.bmJs.replace(/BRIDGE_TRIAGE_I18N/g, 'REMOVED_TRIAGE') }],
+    ['bm-whatsapp-threads-share-removed', { ...base, bmJs: base.bmJs.replace(/share_method:\s*['"]whatsapp['"]/g, "share_method: 'removed'") }],
+    ['viral-challenge-bar-missing', { ...base, viralChallengeJs: '' }],
+    ['seasonal-tool-missing-viral-or-sitemap', { ...base, portalSitemap: base.portalSitemap.replace('2026-emotional-wrapped.html', 'removed-wrapped.html') }],
+    ['viral-loop-app-missing-bar', { ...base, activeApps: { ...base.activeApps, 'stress-check': (base.activeApps['stress-check'] || '').replace(/viral-challenge-bar\.js/g, 'removed.js') } }],
   ];
 
   for (const [name, mutated] of cases) {

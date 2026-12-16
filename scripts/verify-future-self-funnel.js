@@ -94,7 +94,7 @@ function verifySource(fixture) {
   assert(writeIndex >= 0 && successIndex > writeIndex && shareIndex > successIndex, 'Clipboard share is recorded before success');
 
   const cached = [...sw.matchAll(/'\/future-self\/([^']+)'/g)].map(match => match[1]);
-  assert(sw.includes("const CACHE_NAME = 'future-self-v6-story225'"), 'Future Self service-worker cache version is stale');
+  assert(sw.includes("const CACHE_NAME = 'future-self-v8-bridge2027'"), 'Future Self service-worker cache version is stale');
   assert(appHtml.includes('225 FREE WELLNESS LABS') && !appHtml.includes('220 FREE WELLNESS LABS'), 'Future Self wellness bridge count is stale');
   assert(appJs.includes('STORY_CARD_I18N') && appJs.includes('STORY_CARD_FONT'), 'Future Self localized 12-locale story card contract is missing');
   assert(!cached.includes('js/quiz-data.js'), 'Service worker caches a nonexistent quiz-data file');
@@ -131,7 +131,7 @@ function runMutations(baseline) {
     ['auto-start-removed', 'Linked auto-start contract is missing', value => { value.appJs=value.appJs.replace("if (ENTRY_QUERY.get('start') === '1') startJourney('linked');", ''); }],
     ['result-privacy-leak', 'Result type or score leaks', value => { value.appJs=value.appJs.replace("question_count: MOMENTS.length,", "result_type: winner,\n            question_count: MOMENTS.length,"); }],
     ['premature-share', 'Clipboard share is recorded before success', value => { value.appJs=value.appJs.replace("navigator.clipboard.writeText('https://dopabrain.com/future-self/').then(() => {", "if (typeof gtag === 'function') gtag('event', 'share', { method: 'clipboard', app_name: 'future-self' });\n    navigator.clipboard.writeText('https://dopabrain.com/future-self/').then(() => {"); }],
-    ['stale-service-worker', 'Future Self service-worker cache version is stale', value => { value.sw=value.sw.replace('future-self-v6-story225','future-self-v3'); }],
+    ['stale-service-worker', 'Future Self service-worker cache version is stale', value => { value.sw=value.sw.replace('future-self-v8-bridge2027','future-self-v3'); }],
     ['stale-bridge-220', 'Future Self wellness bridge count is stale', value => { value.appHtml=value.appHtml.replace(/225 FREE WELLNESS LABS/g,'220 FREE WELLNESS LABS'); }],
     ['story-card-i18n-removed', 'Future Self localized 12-locale story card contract is missing', value => { value.appJs=value.appJs.replace(/STORY_CARD_I18N/g,'LEGACY_STORY_CARD'); }],
     ['missing-locale-cache', 'Service worker omits fr locale', value => { value.sw=value.sw.replace("    '/future-self/js/locales/fr.json',\n", ''); }],
