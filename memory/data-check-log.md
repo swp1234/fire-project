@@ -2,11 +2,11 @@
 
 This file keeps only evidence that still changes a product, traffic, or release decision. Full release narratives remain in Git history and child repositories; raw responses and console output belong in ignored reports.
 
-## Current account state — 2026-12-16 KST
+## Current account state — 2026-12-17 KST
 
-- Goal: `$1.40` / 7 complete days (`$0.20/day`) interim, scaling toward `$1.00/day`. AdSense OAuth token returned `invalid_grant` on `2026-12-15` (re-auth deferred to user); prior 7d baseline (`12-06..12-12`): `$0.57` (`+26.7%`), RPM `$1.65`/`$1.01`, `0` policy violations.
-- GA4 (`28d` checked `2026-12-15`): `bing/organic` `120` sess (`74.2%` eng, `181.7s`), `cn.bing` `100` (`73%`), `ecosia` `24` (`66.7%`), `chatgpt.com` `18` (`88.9%`), `m.search.naver`+`naver` `30` (`62.5–71.4%`), `duckduckgo` `12` (`66.7%`), `google/organic` `7` (`71.4%`). Top non-direct engaged pages: `zh/dopamine-detox-guide` (`31` eng/`39`), `/stress-check/` (`24`/`25`), `fr/jeux-entrainement-cerveau-2026` (`13`/`25`), `/future-self/` (`13`/`13`), `/hsp-test/` (`11`/`11`), `/attachment-style/` (`8`/`8`), `/iq-test/` (`7`/`7`).
-- GSC (`2026-12-16`): `https://dopabrain.com/` `6` clicks / `21` impr (CTR `28.6%`, pos `1.4`). Submitted `624` URLs (`29` root + `300` portal + `295` blog, `0` warnings / `0` errors); `112` changed/restored URLs submitted via IndexNow (`HTTP 200 ok=true`).
+- Goal: `$1.40` / 7 complete days (`$0.20/day`) interim, scaling toward `$1.00/day`. **AdSense OAuth refreshed `ok: true`**: `2026-12-16` KST hit **`$0.28`** December high (`64` PVs, `76` impr, `2` clicks, `$0.14` CPC, `$4.34` Page RPM, `$3.66` Impr RPM; Japan Desktop `20` impr/`1` click/`$0.23`/RPM `$11.47`, Desktop `$0.26` = 93%; 7d `12-10..12-16` `$0.69`, 30d `$2.21` — top 30d markets: China `$0.78`, Japan `$0.30` at `$8.25` Page RPM, US `$0.27`, KR `$0.26`, France `$0.19` at `$5.34` Page RPM).
+- GA4 (`28d` checked `2026-12-17`): Top revenue pages: `fr/jeux-entrainement-cerveau-2026` (`213.4`), `/` (`188.6`), `/stress-check/` (`109.1`), `ko/2026-brain-training-top-10` (`97.5`), `/future-self/` (`97.4`), `zh/trauma-bonding` (`52.4`). High-RPM Tier-1 JA/FR/DE/US sessions convert best on Desktop & search referrals (`ecosia`, `bing`, `naver`, `duckduckgo`, `chatgpt.com`).
+- GSC (`2026-12-17`): `https://dopabrain.com/` `6` clicks / `21` impr (CTR `28.6%`, pos `1.4`). Sitemaps scaled to `629` URLs (`29` root + `300` portal + `300` blog, `0` issues).
 - Account constraints: AdSense PIN hold is user-acknowledged/in-progress — do **not** re-warn or ask; focus only on human traffic quality, Google de-quarantine, and conversion telemetry.
 
 ## Measurement rules
@@ -25,6 +25,7 @@ This file keeps only evidence that still changes a product, traffic, or release 
 | 2026-12-12 | **Wave P10 (`portal` `689340e`, `root` `af2bb23`, `4` core apps, OSS #15)**: `+20` ES/PT (`164` 8-lang), `4` core bridges, `vanilla-color-jnd` | `144` 8-lang, `0/4` bridges | Core → lab CTR, ES/PT RPM | **`12-19`** / **`12-26..01-09`** |
 | 2026-12-13 | **Waves P11–P36 (`portal` `7db5e8d` `v57`, `root` `394dfaa` `v22`, `36+31` child pushes)**: `225/225` Labs & `211/213` FAQ blogs, `481` portal PWA/RSS/skip-links, `16` MBTI bridges, `27` apps `1200x630` | `18` `512px` apps, `481` gaps | Discover CTR, `523` idx | **`2026-12-20`** / **`12-27..01-10`** |
 | 2026-12-15..16 | **Waves G1–G13 (`portal` `7812fc1` `v71`, `root` `1b89baa` `v33`, `50` apps synced)**: `+51` GA4 blogs (`213→295`), `17` new interactive calculators (`284` tools), `+18` Tier-1 guides, `50/50` `viral-challenge-bar.js` (hash-safe), `#calculators-2027-spotlight` + `#featured-2027-tools`, 4 flagship app result bridges + inline blog bridges | `213` blogs, `0/50` viral bar | `624`-URL idx, Pages/sess, Tier-1 RPM | **`2026-12-23`** / **`12-30..01-13`** |
+| 2026-12-17 | **Wave G14 (`portal` `6ef00ed` `v72`)**: `17` Wave G calculators upgraded to 100% 8-lang UI parity (`37–44` keys x 8 langs) + `?lang=` `.bridge-card`/sticky sync; `+5` GA4 JA guides (`blog 295→300`, `629` total) with active app remaps & `.bm-key-takeaways`; promoted `WAVE_G_17_SLUGS` + 2 mutations (`96/96`) | Partial 5-key UI on 17 tools, `19` JA blogs | JA/FR/DE tool PV/sess & RPM, `300` idx | **`2026-12-24`** / **`12-31..01-14`** |
 
 ## Portfolio decisions still in force
 
@@ -55,3 +56,5 @@ This file keeps only evidence that still changes a product, traffic, or release 
 
 - **2026-12-10..12 P0–P10 (`portal` `689340e`, `root` `af2bb23`, `23+4` apps, OSS #14–15)**: `verify-kpop-position`, `verify:blog-monetization` `63/63`, `verify:wellness-tools` `84/84`, `verify-future-self-funnel` `15/15`, live `14/14`. Gates: `12-18..19` / `12-25..01-09`.
 - **2026-12-15..16 Waves G1–G13 (`portal` `7812fc1`, `root` `1b89baa`, `50` apps synced)**: All **14** active release suites PASS: `verify:blog-monetization` **`94/94`** (`295` blogs, `295` curated/quick-checks/preconnect, `278` sticky, `49` apps, `50/50` viral bar), `verify:wellness-tools` **`94/94`**, `verify:indexing-inventory` `624`/`621`/`0`, `verify:adsense-contract` `11/11`, `verify:i18n-contracts` `14/14`, `verify:root` `24/24`+`14/14`, `verify:future-self-funnel` `17/17`, `verify:stress-plan`, `verify:kpop-position` `10/10`, `verify:stress-response` `20/20`, `verify-seollal-retirement` `12/12`, `verify-emotion-regulation-planner`, `verify-palworld-server-console`, Pages `built`, GSC `624` (`0` err), IndexNow `112` HTTP `200`. Gates: **2026-12-23** / **2026-12-30..01-13**.
+
+- **2026-12-17 Wave G14 (`portal` `6ef00ed` `sw v72`)**: `verify:blog-monetization` **`94/94`** (`300` blogs, `300` curated/quick-checks/preconnect, `283` sticky), `verify:wellness-tools` **`96/96`** + Playwright PASS, `verify:indexing-inventory` `629`/`626`/`0`, `skill:funnel-bridge` `0`, `verify:adsense-contract` `11/11`, `verify:i18n-contracts` `14/14`, JA/FR 390x844+1280x800 smoke PASS. Gates: **2026-12-24** / **12-31..01-14**.

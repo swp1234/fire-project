@@ -281,6 +281,18 @@ function loadFixture() {
   for (const slug of CUSTOM_13_SLUGS) {
     custom13Js[slug] = fs.readFileSync(path.join(PORTAL, 'js', `${slug}.js`), 'utf8');
   }
+  const WAVE_G_17_SLUGS = [
+    '2026-emotional-wrapped', '2027-habit-streak-calculator', '2027-life-balance-wheel', '2027-word-of-the-year-finder',
+    'caffeine-half-life-sleep-cutoff-calculator', 'deep-work-focus-capacity-calculator', 'dopamine-menu-builder',
+    'holiday-gathering-stress-shield', 'imposter-comparison-detox-calculator', 'impulse-purchase-hours-worked-calculator',
+    'meeting-fatigue-calendar-audit', 'nervous-system-reset-timer-planner', 'night-overthinking-brain-dump-calculator',
+    'sleep-debt-recovery-calculator', 'social-media-screen-time-cost-calculator', 'weekly-energy-audit-battery-planner',
+    'workplace-burnout-recovery-timeline',
+  ];
+  const waveG17Js = {};
+  for (const slug of WAVE_G_17_SLUGS) {
+    waveG17Js[slug] = fs.readFileSync(path.join(PORTAL, 'js', `${slug}.js`), 'utf8');
+  }
   const burnoutCss = fs.readFileSync(path.join(PORTAL, 'css', 'burnout-stress-differential.css'), 'utf8');
   const emotionRegHtml = fs.readFileSync(path.join(PORTAL, 'tools', 'emotion-regulation-planner.html'), 'utf8');
   const blogSitemap = fs.readFileSync(path.join(PORTAL, 'blog', 'sitemap.xml'), 'utf8');
@@ -297,6 +309,7 @@ function loadFixture() {
     tools,
     existing,
     custom13Js,
+    waveG17Js,
     burnoutCss,
     emotionRegHtml,
     storyJs: fs.readFileSync(path.join(PORTAL, 'js', 'tool-story-card.js'), 'utf8'),
@@ -818,6 +831,21 @@ function verifySource(fx) {
   assert(staleToolPages.length === 0, `Wellness Lab tool page(s) retain stale tool count: ${staleToolPages.slice(0, 5).join(', ')}`);
   assert(missingRichMetaTools.length === 0, `Wellness Lab tool page(s) missing og:image:width, twitter:image, PNG JSON-LD image, or inLanguage: ${missingRichMetaTools.slice(0, 5).join(', ')}`);
 
+  for (const [slug, js] of Object.entries(fx.waveG17Js || {})) {
+    const start = js.indexOf('var UI =');
+    const afterVar = js.indexOf('\n  var ', start + 8);
+    assert(start !== -1 && afterVar !== -1, `${slug}: Wave G tool missing UI dictionary`);
+    const uiObj = JSON.parse(js.slice(start + 8, afterVar).trim().replace(/;\s*$/, ''));
+    for (const locCode of ['ja', 'fr', 'de', 'zh', 'es', 'pt']) {
+      const cnt = uiObj[locCode] ? Object.keys(uiObj[locCode]).length : 0;
+      assert(cnt >= 12, `${slug}: Wave G 8-lang UI.${locCode} missing >=12 localized keys (found ${cnt})`);
+    }
+    assert(
+      js.includes('.bridge-card[href]') && js.includes('.revenue-sticky-cta[href]') && js.includes("u.searchParams.set('lang'"),
+      `${slug}: Wave G tool missing ?lang= propagation on bridge-card or sticky CTA`
+    );
+  }
+
   return { newTools: NEW_TOOLS.length, existingUpgraded: EXISTING_FLAGSHIPS.length, bridgeCount: fx.bridgeCount };
 }
 
@@ -918,6 +946,8 @@ function runMutations(base) {
     ['story-card-saved-labels-or-p19-removed', () => { const m = clone(); m.storyJs = m.storyJs.replaceAll('SAVED_LABELS', 'REMOVED_LABELS'); return m; }],
     ['tool-missing-rich-result-meta', () => { const m = clone(); m.tools['cognitive-distortion-reframer'].html = m.tools['cognitive-distortion-reframer'].html.replace(/property=["']og:image:width["']/gi, 'property="og:removed"'); return m; }],
     ['tool-missing-pwa-or-rss-meta', () => { const m = clone(); m.tools['cognitive-distortion-reframer'].html = m.tools['cognitive-distortion-reframer'].html.replace(/name=["']theme-color["']/gi, 'name="removed-theme"'); return m; }],
+    ['waveg-17-i18n-regression', () => { const m = clone(); const js = m.waveG17Js['dopamine-menu-builder']; const s = js.indexOf('var UI ='); const e = js.indexOf('\n  var ', s + 8); const ui = JSON.parse(js.slice(s + 8, e).trim().replace(/;\s*$/, '')); ui.ja = { title: ui.ja.title }; m.waveG17Js['dopamine-menu-builder'] = js.slice(0, s) + 'var UI = ' + JSON.stringify(ui, null, 2) + ';' + js.slice(e); return m; }],
+    ['waveg-17-bridge-lang-regression', () => { const m = clone(); m.waveG17Js['dopamine-menu-builder'] = m.waveG17Js['dopamine-menu-builder'].replace('.bridge-card[href], .revenue-sticky-cta[href]', '.removed-selector'); return m; }],
   ];
   for (const [name, build] of cases) {
     let caught = false;
