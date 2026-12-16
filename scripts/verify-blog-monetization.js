@@ -193,6 +193,12 @@ function loadFixture() {
     viralChallengeJs: fs.existsSync(path.join(PORTAL_DIR, 'js', 'viral-challenge-bar.js'))
       ? fs.readFileSync(path.join(PORTAL_DIR, 'js', 'viral-challenge-bar.js'), 'utf8')
       : '',
+    rootAliases: Object.fromEntries(
+      ['contact', 'contact-us', 'about-us', 'help', 'impressum', 'imprint', 'legal', 'attachment-style-test', 'stress-level-check'].map((a) => {
+        const fp = path.join(PROJECTS_DIR, 'root-domain', a, 'index.html');
+        return [a, fs.existsSync(fp) ? fs.readFileSync(fp, 'utf8') : ''];
+      })
+    ),
   };
 }
 
@@ -679,6 +685,24 @@ function verifySource(fx) {
     assert(!/"logo"\s*:\s*\{[^}]*\.svg|"logo"\s*:\s*"[^"]+\.svg"/i.test(html), `Hub ${hubLabel} JSON-LD logo still uses SVG`);
   }
 
+  // 16. Wave G15: 12-lang .bridge-card runtime localizer + root E-E-A-T HTTP 200 static aliases
+  assert(
+    fx.bmJs.includes('BRIDGE_APP_CARDS') &&
+    fx.bmJs.includes('localizeToolBridgeCards') &&
+    fx.bmJs.includes('tool_bridge_card_click'),
+    'blog-monetization.js missing Wave G15 .bridge-card 12-lang localizer'
+  );
+  for (const [alias, html] of Object.entries(fx.rootAliases || {})) {
+    assert(
+      html &&
+      /noindex,\s*follow/i.test(html) &&
+      /rel=["']canonical["']/i.test(html) &&
+      html.includes('window.location.replace') &&
+      html.includes('min-height:44px'),
+      `root-domain/${alias}/index.html missing HTTP 200 noindex/canonical/replace/44px alias contract`
+    );
+  }
+
   return {
     blogsChecked: Object.keys(fx.blogs).length,
     curatedCount,
@@ -792,6 +816,8 @@ function runMutations(base) {
     ['viral-challenge-bar-missing', { ...base, viralChallengeJs: '' }],
     ['seasonal-tool-missing-viral-or-sitemap', { ...base, portalSitemap: base.portalSitemap.replace('2026-emotional-wrapped.html', 'removed-wrapped.html') }],
     ['viral-loop-app-missing-bar', { ...base, activeApps: { ...base.activeApps, 'stress-check': (base.activeApps['stress-check'] || '').replace(/viral-challenge-bar\.js/g, 'removed.js') } }],
+    ['bm-bridge-card-localizer-removed', { ...base, bmJs: base.bmJs.replace(/localizeToolBridgeCards/g, 'removedLocalizer') }],
+    ['root-eeat-aliases-missing', { ...base, rootAliases: { ...base.rootAliases, impressum: '' } }],
   ];
 
   for (const [name, mutated] of cases) {

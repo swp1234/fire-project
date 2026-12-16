@@ -293,6 +293,17 @@ function loadFixture() {
   for (const slug of WAVE_G_17_SLUGS) {
     waveG17Js[slug] = fs.readFileSync(path.join(PORTAL, 'js', `${slug}.js`), 'utf8');
   }
+  const TOP22_VIRAL_TOOLS = [
+    'grounding-exercise', 'dopamine-detox-protocol', 'adhd-focus-friction-audit', 'cognitive-distortion-reframer',
+    'burnout-stress-differential', 'social-battery-recharge-planner', 'cognitive-load-calculator', 'boundary-script-builder',
+    'attachment-trigger-decoder', 'rsd-coping-audit', 'overthinking-rumination-breaker', 'somatic-tension-body-map',
+    'window-of-tolerance-check', 'emotion-regulation-planner', 'emotional-energy-audit', 'daily-mind-checkin',
+    'sleep-chronotype-reset', 'procrastination-root-decoder', 'imposter-syndrome-audit', 'vagal-nervous-system-reset',
+    'doomscrolling-circuit-breaker', 'decision-matrix',
+  ];
+  const top22ViralHtml = Object.fromEntries(
+    TOP22_VIRAL_TOOLS.map((slug) => [slug, fs.readFileSync(path.join(PORTAL, 'tools', `${slug}.html`), 'utf8')])
+  );
   const burnoutCss = fs.readFileSync(path.join(PORTAL, 'css', 'burnout-stress-differential.css'), 'utf8');
   const emotionRegHtml = fs.readFileSync(path.join(PORTAL, 'tools', 'emotion-regulation-planner.html'), 'utf8');
   const blogSitemap = fs.readFileSync(path.join(PORTAL, 'blog', 'sitemap.xml'), 'utf8');
@@ -310,6 +321,7 @@ function loadFixture() {
     existing,
     custom13Js,
     waveG17Js,
+    top22ViralHtml,
     burnoutCss,
     emotionRegHtml,
     storyJs: fs.readFileSync(path.join(PORTAL, 'js', 'tool-story-card.js'), 'utf8'),
@@ -845,6 +857,9 @@ function verifySource(fx) {
       `${slug}: Wave G tool missing ?lang= propagation on bridge-card or sticky CTA`
     );
   }
+  for (const [slug, html] of Object.entries(fx.top22ViralHtml || {})) {
+    assert(html.includes('/portal/js/viral-challenge-bar.js'), `${slug}: Top-22 viral wellness tool missing /portal/js/viral-challenge-bar.js`);
+  }
 
   return { newTools: NEW_TOOLS.length, existingUpgraded: EXISTING_FLAGSHIPS.length, bridgeCount: fx.bridgeCount };
 }
@@ -948,6 +963,7 @@ function runMutations(base) {
     ['tool-missing-pwa-or-rss-meta', () => { const m = clone(); m.tools['cognitive-distortion-reframer'].html = m.tools['cognitive-distortion-reframer'].html.replace(/name=["']theme-color["']/gi, 'name="removed-theme"'); return m; }],
     ['waveg-17-i18n-regression', () => { const m = clone(); const js = m.waveG17Js['dopamine-menu-builder']; const s = js.indexOf('var UI ='); const e = js.indexOf('\n  var ', s + 8); const ui = JSON.parse(js.slice(s + 8, e).trim().replace(/;\s*$/, '')); ui.ja = { title: ui.ja.title }; m.waveG17Js['dopamine-menu-builder'] = js.slice(0, s) + 'var UI = ' + JSON.stringify(ui, null, 2) + ';' + js.slice(e); return m; }],
     ['waveg-17-bridge-lang-regression', () => { const m = clone(); m.waveG17Js['dopamine-menu-builder'] = m.waveG17Js['dopamine-menu-builder'].replace('.bridge-card[href], .revenue-sticky-cta[href]', '.removed-selector'); return m; }],
+    ['top22-tools-viral-bar-missing', () => { const m = clone(); m.top22ViralHtml['grounding-exercise'] = m.top22ViralHtml['grounding-exercise'].replace(/viral-challenge-bar\.js/g, 'removed.js'); return m; }],
   ];
   for (const [name, build] of cases) {
     let caught = false;
