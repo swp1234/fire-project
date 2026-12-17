@@ -3,35 +3,22 @@
 ## Goal
 Run Codex in isolation so Codex work does not affect Claude runtime/config.
 
-## Isolation rules (default)
-- Do not write to `%USERPROFILE%\.claude*` paths.
-- Do not write to `E:\Fire Project\.claude\` paths.
-- Do not run `claude` CLI commands from Codex sessions unless explicitly requested by the user.
+## Isolation rules
+- Never write `%USERPROFILE%\.claude*` or `E:\Fire Project\.claude\`, or run `claude` CLI unless asked.
 
-## Start-of-session rule
-Launch Codex in isolated mode:
+## Start-of-session
+1. `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-codex-isolated.ps1`
+2. `npm run adsense:keepalive` (on `invalid_grant`, run `npm run adsense:auth-url` and ask only for the OAuth redirect URL).
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-codex-isolated.ps1
-```
-
-Then check the AdSense MCP token before revenue or analytics work:
-
-```powershell
-npm run adsense:keepalive
-```
-
-Handle refresh automatically. If Google returns `invalid_grant`, run `npm run adsense:auth-url` and ask only for the OAuth redirect URL needed to complete `init --code`; do not give step-by-step guidance unless the user asks.
-
-## Optional one-way import (manual only)
-If user explicitly asks to copy MCP definitions from Claude to Codex, use:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\sync-claude-codex-mcp.ps1 -WorkspacePath "E:\Fire Project"
-```
-
-This is import-only (Claude -> Codex). Never export from Codex to Claude.
+## One-way MCP import (manual, Claude -> Codex only)
+`powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\sync-claude-codex-mcp.ps1 -WorkspacePath "E:\Fire Project"`
 
 ## Source of truth
 - Codex runtime config: `%USERPROFILE%\.codex\config.toml`
 - Project operating rules: `CLAUDE.md`, `PROGRESS.md`, and `docs/`
+
+
+<!-- dopabrain-ui:v1 -->
+## DopaBrain 디자인 유지
+이 프로젝트의 UI, 페이지, CSS, 번역 레이아웃, 반응형, 화면 검수 작업을 시작할 때 프로젝트 루트의 .agents/skills/dopabrain-ui/SKILL.md 또는 .claude/skills/dopabrain-ui/SKILL.md 중 설치된 파일을 읽고 적용한다. 새 화면에도 승인된 홈의 공통 토큰과 구성요소를 사용한다. 전체 사이트 요청에서는 모든 진입점과 화면 상태를 추적하고 누락·미검증 내역을 보고한다. 새 기능 한 건에서는 해당 기능 범위만 변경한다.
+<!-- /dopabrain-ui -->

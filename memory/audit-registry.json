@@ -78,7 +78,7 @@
       "trustCompliant": true
     },
     "portal": {
-      "headCommit": "3b6036ed2f46413c53706b1e0d03c63457c2edc9",
+      "headCommit": "0da0c68c5f257499b4244581dd4171611bad40b5",
       "branch": "main",
       "auditedAt": "2026-12-17",
       "overflowPx": 0,
@@ -154,9 +154,9 @@
       "trustCompliant": true
     },
     "detox-timer": {
-      "headCommit": "f8ea2b9f1cabf37c77ee8412c88277557a7ddfaf",
+      "headCommit": "f9aabf6ad2c3d3d36d3804698451a58b108e9ff7",
       "branch": "main",
-      "auditedAt": "2026-12-11",
+      "auditedAt": "2026-12-17",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -224,7 +224,7 @@
       "lastAudited": "2026-11-12T10:21:17.460Z"
     },
     "hsp-test": {
-      "headCommit": "71ab61b0f1f8485dd2920a783afb79949d5d5d04",
+      "headCommit": "eff802819b497536c120fbd557796d39ef76c600",
       "branch": "main",
       "auditedAt": "2026-12-17",
       "overflowPx": 0,
@@ -381,9 +381,9 @@
       "trustCompliant": true
     },
     "root-domain": {
-      "headCommit": "af2bb23c15052cdb2da83d527904517293f75540",
-      "branch": "main",
-      "auditedAt": "2026-12-12",
+      "headCommit": "a3ee17de93d89d652698707ca2290c9161e5ce6b",
+      "branch": "feat/home-redesign-d",
+      "auditedAt": "2026-12-17",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "status": "VERIFIED_PASSED",
@@ -427,7 +427,7 @@
       "trustCompliant": true
     },
     "stress-check": {
-      "headCommit": "b6c9ac3d6fed76efa98393792507c58170504009",
+      "headCommit": "d55a8052ef3ee0bbb1d9dff71783c7b4cb384ce9",
       "branch": "master",
       "auditedAt": "2026-12-17",
       "overflowPx": 0,
@@ -524,9 +524,9 @@
       "trust_issues": 0
     },
     "love-language": {
-      "headCommit": "ab722d13a3e03e5672db81836118472e67f2d4b8",
+      "headCommit": "81303971426a9eb440474a062620cf7cdda2d96d",
       "branch": "master",
-      "auditedAt": "2026-12-11",
+      "auditedAt": "2026-12-17",
       "overflowPx": 0,
       "touchTargetCompliant": true,
       "trustCompliant": true,

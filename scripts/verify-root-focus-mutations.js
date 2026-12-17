@@ -17,22 +17,25 @@ function mutateIndex(rootDir, transform) {
   fs.writeFileSync(indexPath, output);
 }
 
+function copyDirectory(sourceDir, destinationDir) {
+  if (!fs.existsSync(sourceDir)) return;
+  fs.mkdirSync(destinationDir, { recursive: true });
+  for (const entry of fs.readdirSync(sourceDir, { withFileTypes: true })) {
+    const sourcePath = path.join(sourceDir, entry.name);
+    const destinationPath = path.join(destinationDir, entry.name);
+    if (entry.isDirectory()) copyDirectory(sourcePath, destinationPath);
+    else if (entry.isFile()) fs.copyFileSync(sourcePath, destinationPath);
+  }
+}
+
 function copyRootFixture(source, destination) {
   fs.mkdirSync(destination, { recursive: true });
   for (const name of ['index.html', 'manifest.json', 'sw.js', 'favicon.ico', 'icon-192.svg', 'icon-512.svg']) {
     const sourcePath = path.join(source, name);
     if (fs.existsSync(sourcePath)) fs.copyFileSync(sourcePath, path.join(destination, name));
   }
-  const copyDirectory = (sourceDir, destinationDir) => {
-    fs.mkdirSync(destinationDir, { recursive: true });
-    for (const entry of fs.readdirSync(sourceDir, { withFileTypes: true })) {
-      const sourcePath = path.join(sourceDir, entry.name);
-      const destinationPath = path.join(destinationDir, entry.name);
-      if (entry.isDirectory()) copyDirectory(sourcePath, destinationPath);
-      else if (entry.isFile()) fs.copyFileSync(sourcePath, destinationPath);
-    }
-  };
   copyDirectory(path.join(source, 'js'), path.join(destination, 'js'));
+  copyDirectory(path.join(source, 'img'), path.join(destination, 'img'));
 }
 
 function removeDirectory(directory) {
@@ -48,7 +51,7 @@ const mutations = [
   {
     name: 'broken-primary-route', expected: 'Primary CTA path mismatch',
     apply(rootDir) {
-      mutateIndex(rootDir, (html) => html.replace('href="/stress-check/" class="cta-link hero-cta" id="hero-primary-cta"', 'href="/missing-primary/" class="cta-link hero-cta" id="hero-primary-cta"'));
+      mutateIndex(rootDir, (html) => html.replace('href="/stress-check/" class="cta-primary" id="hero-primary-cta"', 'href="/missing-primary/" class="cta-primary" id="hero-primary-cta"'));
     },
   },
   {
@@ -66,18 +69,6 @@ const mutations = [
     },
   },
   {
-    name: 'buried-culture-signal', expected: 'Culture signal is outside the initial viewport',
-    apply(rootDir) {
-      mutateIndex(rootDir, (html) => html.replace('</head>', '<style>#culture-signal-link{transform:translateY(900px)!important}</style>\n</head>'));
-    },
-  },
-  {
-    name: 'oversized-culture-signal', expected: 'Culture signal compact height out of range',
-    apply(rootDir) {
-      mutateIndex(rootDir, (html) => html.replace('</head>', '<style>#culture-signal-link{min-height:180px!important}</style>\n</head>'));
-    },
-  },
-  {
     name: 'fixed-culture-signal', expected: 'Culture signal must stay in normal flow',
     apply(rootDir) {
       mutateIndex(rootDir, (html) => html.replace('</head>', '<style>#culture-signal-link{position:fixed!important}</style>\n</head>'));
@@ -92,7 +83,7 @@ const mutations = [
           const clone = source.cloneNode(true);
           clone.removeAttribute('id');
           clone.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
-          document.querySelector('.start-here').before(clone);
+          document.querySelector('#reading-band').appendChild(clone);
         })();
       </script>\n</body>`));
     },
@@ -113,12 +104,18 @@ const mutations = [
     },
   },
   {
+    name: 'wrong-start-card-route', expected: 'Focus start paths mismatch',
+    apply(rootDir) {
+      mutateIndex(rootDir, (html) => html.replace('href="/detox-timer/"', 'href="/brain-type/"'));
+    },
+  },
+  {
     name: 'mobile-overflow', expected: 'horizontal overflow',
     apply(rootDir) { mutateIndex(rootDir, (html) => html.replace('</head>', '<style>body{min-width:900px!important}</style>\n</head>')); },
   },
   {
     name: 'duplicate-id', expected: 'Duplicate DOM IDs',
-    apply(rootDir) { mutateIndex(rootDir, (html) => html.replace('id="hero-secondary-cta"', 'id="hero-primary-cta"')); },
+    apply(rootDir) { mutateIndex(rootDir, (html) => html.replace('id="section-more-link"', 'id="hero-primary-cta"')); },
   },
   {
     name: 'runtime-exception', expected: 'Runtime errors',

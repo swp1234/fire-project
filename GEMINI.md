@@ -15,6 +15,7 @@
 - `dopabrain-submodule-ops`: detached HEAD 방지·child→root 동기화.
 - `dopabrain-health-guard`: AdSense·Auto Ads·색인·비밀값·문서 예산 점검.
 - `dopabrain-funnel-bridge` / `dopabrain-trust-audit`: 중단 앱·어트리뷰션·신뢰도 스키마 검사.
+- `dopabrain-ui` (`.agents/skills/dopabrain-ui/SKILL.md`): D안 브랜드·반응형·내부 상태 전 사이트 통일 기준(외 보조 스킬 10종).
 
 ## Neon 운용 규칙
 
