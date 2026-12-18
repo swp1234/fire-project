@@ -2,9 +2,9 @@
 
 Updated: 2026-12-18 KST. Release history: `memory/data-check-log.md`; ops loop: `dopabrain-growth-ops`.
 
-## Latest release: 2026-12-18 — Wave G17 (Option D Mindful Walk Sitewide Redesign + 11 Design Skills)
-- **Wave G17 (`root-domain` `0a3e08d`, `portal` `a20dcee`, `stress-check` `d7bebea`, `hsp-test` `0404ccc`, `detox-timer` `2d0c800`, `love-language` `b4bb8b3`, `puzzle-2048` `d091d52`, `blood-type` `30e8d3e`)**: Shipped Option D (`#FBFAF5` cream / `#FFFFFF` cards / `#242039` ink / `#6242AD` purple CTA, `sw.js` `v35`/`v74`) sitewide across root homepage + `404.html`, `portal/css/theme-d.css` + `ad-loader.js` `initOptionDTheme()` (Portal, 225+ Labs, 300+ Blogs, 47 active standalone apps), Flagship 4, and `puzzle-2048`/`coach.html`/`blood-type` (ads omitted), plus installed 11 `.agents/skills/` (`dopabrain-ui` + 10 companion UX skills). Prior Wave G16 (`portal` `0da0c68`, `root` `f7fbf6a`).
-- **Verification**: Playwright sitewide audit (`54/54` at `390×844` & `1440×900`, `0px` overflow), `verify:root` (`24` checks) + `mutations` (`13/13`), `verify:hsp-reset-funnel` (`13/13`), `verify:2048-ad-policy` (`26/26`), `verify:adsense-contract` (`11/11`), `verify:blog-monetization` (`96/96`), `skill:funnel-bridge` (`4,916` files clean), `verify:docs` (`12/12`).
+## Latest release: 2026-12-18 — Wave G18 (Native Option D Layout Rebuild: Portal Main + HSP Test)
+- **Wave G18 (`portal` `f0c3a77`, `hsp-test` `709730a`)**: Rebuilt `/portal/` (`portal-d.css`, `index.html`, `app.js`, `sw.js` `v75`) and `/hsp-test/` (`hsp-d.css`, `index.html`, `sw.js` `v13`) from the ground up to match root Option D ("마음 산책") layout grammar: shared single-row header, airy 2-col hero + search/character stage, 3 pastel start cards, clean light catalog cards without dark raster banners/fake user counts, focused HSP test card, and signature mint 5-min reset result CTA. Prior Wave G17 (`root` `0a3e08d`, `portal` `a20dcee`, 8 submodules + 11 `.agents/skills/`).
+- **Verification**: Playwright `1440×900` & `390×844` Before/After visual QA (`0px` overflow, `0` errors across browse/filter/empty/reset/EN & HSP intro/stimulus/result), `verify:hsp-reset-funnel` (`13/13`), `verify:adsense-contract` (`11/11`), `verify:blog-monetization` (`96/96`), `verify-wellness-tools-suite.js` PASS, `skill:funnel-bridge` (`4,916` files clean), `verify:docs` (`12/12`).
 
 ## Target and status
 
