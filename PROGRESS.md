@@ -2,9 +2,9 @@
 
 Updated: 2026-12-18 KST. Release history: `memory/data-check-log.md`; ops loop: `dopabrain-growth-ops`.
 
-## Latest release: 2026-12-18 — Wave G18 (Native Option D Layout Rebuild: Portal Main + HSP Test)
-- **Wave G18 (`portal` `f0c3a77`, `hsp-test` `709730a`)**: Rebuilt `/portal/` (`portal-d.css`, `index.html`, `app.js`, `sw.js` `v75`) and `/hsp-test/` (`hsp-d.css`, `index.html`, `sw.js` `v13`) from the ground up to match root Option D ("마음 산책") layout grammar: shared single-row header, airy 2-col hero + search/character stage, 3 pastel start cards, clean light catalog cards without dark raster banners/fake user counts, focused HSP test card, and signature mint 5-min reset result CTA. Prior Wave G17 (`root` `0a3e08d`, `portal` `a20dcee`, 8 submodules + 11 `.agents/skills/`).
-- **Verification**: Playwright `1440×900` & `390×844` Before/After visual QA (`0px` overflow, `0` errors across browse/filter/empty/reset/EN & HSP intro/stimulus/result), `verify:hsp-reset-funnel` (`13/13`), `verify:adsense-contract` (`11/11`), `verify:blog-monetization` (`96/96`), `verify-wellness-tools-suite.js` PASS, `skill:funnel-bridge` (`4,916` files clean), `verify:docs` (`12/12`).
+## Latest release: 2026-12-18 — Wave G19 (Native Option D Layout Rebuild: Detox Timer, Love Language & Stress Check)
+- **Wave G19 (`detox-timer` `f3ab35d`, `love-language` `2a0bd7e`, `stress-check` `c26c7c7`)**: Rebuilt `/detox-timer/` (`detox-d.css`, `sw.js` `v5`), `/love-language/` (`love-d.css`, `sw.js` `v7`), and `/stress-check/` (`stress-d.css`, `sw.js` `v12`) into native Option D ("마음 산책") architecture: shared single-row DopaBrain headers, 2-col heroes with signature Mint Cloud / Peach Star / Lavender Mindful Walk stages, focused white question/timer cards, crisp result banners, and lavender `.db-vc-dock` friend-challenge harmony. Prior Wave G18 (`portal` `f0c3a77`, `hsp-test` `709730a`).
+- **Verification**: Playwright `1440×900` & `390×844` Before/After visual QA across all states (`0px` overflow, `0` runtime errors, `tabular-nums` verified), `verify:adsense-contract` (`11/11`), `verify:blog-monetization` (`96/96`), `skill:funnel-bridge` (`4,916` files clean), `verify:docs` (`12/12`).
 
 ## Target and status
 
